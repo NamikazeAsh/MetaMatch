@@ -5,11 +5,6 @@
     "owner": "Dragapult"
   },
   {
-    "label": "Scarf Sneasler",
-    "speed": 283,
-    "owner": "Sneasler"
-  },
-  {
     "label": "Scarf Cinderace",
     "speed": 282,
     "owner": "Cinderace"
@@ -33,6 +28,11 @@
     "label": "Scarf Hydreigon",
     "speed": 247,
     "owner": "Hydreigon"
+  },
+  {
+    "label": "Scarf Arcanine-Hisui",
+    "speed": 234,
+    "owner": "Arcanine-Hisui"
   },
   {
     "label": "Scarf Excadrill",
@@ -65,9 +65,9 @@
     "owner": "Dragapult"
   },
   {
-    "label": "Max Sneasler",
-    "speed": 189,
-    "owner": "Sneasler"
+    "label": "Max Pyroar-Mega",
+    "speed": 195,
+    "owner": "Pyroar-Mega"
   },
   {
     "label": "Max Cinderace",
@@ -93,6 +93,11 @@
     "label": "Max Hydreigon",
     "speed": 165,
     "owner": "Hydreigon"
+  },
+  {
+    "label": "Max Arcanine-Hisui",
+    "speed": 156,
+    "owner": "Arcanine-Hisui"
   },
   {
     "label": "Max Excadrill",

@@ -20,9 +20,9 @@
     "owner": "Darkrai"
   },
   {
-    "label": "Scarf Cinderace",
+    "label": "Scarf Roaring Moon",
     "speed": 555,
-    "owner": "Cinderace"
+    "owner": "Roaring Moon"
   },
   {
     "label": "Scarf Iron Valiant",
@@ -45,19 +45,14 @@
     "owner": "Deoxys-Speed"
   },
   {
-    "label": "Scarf Kyurem",
+    "label": "Scarf Gliscor",
     "speed": 475,
-    "owner": "Kyurem"
+    "owner": "Gliscor"
   },
   {
     "label": "Scarf Landorus-Therian",
     "speed": 463,
     "owner": "Landorus-Therian"
-  },
-  {
-    "label": "Scarf Moltres",
-    "speed": 459,
-    "owner": "Moltres"
   },
   {
     "label": "Scarf Pecharunt",
@@ -115,9 +110,9 @@
     "owner": "Darkrai"
   },
   {
-    "label": "Max Cinderace",
+    "label": "Max Roaring Moon",
     "speed": 370,
-    "owner": "Cinderace"
+    "owner": "Roaring Moon"
   },
   {
     "label": "Max Iron Valiant",
@@ -135,19 +130,14 @@
     "owner": "Iron Treads"
   },
   {
-    "label": "Max Kyurem",
+    "label": "Max Gliscor",
     "speed": 317,
-    "owner": "Kyurem"
+    "owner": "Gliscor"
   },
   {
     "label": "Max Landorus-Therian",
     "speed": 309,
     "owner": "Landorus-Therian"
-  },
-  {
-    "label": "Max Moltres",
-    "speed": 306,
-    "owner": "Moltres"
   },
   {
     "label": "Max Pecharunt",

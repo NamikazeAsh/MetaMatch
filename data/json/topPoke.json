@@ -1,58 +1,38 @@
 {
-  "Great Tusk": [
-    "Ground",
-    "Fighting"
-  ],
   "Gholdengo": [
     "Steel",
     "Ghost"
   ],
-  "Kingambit": [
-    "Dark",
-    "Steel"
+  "Great Tusk": [
+    "Ground",
+    "Fighting"
   ],
   "Zamazenta": [
     "Fighting"
-  ],
-  "Raging Bolt": [
-    "Electric",
-    "Dragon"
-  ],
-  "Ogerpon-Wellspring": [
-    "Grass",
-    "Water"
-  ],
-  "Samurott-Hisui": [
-    "Water",
-    "Dark"
   ],
   "Dragonite": [
     "Dragon",
     "Flying"
   ],
-  "Kyurem": [
+  "Kingambit": [
+    "Dark",
+    "Steel"
+  ],
+  "Roaring Moon": [
     "Dragon",
-    "Ice"
+    "Dark"
+  ],
+  "Ogerpon-Wellspring": [
+    "Grass",
+    "Water"
   ],
   "Iron Valiant": [
     "Fairy",
     "Fighting"
   ],
-  "Landorus-Therian": [
-    "Ground",
-    "Flying"
-  ],
-  "Slowking-Galar": [
-    "Poison",
-    "Psychic"
-  ],
-  "Ting-Lu": [
-    "Dark",
-    "Ground"
-  ],
-  "Corviknight": [
-    "Flying",
-    "Steel"
+  "Raging Bolt": [
+    "Electric",
+    "Dragon"
   ],
   "Glimmora": [
     "Rock",
@@ -62,26 +42,72 @@
     "Ground",
     "Flying"
   ],
-  "Dragapult": [
-    "Dragon",
-    "Ghost"
+  "Samurott-Hisui": [
+    "Water",
+    "Dark"
   ],
-  "Cinderace": [
-    "Fire"
+  "Landorus-Therian": [
+    "Ground",
+    "Flying"
+  ],
+  "Ting-Lu": [
+    "Dark",
+    "Ground"
+  ],
+  "Clefable": [
+    "Fairy"
+  ],
+  "Kyurem": [
+    "Dragon",
+    "Ice"
   ],
   "Iron Moth": [
     "Fire",
     "Poison"
   ],
+  "Corviknight": [
+    "Flying",
+    "Steel"
+  ],
+  "Dragapult": [
+    "Dragon",
+    "Ghost"
+  ],
+  "Slowking-Galar": [
+    "Poison",
+    "Psychic"
+  ],
+  "Cinderace": [
+    "Fire"
+  ],
+  "Skarmory": [
+    "Steel",
+    "Flying"
+  ],
+  "Pecharunt": [
+    "Poison",
+    "Ghost"
+  ],
+  "Cresselia": [
+    "Psychic"
+  ],
+  "Hatterene": [
+    "Psychic",
+    "Fairy"
+  ],
   "Iron Treads": [
     "Ground",
     "Steel"
   ],
-  "Clefable": [
-    "Fairy"
+  "Clodsire": [
+    "Poison",
+    "Ground"
   ],
-  "Hatterene": [
-    "Psychic",
+  "Deoxys-Speed": [
+    "Psychic"
+  ],
+  "Primarina": [
+    "Water",
     "Fairy"
   ],
   "Darkrai": [
@@ -91,33 +117,23 @@
     "Fire",
     "Flying"
   ],
-  "Skarmory": [
+  "Iron Crown": [
     "Steel",
-    "Flying"
-  ],
-  "Cresselia": [
     "Psychic"
   ],
-  "Pecharunt": [
-    "Poison",
-    "Ghost"
+  "Dondozo": [
+    "Water"
   ],
-  "Ogerpon": [
-    "Grass"
+  "Toxapex": [
+    "Poison",
+    "Water"
+  ],
+  "Alomomola": [
+    "Water"
   ],
   "Weezing-Galar": [
     "Poison",
     "Fairy"
-  ],
-  "Deoxys-Speed": [
-    "Psychic"
-  ],
-  "Ceruledge": [
-    "Fire",
-    "Ghost"
-  ],
-  "Alomomola": [
-    "Water"
   ],
   "Garganacl": [
     "Rock"
@@ -126,51 +142,40 @@
     "Water",
     "Dragon"
   ],
-  "Enamorus": [
-    "Fairy",
-    "Flying"
-  ],
-  "Clodsire": [
-    "Poison",
-    "Ground"
-  ],
-  "Sinistcha": [
-    "Grass",
-    "Ghost"
-  ],
-  "Primarina": [
-    "Water",
-    "Fairy"
-  ],
-  "Zapdos": [
-    "Electric",
-    "Flying"
-  ],
   "Excadrill": [
     "Ground",
     "Steel"
-  ],
-  "Tornadus-Therian": [
-    "Flying"
   ],
   "Heatran": [
     "Fire",
     "Steel"
   ],
-  "Hydrapple": [
-    "Grass",
-    "Dragon"
-  ],
-  "Tinkaton": [
-    "Fairy",
-    "Steel"
-  ],
-  "Dondozo": [
-    "Water"
+  "Ogerpon": [
+    "Grass"
   ],
   "Weavile": [
     "Dark",
     "Ice"
+  ],
+  "Sinistcha": [
+    "Grass",
+    "Ghost"
+  ],
+  "Zapdos": [
+    "Electric",
+    "Flying"
+  ],
+  "Ceruledge": [
+    "Fire",
+    "Ghost"
+  ],
+  "Enamorus": [
+    "Fairy",
+    "Flying"
+  ],
+  "Iron Boulder": [
+    "Rock",
+    "Psychic"
   ],
   "Ninetales": [
     "Fire"
@@ -178,87 +183,36 @@
   "Blissey": [
     "Normal"
   ],
-  "Rillaboom": [
-    "Grass"
-  ],
-  "Iron Crown": [
-    "Steel",
-    "Psychic"
-  ],
-  "Garchomp": [
-    "Dragon",
-    "Ground"
-  ],
-  "Hoopa-Unbound": [
-    "Psychic",
-    "Dark"
-  ],
-  "Roaring Moon": [
-    "Dragon",
-    "Dark"
-  ],
-  "Toxapex": [
-    "Poison",
-    "Water"
-  ],
-  "Tyranitar": [
-    "Rock",
-    "Dark"
-  ],
-  "Latias": [
-    "Dragon",
-    "Psychic"
-  ],
-  "Ursaluna": [
-    "Ground",
-    "Normal"
+  "Ribombee": [
+    "Bug",
+    "Fairy"
   ],
   "Ninetales-Alola": [
     "Ice",
     "Fairy"
   ],
-  "Volcanion": [
-    "Fire",
-    "Water"
+  "Tinkaton": [
+    "Fairy",
+    "Steel"
   ],
-  "Meowscarada": [
-    "Grass",
+  "Tyranitar": [
+    "Rock",
     "Dark"
+  ],
+  "Tornadus-Therian": [
+    "Flying"
+  ],
+  "Indeedee": [
+    "Psychic",
+    "Normal"
+  ],
+  "Garchomp": [
+    "Dragon",
+    "Ground"
   ],
   "Araquanid": [
     "Water",
     "Bug"
-  ],
-  "Blaziken": [
-    "Fire",
-    "Fighting"
-  ],
-  "Hippowdon": [
-    "Ground"
-  ],
-  "Hydreigon": [
-    "Dark",
-    "Dragon"
-  ],
-  "Ribombee": [
-    "Bug",
-    "Fairy"
-  ],
-  "Slither Wing": [
-    "Bug",
-    "Fighting"
-  ],
-  "Keldeo": [
-    "Water",
-    "Fighting"
-  ],
-  "Ogerpon-Cornerstone": [
-    "Grass",
-    "Rock"
-  ],
-  "Chesnaught": [
-    "Grass",
-    "Fighting"
   ],
   "Pelipper": [
     "Water",
@@ -268,502 +222,652 @@
     "Bug",
     "Dark"
   ],
-  "Maushold": [
+  "Ursaluna": [
+    "Ground",
     "Normal"
   ],
-  "Latios": [
-    "Dragon",
-    "Psychic"
+  "Hydrapple": [
+    "Grass",
+    "Dragon"
   ],
-  "Klefki": [
-    "Steel",
-    "Fairy"
-  ],
-  "Okidogi": [
-    "Poison",
-    "Fighting"
-  ],
-  "Iron Jugulis": [
-    "Dark",
-    "Flying"
-  ],
-  "Mandibuzz": [
-    "Dark",
-    "Flying"
-  ],
-  "Moltres-Galar": [
-    "Dark",
-    "Flying"
-  ],
-  "Hawlucha": [
-    "Fighting",
-    "Flying"
-  ],
-  "Iron Hands": [
-    "Fighting",
-    "Electric"
+  "Rillaboom": [
+    "Grass"
   ],
   "Scizor": [
     "Bug",
     "Steel"
   ],
-  "Serperior": [
-    "Grass"
+  "Hoopa-Unbound": [
+    "Psychic",
+    "Dark"
   ],
-  "Grimmsnarl": [
-    "Dark",
-    "Fairy"
-  ],
-  "Regieleki": [
-    "Electric"
+  "Hippowdon": [
+    "Ground"
   ],
   "Manaphy": [
     "Water"
   ],
-  "Azumarill": [
-    "Water",
-    "Fairy"
+  "Torkoal": [
+    "Fire"
   ],
-  "Kommo-o": [
+  "Volcanion": [
+    "Fire",
+    "Water"
+  ],
+  "Latias": [
     "Dragon",
-    "Fighting"
-  ],
-  "Venusaur": [
-    "Grass",
-    "Poison"
+    "Psychic"
   ],
   "Cloyster": [
     "Water",
     "Ice"
   ],
+  "Ogerpon-Cornerstone": [
+    "Grass",
+    "Rock"
+  ],
+  "Mandibuzz": [
+    "Dark",
+    "Flying"
+  ],
+  "Kommo-o": [
+    "Dragon",
+    "Fighting"
+  ],
+  "Okidogi": [
+    "Poison",
+    "Fighting"
+  ],
+  "Maushold": [
+    "Normal"
+  ],
   "Kingdra": [
     "Water",
     "Dragon"
   ],
-  "Torkoal": [
-    "Fire"
-  ],
-  "Tornadus": [
-    "Flying"
-  ],
-  "Zapdos-Galar": [
-    "Fighting",
-    "Flying"
-  ],
-  "Whimsicott": [
-    "Grass",
-    "Fairy"
-  ],
-  "Amoonguss": [
-    "Grass",
-    "Poison"
-  ],
-  "Haunter": [
-    "Ghost",
-    "Poison"
-  ],
-  "Klawf": [
-    "Rock"
-  ],
-  "Zarude": [
-    "Dark",
-    "Grass"
-  ],
-  "Fezandipiti": [
-    "Poison",
-    "Fairy"
-  ],
-  "Indeedee": [
-    "Psychic",
-    "Normal"
-  ],
-  "Iron Boulder": [
-    "Rock",
-    "Psychic"
-  ],
-  "Glastrier": [
-    "Ice"
-  ],
-  "Quaquaval": [
+  "Keldeo": [
     "Water",
     "Fighting"
   ],
-  "Goodra-Hisui": [
-    "Steel",
-    "Dragon"
-  ],
-  "Mimikyu": [
-    "Ghost",
-    "Fairy"
-  ],
-  "Articuno": [
-    "Ice",
-    "Flying"
-  ],
-  "Rotom-Wash": [
-    "Electric",
-    "Water"
-  ],
-  "Armarouge": [
-    "Fire",
+  "Latios": [
+    "Dragon",
     "Psychic"
   ],
-  "Barraskewda": [
-    "Water"
+  "Slither Wing": [
+    "Bug",
+    "Fighting"
   ],
   "Skeledirge": [
     "Fire",
     "Ghost"
   ],
-  "Arcanine-Hisui": [
-    "Fire",
-    "Rock"
+  "Klefki": [
+    "Steel",
+    "Fairy"
   ],
-  "Enamorus-Therian": [
-    "Fairy",
+  "Hawlucha": [
+    "Fighting",
     "Flying"
   ],
-  "Overqwil": [
-    "Dark",
+  "Amoonguss": [
+    "Grass",
     "Poison"
   ],
-  "Porygon-Z": [
-    "Normal"
-  ],
-  "Ditto": [
-    "Normal"
-  ],
-  "Greninja": [
-    "Water",
-    "Dark"
-  ],
-  "Brambleghast": [
-    "Grass",
-    "Ghost"
-  ],
-  "Kleavor": [
-    "Bug",
-    "Rock"
-  ],
-  "Tauros-Paldea-Blaze": [
-    "Fighting",
-    "Fire"
-  ],
-  "Suicune": [
+  "Barraskewda": [
     "Water"
   ],
-  "Mamoswine": [
-    "Ice",
-    "Ground"
-  ],
-  "Bronzong": [
-    "Steel",
-    "Psychic"
-  ],
-  "Fraxure": [
-    "Dragon"
-  ],
-  "Wo-Chien": [
+  "Zarude": [
     "Dark",
     "Grass"
   ],
-  "Typhlosion-Hisui": [
-    "Fire",
-    "Ghost"
-  ],
-  "Lilligant-Hisui": [
+  "Whimsicott": [
     "Grass",
-    "Fighting"
-  ],
-  "Breloom": [
-    "Grass",
-    "Fighting"
-  ],
-  "Magnezone": [
-    "Electric",
-    "Steel"
-  ],
-  "Metagross": [
-    "Steel",
-    "Psychic"
-  ],
-  "Froslass": [
-    "Ice",
-    "Ghost"
-  ],
-  "Talonflame": [
-    "Fire",
-    "Flying"
-  ],
-  "Bruxish": [
-    "Water",
-    "Psychic"
-  ],
-  "Polteageist": [
-    "Ghost"
-  ],
-  "Muk-Alola": [
-    "Poison",
-    "Dark"
-  ],
-  "Milotic": [
-    "Water"
-  ],
-  "Necrozma": [
-    "Psychic"
-  ],
-  "Pawmot": [
-    "Electric",
-    "Fighting"
-  ],
-  "Bellibolt": [
-    "Electric"
-  ],
-  "Gengar": [
-    "Ghost",
-    "Poison"
-  ],
-  "Mienshao": [
-    "Fighting"
-  ],
-  "Jirachi": [
-    "Steel",
-    "Psychic"
-  ],
-  "Comfey": [
     "Fairy"
   ],
-  "Umbreon": [
-    "Dark"
+  "Venusaur": [
+    "Grass",
+    "Poison"
   ],
-  "Espeon": [
-    "Psychic"
-  ],
-  "Bisharp": [
-    "Dark",
-    "Steel"
-  ],
-  "Basculegion": [
+  "Azumarill": [
     "Water",
-    "Ghost"
-  ],
-  "Scream Tail": [
-    "Fairy",
-    "Psychic"
-  ],
-  "Empoleon": [
-    "Water",
-    "Steel"
-  ],
-  "Chansey": [
-    "Normal"
-  ],
-  "Mew": [
-    "Psychic"
-  ],
-  "Oricorio-Sensu": [
-    "Ghost",
-    "Flying"
-  ],
-  "Swampert": [
-    "Water",
-    "Ground"
-  ],
-  "Kilowattrel": [
-    "Electric",
-    "Flying"
-  ],
-  "Salamence": [
-    "Dragon",
-    "Flying"
-  ],
-  "Toxicroak": [
-    "Poison",
-    "Fighting"
-  ],
-  "Gallade": [
-    "Psychic",
-    "Fighting"
+    "Fairy"
   ],
   "Tatsugiri": [
     "Dragon",
     "Water"
   ],
-  "Porygon2": [
+  "Iron Hands": [
+    "Fighting",
+    "Electric"
+  ],
+  "Meowscarada": [
+    "Grass",
+    "Dark"
+  ],
+  "Mimikyu": [
+    "Ghost",
+    "Fairy"
+  ],
+  "Hydreigon": [
+    "Dark",
+    "Dragon"
+  ],
+  "Chansey": [
     "Normal"
   ],
-  "Feraligatr": [
+  "Comfey": [
+    "Fairy"
+  ],
+  "Pawmot": [
+    "Electric",
+    "Fighting"
+  ],
+  "Regieleki": [
+    "Electric"
+  ],
+  "Moltres-Galar": [
+    "Dark",
+    "Flying"
+  ],
+  "Zoroark-Hisui": [
+    "Normal",
+    "Ghost"
+  ],
+  "Chesnaught": [
+    "Grass",
+    "Fighting"
+  ],
+  "Empoleon": [
+    "Water",
+    "Steel"
+  ],
+  "Fezandipiti": [
+    "Poison",
+    "Fairy"
+  ],
+  "Lilligant-Hisui": [
+    "Grass",
+    "Fighting"
+  ],
+  "Tentacruel": [
+    "Water",
+    "Poison"
+  ],
+  "Scream Tail": [
+    "Fairy",
+    "Psychic"
+  ],
+  "Wo-Chien": [
+    "Dark",
+    "Grass"
+  ],
+  "Armarouge": [
+    "Fire",
+    "Psychic"
+  ],
+  "Blaziken": [
+    "Fire",
+    "Fighting"
+  ],
+  "Greninja": [
+    "Water",
+    "Dark"
+  ],
+  "Zapdos-Galar": [
+    "Fighting",
+    "Flying"
+  ],
+  "Goodra-Hisui": [
+    "Steel",
+    "Dragon"
+  ],
+  "Golduck": [
     "Water"
+  ],
+  "Serperior": [
+    "Grass"
+  ],
+  "Meloetta": [
+    "Normal",
+    "Psychic"
+  ],
+  "Arcanine-Hisui": [
+    "Fire",
+    "Rock"
+  ],
+  "Rotom-Wash": [
+    "Electric",
+    "Water"
+  ],
+  "Brambleghast": [
+    "Grass",
+    "Ghost"
+  ],
+  "Klawf": [
+    "Rock"
+  ],
+  "Tornadus": [
+    "Flying"
+  ],
+  "Quaquaval": [
+    "Water",
+    "Fighting"
+  ],
+  "Glastrier": [
+    "Ice"
+  ],
+  "Basculegion": [
+    "Water",
+    "Ghost"
+  ],
+  "Jirachi": [
+    "Steel",
+    "Psychic"
+  ],
+  "Metagross": [
+    "Steel",
+    "Psychic"
+  ],
+  "Overqwil": [
+    "Dark",
+    "Poison"
+  ],
+  "Mamoswine": [
+    "Ice",
+    "Ground"
+  ],
+  "Suicune": [
+    "Water"
+  ],
+  "Crawdaunt": [
+    "Water",
+    "Dark"
   ],
   "Slowking": [
     "Water",
     "Psychic"
   ],
-  "Incineroar": [
-    "Fire",
+  "Ditto": [
+    "Normal"
+  ],
+  "Cobalion": [
+    "Steel",
+    "Fighting"
+  ],
+  "Polteageist": [
+    "Ghost"
+  ],
+  "Umbreon": [
     "Dark"
   ],
-  "Farigiraf": [
-    "Normal",
-    "Psychic"
+  "Talonflame": [
+    "Fire",
+    "Flying"
   ],
-  "Illumise": [
-    "Bug"
+  "Typhlosion-Hisui": [
+    "Fire",
+    "Ghost"
+  ],
+  "Froslass": [
+    "Ice",
+    "Ghost"
+  ],
+  "Toxicroak": [
+    "Poison",
+    "Fighting"
+  ],
+  "Staraptor": [
+    "Normal",
+    "Flying"
+  ],
+  "Copperajah": [
+    "Steel"
+  ],
+  "Grimmsnarl": [
+    "Dark",
+    "Fairy"
+  ],
+  "Hariyama": [
+    "Fighting"
+  ],
+  "Cetitan": [
+    "Ice"
+  ],
+  "Charizard": [
+    "Fire",
+    "Flying"
+  ],
+  "Leavanny": [
+    "Bug",
+    "Grass"
+  ],
+  "Breloom": [
+    "Grass",
+    "Fighting"
+  ],
+  "Sandy Shocks": [
+    "Electric",
+    "Ground"
+  ],
+  "Toxtricity": [
+    "Electric",
+    "Poison"
+  ],
+  "Enamorus-Therian": [
+    "Fairy",
+    "Flying"
+  ],
+  "Tauros-Paldea-Aqua": [
+    "Fighting",
+    "Water"
+  ],
+  "Salamence": [
+    "Dragon",
+    "Flying"
+  ],
+  "Gengar": [
+    "Ghost",
+    "Poison"
+  ],
+  "Smeargle": [
+    "Normal"
   ],
   "Haxorus": [
     "Dragon"
   ],
-  "Lucario": [
-    "Fighting",
+  "Muk-Alola": [
+    "Poison",
+    "Dark"
+  ],
+  "Cyclizar": [
+    "Dragon",
+    "Normal"
+  ],
+  "Magnezone": [
+    "Electric",
     "Steel"
   ],
-  "Regidrago": [
+  "Ambipom": [
+    "Normal"
+  ],
+  "Espeon": [
+    "Psychic"
+  ],
+  "Porygon2": [
+    "Normal"
+  ],
+  "Iron Jugulis": [
+    "Dark",
+    "Flying"
+  ],
+  "Inteleon": [
+    "Water"
+  ],
+  "Clawitzer": [
+    "Water"
+  ],
+  "Emboar": [
+    "Fire",
+    "Fighting"
+  ],
+  "Vileplume": [
+    "Grass",
+    "Poison"
+  ],
+  "Thundurus-Therian": [
+    "Electric",
+    "Flying"
+  ],
+  "Rhyperior": [
+    "Ground",
+    "Rock"
+  ],
+  "Porygon-Z": [
+    "Normal"
+  ],
+  "Deoxys-Defense": [
+    "Psychic"
+  ],
+  "Basculegion-F": [
+    "Water",
+    "Ghost"
+  ],
+  "Brute Bonnet": [
+    "Grass",
+    "Dark"
+  ],
+  "Quagsire": [
+    "Water",
+    "Ground"
+  ],
+  "Braviary-Hisui": [
+    "Psychic",
+    "Flying"
+  ],
+  "Infernape": [
+    "Fire",
+    "Fighting"
+  ],
+  "Gyarados": [
+    "Water",
+    "Flying"
+  ],
+  "Incineroar": [
+    "Fire",
+    "Dark"
+  ],
+  "Reuniclus": [
+    "Psychic"
+  ],
+  "Ursaring": [
+    "Normal"
+  ],
+  "Perrserker": [
+    "Steel"
+  ],
+  "Sandshrew-Alola": [
+    "Ice",
+    "Steel"
+  ],
+  "Slowbro-Galar": [
+    "Poison",
+    "Psychic"
+  ],
+  "Diancie": [
+    "Rock",
+    "Fairy"
+  ],
+  "Bellibolt": [
+    "Electric"
+  ],
+  "Kleavor": [
+    "Bug",
+    "Rock"
+  ],
+  "Pincurchin": [
+    "Electric"
+  ],
+  "Rotom-Frost": [
+    "Electric",
+    "Ice"
+  ],
+  "Flygon": [
+    "Ground",
     "Dragon"
   ],
   "Frosmoth": [
     "Ice",
     "Bug"
   ],
-  "Sudowoodo": [
+  "Drednaw": [
+    "Water",
     "Rock"
   ],
-  "Thundurus-Therian": [
+  "Decidueye-Hisui": [
+    "Grass",
+    "Fighting"
+  ],
+  "Snorlax": [
+    "Normal"
+  ],
+  "Necrozma": [
+    "Psychic"
+  ],
+  "Gallade": [
+    "Psychic",
+    "Fighting"
+  ],
+  "Houndstone": [
+    "Ghost"
+  ],
+  "Rotom-Heat": [
+    "Electric",
+    "Fire"
+  ],
+  "Regidrago": [
+    "Dragon"
+  ],
+  "Thundurus": [
     "Electric",
     "Flying"
   ],
-  "Crawdaunt": [
-    "Water",
-    "Dark"
-  ],
-  "Entei": [
-    "Fire"
-  ],
-  "Pincurchin": [
+  "Iron Thorns": [
+    "Rock",
     "Electric"
   ],
-  "Alcremie": [
-    "Fairy"
+  "Haunter": [
+    "Ghost",
+    "Poison"
   ],
-  "Reuniclus": [
-    "Psychic"
+  "Sandslash": [
+    "Ground"
   ],
-  "Shiftry": [
-    "Grass",
-    "Dark"
+  "Dragalge": [
+    "Poison",
+    "Dragon"
   ],
   "Torterra": [
     "Grass",
     "Ground"
   ],
-  "Zoroark-Hisui": [
-    "Normal",
-    "Ghost"
-  ],
-  "Diancie": [
-    "Rock",
-    "Fairy"
-  ],
-  "Clawitzer": [
-    "Water"
-  ],
-  "Yanmega": [
-    "Bug",
-    "Flying"
-  ],
-  "Staraptor": [
-    "Normal",
-    "Flying"
-  ],
-  "Gyarados": [
-    "Water",
-    "Flying"
-  ],
-  "Blastoise": [
-    "Water"
-  ],
-  "Sandy Shocks": [
-    "Electric",
-    "Ground"
-  ],
-  "Salazzle": [
-    "Poison",
+  "Entei": [
     "Fire"
   ],
-  "Charizard": [
-    "Fire",
-    "Flying"
+  "Mienshao": [
+    "Fighting"
   ],
-  "Brute Bonnet": [
-    "Grass",
-    "Dark"
-  ],
-  "Deoxys-Defense": [
-    "Psychic"
-  ],
-  "Donphan": [
-    "Ground"
-  ],
-  "Cinccino": [
-    "Normal"
-  ],
-  "Slowbro-Galar": [
-    "Poison",
-    "Psychic"
-  ],
-  "Lapras": [
-    "Water",
-    "Ice"
-  ],
-  "Spidops": [
-    "Bug"
-  ],
-  "Dudunsparce": [
-    "Normal"
-  ],
-  "Toxtricity": [
-    "Electric",
-    "Poison"
-  ],
-  "Ambipom": [
-    "Normal"
-  ],
-  "Electrode-Hisui": [
-    "Electric",
-    "Grass"
-  ],
-  "Minior": [
-    "Rock",
-    "Flying"
-  ],
-  "Eelektross": [
+  "Raikou": [
     "Electric"
   ],
-  "Raichu-Alola": [
-    "Electric",
+  "Cryogonal": [
+    "Ice"
+  ],
+  "Forretress": [
+    "Bug",
+    "Steel"
+  ],
+  "Bronzong": [
+    "Steel",
     "Psychic"
+  ],
+  "Slowbro": [
+    "Water",
+    "Psychic"
+  ],
+  "Mew": [
+    "Psychic"
+  ],
+  "Probopass": [
+    "Rock",
+    "Steel"
+  ],
+  "Iron Leaves": [
+    "Grass",
+    "Psychic"
+  ],
+  "Terrakion": [
+    "Rock",
+    "Fighting"
+  ],
+  "Sawsbuck": [
+    "Normal",
+    "Grass"
+  ],
+  "Feraligatr": [
+    "Water"
+  ],
+  "Sableye": [
+    "Dark",
+    "Ghost"
+  ],
+  "Cramorant": [
+    "Flying",
+    "Water"
+  ],
+  "Gastrodon": [
+    "Water",
+    "Ground"
   ],
   "Chandelure": [
     "Ghost",
     "Fire"
   ],
-  "Braviary-Hisui": [
-    "Psychic",
-    "Flying"
+  "Arbok": [
+    "Poison"
   ],
-  "Vikavolt": [
-    "Bug",
-    "Electric"
+  "Carbink": [
+    "Rock",
+    "Fairy"
+  ],
+  "Conkeldurr": [
+    "Fighting"
+  ],
+  "Milotic": [
+    "Water"
+  ],
+  "Gardevoir": [
+    "Psychic",
+    "Fairy"
+  ],
+  "Raichu-Alola": [
+    "Electric",
+    "Psychic"
   ],
   "Jolteon": [
     "Electric"
   ],
-  "Venomoth": [
-    "Bug",
+  "Virizion": [
+    "Grass",
+    "Fighting"
+  ],
+  "Rotom-Mow": [
+    "Electric",
+    "Grass"
+  ],
+  "Ludicolo": [
+    "Water",
+    "Grass"
+  ],
+  "Sylveon": [
+    "Fairy"
+  ],
+  "Flamigo": [
+    "Flying",
+    "Fighting"
+  ],
+  "Oricorio-Sensu": [
+    "Ghost",
+    "Flying"
+  ],
+  "Revavroom": [
+    "Steel",
     "Poison"
   ],
-  "Flygon": [
-    "Ground",
-    "Dragon"
+  "Gogoat": [
+    "Grass"
+  ],
+  "Lycanroc-Dusk": [
+    "Rock"
   ],
   "Azelf": [
     "Psychic"
@@ -772,1891 +876,1778 @@
     "Grass",
     "Fire"
   ],
-  "Forretress": [
-    "Bug",
-    "Steel"
-  ],
-  "Indeedee-F": [
-    "Psychic",
-    "Normal"
-  ],
   "Krookodile": [
     "Ground",
     "Dark"
   ],
-  "Inteleon": [
-    "Water"
-  ],
-  "Thundurus": [
-    "Electric",
-    "Flying"
-  ],
-  "Lycanroc-Dusk": [
-    "Rock"
-  ],
-  "Persian-Alola": [
-    "Dark"
-  ],
-  "Smeargle": [
-    "Normal"
-  ],
-  "Cyclizar": [
-    "Dragon",
-    "Normal"
-  ],
-  "Florges": [
-    "Fairy"
-  ],
-  "Cetitan": [
-    "Ice"
-  ],
-  "Snorlax": [
-    "Normal"
-  ],
-  "Iron Thorns": [
-    "Rock",
-    "Electric"
-  ],
-  "Leavanny": [
-    "Bug",
-    "Grass"
-  ],
-  "Infernape": [
-    "Fire",
-    "Fighting"
-  ],
-  "Tentacruel": [
-    "Water",
-    "Poison"
-  ],
-  "Sylveon": [
-    "Fairy"
-  ],
-  "Mabosstiff": [
-    "Dark"
-  ],
-  "Conkeldurr": [
-    "Fighting"
-  ],
-  "Cramorant": [
-    "Flying",
-    "Water"
-  ],
-  "Slowbro": [
-    "Water",
-    "Psychic"
-  ],
-  "Crabominable": [
-    "Fighting",
-    "Ice"
-  ],
-  "Basculegion-F": [
-    "Water",
-    "Ghost"
-  ],
-  "Vaporeon": [
-    "Water"
-  ],
-  "Houndoom": [
-    "Dark",
-    "Fire"
-  ],
-  "Carbink": [
-    "Rock",
-    "Fairy"
-  ],
-  "Cryogonal": [
-    "Ice"
-  ],
-  "Gardevoir": [
-    "Psychic",
-    "Fairy"
-  ],
-  "Lilligant": [
-    "Grass"
-  ],
-  "Houndstone": [
-    "Ghost"
-  ],
-  "Sableye": [
-    "Dark",
-    "Ghost"
-  ],
-  "Meloetta": [
-    "Normal",
-    "Psychic"
-  ],
-  "Tsareena": [
-    "Grass"
-  ],
-  "Politoed": [
-    "Water"
-  ],
-  "Raikou": [
-    "Electric"
-  ],
-  "Hoopa": [
-    "Psychic",
-    "Ghost"
-  ],
-  "Flamigo": [
-    "Flying",
-    "Fighting"
-  ],
-  "Sawsbuck": [
-    "Normal",
-    "Grass"
-  ],
-  "Arbok": [
-    "Poison"
-  ],
-  "Rabsca": [
-    "Bug",
-    "Psychic"
-  ],
-  "Quagsire": [
-    "Water",
-    "Ground"
-  ],
-  "Grafaiai": [
+  "Salazzle": [
     "Poison",
-    "Normal"
-  ],
-  "Malamar": [
-    "Dark",
-    "Psychic"
-  ],
-  "Arcanine": [
     "Fire"
   ],
-  "Rotom-Frost": [
-    "Electric",
-    "Ice"
-  ],
-  "Toucannon": [
-    "Normal",
-    "Flying"
-  ],
-  "Hariyama": [
-    "Fighting"
-  ],
-  "Tauros": [
-    "Normal"
-  ],
-  "Avalugg-Hisui": [
-    "Ice",
-    "Rock"
-  ],
-  "Veluza": [
-    "Water",
+  "Medicham": [
+    "Fighting",
     "Psychic"
   ],
-  "Probopass": [
-    "Rock",
+  "Lucario": [
+    "Fighting",
     "Steel"
-  ],
-  "Cobalion": [
-    "Steel",
-    "Fighting"
   ],
   "Goodra": [
     "Dragon"
   ],
-  "Heracross": [
-    "Bug",
-    "Fighting"
-  ],
-  "Vileplume": [
-    "Grass",
+  "Muk": [
     "Poison"
   ],
-  "Articuno-Galar": [
-    "Psychic",
-    "Flying"
-  ],
-  "Munkidori": [
-    "Poison",
-    "Psychic"
-  ],
-  "Mismagius": [
-    "Ghost"
-  ],
-  "Arboliva": [
-    "Grass",
-    "Normal"
-  ],
-  "Shaymin": [
-    "Grass"
-  ],
-  "Greedent": [
-    "Normal"
-  ],
-  "Floatzel": [
-    "Water"
-  ],
-  "Meowstic": [
-    "Psychic"
-  ],
-  "Rhyperior": [
-    "Ground",
+  "Magcargo": [
+    "Fire",
     "Rock"
   ],
-  "Drifblim": [
-    "Ghost",
+  "Swampert": [
+    "Water",
+    "Ground"
+  ],
+  "Donphan": [
+    "Ground"
+  ],
+  "Bisharp": [
+    "Dark",
+    "Steel"
+  ],
+  "Dodrio": [
+    "Normal",
     "Flying"
   ],
   "Palossand": [
     "Ghost",
     "Ground"
   ],
-  "Toedscruel": [
-    "Ground",
-    "Grass"
-  ],
-  "Golurk": [
-    "Ground",
-    "Ghost"
-  ],
-  "Dragalge": [
-    "Poison",
-    "Dragon"
-  ],
-  "Rotom-Heat": [
-    "Electric",
-    "Fire"
-  ],
-  "Gastrodon": [
-    "Water",
-    "Ground"
-  ],
-  "Rotom-Mow": [
-    "Electric",
-    "Grass"
-  ],
-  "Primeape": [
-    "Fighting"
-  ],
-  "Decidueye": [
-    "Grass",
-    "Ghost"
-  ],
-  "Drednaw": [
-    "Water",
-    "Rock"
-  ],
-  "Exeggutor-Alola": [
-    "Grass",
-    "Dragon"
-  ],
-  "Hitmonlee": [
-    "Fighting"
-  ],
-  "Decidueye-Hisui": [
-    "Grass",
-    "Fighting"
-  ],
-  "Galvantula": [
-    "Bug",
-    "Electric"
-  ],
-  "Zoroark": [
-    "Dark"
-  ],
-  "Trevenant": [
-    "Ghost",
-    "Grass"
-  ],
-  "Iron Leaves": [
-    "Grass",
-    "Psychic"
-  ],
-  "Sceptile": [
-    "Grass"
-  ],
-  "Lurantis": [
-    "Grass"
-  ],
-  "Leafeon": [
-    "Grass"
-  ],
-  "Regice": [
-    "Ice"
-  ],
-  "Hitmontop": [
-    "Fighting"
-  ],
-  "Morpeko": [
-    "Electric",
-    "Dark"
-  ],
-  "Sandslash-Alola": [
-    "Ice",
-    "Steel"
-  ],
-  "Lycanroc": [
-    "Rock"
-  ],
-  "Noivern": [
-    "Flying",
-    "Dragon"
-  ],
-  "Abomasnow": [
-    "Grass",
-    "Ice"
-  ],
-  "Thwackey": [
-    "Grass"
-  ],
-  "Granbull": [
-    "Fairy"
-  ],
-  "Orthworm": [
-    "Steel"
-  ],
-  "Tropius": [
-    "Grass",
-    "Flying"
-  ],
-  "Cacturne": [
-    "Grass",
-    "Dark"
-  ],
-  "Revavroom": [
-    "Steel",
-    "Poison"
-  ],
-  "Mesprit": [
-    "Psychic"
-  ],
-  "Ampharos": [
-    "Electric"
-  ],
-  "Golem": [
-    "Rock",
-    "Ground"
-  ],
-  "Regirock": [
-    "Rock"
-  ],
-  "Bombirdier": [
-    "Flying",
-    "Dark"
-  ],
-  "Dusclops": [
-    "Ghost"
-  ],
-  "Glaceon": [
-    "Ice"
-  ],
-  "Avalugg": [
-    "Ice"
-  ],
-  "Bellossom": [
-    "Grass"
-  ],
-  "Meganium": [
-    "Grass"
-  ],
-  "Golduck": [
+  "Blastoise": [
     "Water"
   ],
-  "Typhlosion": [
-    "Fire"
-  ],
-  "Delphox": [
-    "Fire",
+  "Farigiraf": [
+    "Normal",
     "Psychic"
   ],
-  "Ludicolo": [
-    "Water",
-    "Grass"
-  ],
-  "Sneasel-Hisui": [
-    "Fighting",
-    "Poison"
-  ],
-  "Muk": [
-    "Poison"
+  "Minior": [
+    "Rock",
+    "Flying"
   ],
   "Falinks": [
     "Fighting"
   ],
-  "Kricketune": [
-    "Bug"
-  ],
-  "Braviary": [
-    "Normal",
-    "Flying"
-  ],
-  "Registeel": [
-    "Steel"
-  ],
-  "Tauros-Paldea-Aqua": [
-    "Fighting",
+  "Vaporeon": [
     "Water"
   ],
-  "Duraludon": [
-    "Steel",
-    "Dragon"
+  "Shaymin": [
+    "Grass"
   ],
-  "Exeggcute": [
-    "Grass",
-    "Psychic"
-  ],
-  "Skuntank": [
-    "Poison",
-    "Dark"
-  ],
-  "Sandslash": [
-    "Ground"
-  ],
-  "Growlithe": [
-    "Fire"
-  ],
-  "Wigglytuff": [
-    "Normal",
+  "Alcremie": [
     "Fairy"
   ],
-  "Pikachu": [
-    "Electric"
+  "Munkidori": [
+    "Poison",
+    "Psychic"
   ],
-  "Sandaconda": [
-    "Ground"
+  "Floatzel": [
+    "Water"
   ],
-  "Masquerain": [
-    "Bug",
+  "Sceptile": [
+    "Grass"
+  ],
+  "Toucannon": [
+    "Normal",
     "Flying"
   ],
-  "Pyroar": [
-    "Fire",
-    "Normal"
-  ],
-  "Terrakion": [
-    "Rock",
-    "Fighting"
-  ],
-  "Emboar": [
-    "Fire",
-    "Fighting"
-  ],
-  "Zangoose": [
-    "Normal"
-  ],
-  "Golem-Alola": [
-    "Rock",
-    "Electric"
-  ],
-  "Dunsparce": [
-    "Normal"
-  ],
-  "Rampardos": [
-    "Rock"
-  ],
-  "Slaking": [
-    "Normal"
-  ],
-  "Mudsdale": [
-    "Ground"
-  ],
-  "Dusknoir": [
-    "Ghost"
-  ],
-  "Scyther": [
-    "Bug",
+  "Articuno-Galar": [
+    "Psychic",
     "Flying"
   ],
-  "Poliwrath": [
-    "Water",
-    "Fighting"
-  ],
-  "Raichu": [
-    "Electric"
+  "Uxie": [
+    "Psychic"
   ],
   "Scrafty": [
     "Dark",
     "Fighting"
   ],
-  "Flapple": [
+  "Magmortar": [
+    "Fire"
+  ],
+  "Sandslash-Alola": [
+    "Ice",
+    "Steel"
+  ],
+  "Qwilfish": [
+    "Water",
+    "Poison"
+  ],
+  "Arcanine": [
+    "Fire"
+  ],
+  "Slaking": [
+    "Normal"
+  ],
+  "Gothitelle": [
+    "Psychic"
+  ],
+  "Mismagius": [
+    "Ghost"
+  ],
+  "Delphox": [
+    "Fire",
+    "Psychic"
+  ],
+  "Rabsca": [
+    "Bug",
+    "Psychic"
+  ],
+  "Hattrem": [
+    "Psychic"
+  ],
+  "Rampardos": [
+    "Rock"
+  ],
+  "Decidueye": [
+    "Grass",
+    "Ghost"
+  ],
+  "Toedscruel": [
+    "Ground",
+    "Grass"
+  ],
+  "Scyther": [
+    "Bug",
+    "Flying"
+  ],
+  "Orthworm": [
+    "Steel"
+  ],
+  "Galvantula": [
+    "Bug",
+    "Electric"
+  ],
+  "Regice": [
+    "Ice"
+  ],
+  "Cinccino": [
+    "Normal"
+  ],
+  "Politoed": [
+    "Water"
+  ],
+  "Registeel": [
+    "Steel"
+  ],
+  "Lycanroc": [
+    "Rock"
+  ],
+  "Fraxure": [
+    "Dragon"
+  ],
+  "Morpeko": [
+    "Electric",
+    "Dark"
+  ],
+  "Electrode-Hisui": [
+    "Electric",
+    "Grass"
+  ],
+  "Mesprit": [
+    "Psychic"
+  ],
+  "Drifblim": [
+    "Ghost",
+    "Flying"
+  ],
+  "Grafaiai": [
+    "Poison",
+    "Normal"
+  ],
+  "Hitmonlee": [
+    "Fighting"
+  ],
+  "Yanmega": [
+    "Bug",
+    "Flying"
+  ],
+  "Swalot": [
+    "Poison"
+  ],
+  "Heracross": [
+    "Bug",
+    "Fighting"
+  ],
+  "Surskit": [
+    "Bug",
+    "Water"
+  ],
+  "Gumshoos": [
+    "Normal"
+  ],
+  "Tsareena": [
+    "Grass"
+  ],
+  "Tauros-Paldea-Blaze": [
+    "Fighting",
+    "Fire"
+  ],
+  "Meowstic": [
+    "Psychic"
+  ],
+  "Exeggutor": [
+    "Grass",
+    "Psychic"
+  ],
+  "Noivern": [
+    "Flying",
+    "Dragon"
+  ],
+  "Hoopa": [
+    "Psychic",
+    "Ghost"
+  ],
+  "Primeape": [
+    "Fighting"
+  ],
+  "Dudunsparce": [
+    "Normal"
+  ],
+  "Arboliva": [
+    "Grass",
+    "Normal"
+  ],
+  "Lilligant": [
+    "Grass"
+  ],
+  "Vikavolt": [
+    "Bug",
+    "Electric"
+  ],
+  "Poliwrath": [
+    "Water",
+    "Fighting"
+  ],
+  "Glaceon": [
+    "Ice"
+  ],
+  "Golurk": [
+    "Ground",
+    "Ghost"
+  ],
+  "Duraludon": [
+    "Steel",
+    "Dragon"
+  ],
+  "Kilowattrel": [
+    "Electric",
+    "Flying"
+  ],
+  "Golem": [
+    "Rock",
+    "Ground"
+  ],
+  "Komala": [
+    "Normal"
+  ],
+  "Sudowoodo": [
+    "Rock"
+  ],
+  "Mabosstiff": [
+    "Dark"
+  ],
+  "Tauros": [
+    "Normal"
+  ],
+  "Magneton": [
+    "Electric",
+    "Steel"
+  ],
+  "Flareon": [
+    "Fire"
+  ],
+  "Shiftry": [
+    "Grass",
+    "Dark"
+  ],
+  "Indeedee-F": [
+    "Psychic",
+    "Normal"
+  ],
+  "Altaria": [
+    "Dragon",
+    "Flying"
+  ],
+  "Florges": [
+    "Fairy"
+  ],
+  "Abomasnow": [
+    "Grass",
+    "Ice"
+  ],
+  "Meganium": [
+    "Grass"
+  ],
+  "Squawkabilly": [
+    "Normal",
+    "Flying"
+  ],
+  "Typhlosion": [
+    "Fire"
+  ],
+  "Chimecho": [
+    "Psychic"
+  ],
+  "Electivire": [
+    "Electric"
+  ],
+  "Exeggcute": [
+    "Grass",
+    "Psychic"
+  ],
+  "Zoroark": [
+    "Dark"
+  ],
+  "Avalugg": [
+    "Ice"
+  ],
+  "Beartic": [
+    "Ice"
+  ],
+  "Golem-Alola": [
+    "Rock",
+    "Electric"
+  ],
+  "Lapras": [
+    "Water",
+    "Ice"
+  ],
+  "Dusclops": [
+    "Ghost"
+  ],
+  "Zebstrika": [
+    "Electric"
+  ],
+  "Spidops": [
+    "Bug"
+  ],
+  "Oricorio-Pom-Pom": [
+    "Electric",
+    "Flying"
+  ],
+  "Exeggutor-Alola": [
     "Grass",
     "Dragon"
   ],
-  "Regigigas": [
-    "Normal"
+  "Mudsdale": [
+    "Ground"
   ],
-  "Swanna": [
-    "Water",
+  "Avalugg-Hisui": [
+    "Ice",
+    "Rock"
+  ],
+  "Dedenne": [
+    "Electric",
+    "Fairy"
+  ],
+  "Masquerain": [
+    "Bug",
     "Flying"
   ],
-  "Combusken": [
-    "Fire",
+  "Wigglytuff": [
+    "Normal",
+    "Fairy"
+  ],
+  "Jumpluff": [
+    "Grass",
+    "Flying"
+  ],
+  "Eiscue": [
+    "Ice"
+  ],
+  "Swadloon": [
+    "Bug",
+    "Grass"
+  ],
+  "Weezing": [
+    "Poison"
+  ],
+  "Articuno": [
+    "Ice",
+    "Flying"
+  ],
+  "Hitmontop": [
     "Fighting"
   ],
-  "Crocalor": [
+  "Coalossal": [
+    "Rock",
     "Fire"
   ],
   "Spiritomb": [
     "Ghost",
     "Dark"
   ],
-  "Magmortar": [
-    "Fire"
-  ],
-  "Beartic": [
-    "Ice"
-  ],
-  "Pineco": [
-    "Bug"
-  ],
-  "Bastiodon": [
-    "Rock",
-    "Steel"
-  ],
-  "Flareon": [
-    "Fire"
-  ],
-  "Lanturn": [
-    "Water",
-    "Electric"
-  ],
-  "Uxie": [
+  "Hypno": [
     "Psychic"
   ],
-  "Altaria": [
-    "Dragon",
-    "Flying"
+  "Regirock": [
+    "Rock"
   ],
-  "Komala": [
-    "Normal"
+  "Sneasel-Hisui": [
+    "Fighting",
+    "Poison"
+  ],
+  "Eelektross": [
+    "Electric"
   ],
   "Dachsbun": [
     "Fairy"
   ],
-  "Perrserker": [
-    "Steel"
-  ],
-  "Exeggutor": [
-    "Grass",
+  "Malamar": [
+    "Dark",
     "Psychic"
   ],
-  "Gligar": [
-    "Ground",
+  "Persian-Alola": [
+    "Dark"
+  ],
+  "Wugtrio": [
+    "Water"
+  ],
+  "Venomoth": [
+    "Bug",
+    "Poison"
+  ],
+  "Electrode": [
+    "Electric"
+  ],
+  "Qwilfish-Hisui": [
+    "Dark",
+    "Poison"
+  ],
+  "Persian": [
+    "Normal"
+  ],
+  "Furret": [
+    "Normal"
+  ],
+  "Veluza": [
+    "Water",
+    "Psychic"
+  ],
+  "Swanna": [
+    "Water",
     "Flying"
+  ],
+  "Pikachu": [
+    "Electric"
+  ],
+  "Bruxish": [
+    "Water",
+    "Psychic"
   ],
   "Basculin": [
     "Water"
-  ],
-  "Vespiquen": [
-    "Bug",
-    "Flying"
-  ],
-  "Electivire": [
-    "Electric"
-  ],
-  "Sunflora": [
-    "Grass"
-  ],
-  "Magcargo": [
-    "Fire",
-    "Rock"
-  ],
-  "Eiscue": [
-    "Ice"
-  ],
-  "Hitmonchan": [
-    "Fighting"
-  ],
-  "Lycanroc-Midnight": [
-    "Rock"
-  ],
-  "Oricorio-Pa'u": [
-    "Psychic",
-    "Flying"
-  ],
-  "Ursaring": [
-    "Normal"
   ],
   "Rhydon": [
     "Ground",
     "Rock"
   ],
-  "Furret": [
-    "Normal"
-  ],
-  "Passimian": [
-    "Fighting"
-  ],
-  "Honchkrow": [
-    "Dark",
-    "Flying"
-  ],
-  "Salandit": [
-    "Poison",
-    "Fire"
-  ],
-  "Servine": [
-    "Grass"
-  ],
-  "Cottonee": [
-    "Grass",
-    "Fairy"
-  ],
-  "Chimecho": [
-    "Psychic"
-  ],
-  "Oricorio-Pom-Pom": [
-    "Electric",
-    "Flying"
-  ],
-  "Whiscash": [
-    "Water",
+  "Camerupt": [
+    "Fire",
     "Ground"
   ],
-  "Vigoroth": [
-    "Normal"
-  ],
-  "Victreebel": [
-    "Grass",
-    "Poison"
-  ],
-  "Wugtrio": [
-    "Water"
-  ],
-  "Gurdurr": [
-    "Fighting"
-  ],
-  "Luvdisc": [
-    "Water"
-  ],
-  "Coalossal": [
-    "Rock",
-    "Fire"
+  "Bellossom": [
+    "Grass"
   ],
   "Dipplin": [
     "Grass",
     "Dragon"
   ],
-  "Seviper": [
-    "Poison"
-  ],
-  "Poochyena": [
-    "Dark"
-  ],
-  "Weezing": [
-    "Poison"
-  ],
-  "Zebstrika": [
-    "Electric"
-  ],
-  "Virizion": [
-    "Grass",
-    "Fighting"
-  ],
-  "Magneton": [
-    "Electric",
-    "Steel"
-  ],
-  "Trapinch": [
-    "Ground"
-  ],
-  "Gothitelle": [
-    "Psychic"
-  ],
-  "Rotom": [
-    "Electric",
-    "Ghost"
-  ],
-  "Wyrdeer": [
-    "Normal",
-    "Psychic"
-  ],
-  "Geodude": [
-    "Rock",
-    "Ground"
-  ],
-  "Clefairy": [
-    "Fairy"
-  ],
-  "Piloswine": [
-    "Ice",
-    "Ground"
-  ],
-  "Copperajah": [
-    "Steel"
-  ],
-  "Oranguru": [
-    "Normal",
-    "Psychic"
-  ],
-  "Oricorio": [
-    "Fire",
-    "Flying"
-  ],
-  "Lumineon": [
-    "Water"
-  ],
-  "Ivysaur": [
-    "Grass",
-    "Poison"
-  ],
-  "Girafarig": [
-    "Normal",
-    "Psychic"
-  ],
-  "Dugtrio-Alola": [
-    "Ground",
-    "Steel"
-  ],
-  "Misdreavus": [
-    "Ghost"
-  ],
-  "Samurott": [
-    "Water"
-  ],
-  "Phanpy": [
-    "Ground"
-  ],
-  "Minun": [
-    "Electric"
-  ],
-  "Naclstack": [
-    "Rock"
-  ],
-  "Medicham": [
-    "Fighting",
-    "Psychic"
-  ],
-  "Bulbasaur": [
-    "Grass",
-    "Poison"
-  ],
-  "Luxray": [
-    "Electric"
-  ],
-  "Hattrem": [
-    "Psychic"
-  ],
-  "Squirtle": [
-    "Water"
-  ],
-  "Vullaby": [
-    "Dark",
-    "Flying"
-  ],
-  "Tinkatuff": [
-    "Fairy",
-    "Steel"
-  ],
-  "Persian": [
+  "Zangoose": [
     "Normal"
-  ],
-  "Dragonair": [
-    "Dragon"
-  ],
-  "Sinistea": [
-    "Ghost"
-  ],
-  "Camerupt": [
-    "Fire",
-    "Ground"
-  ],
-  "Noctowl": [
-    "Normal",
-    "Flying"
-  ],
-  "Banette": [
-    "Ghost"
-  ],
-  "Gumshoos": [
-    "Normal"
-  ],
-  "Jumpluff": [
-    "Grass",
-    "Flying"
-  ],
-  "Ariados": [
-    "Bug",
-    "Poison"
-  ],
-  "Volbeat": [
-    "Bug"
-  ],
-  "Dugtrio": [
-    "Ground"
-  ],
-  "Riolu": [
-    "Fighting"
-  ],
-  "Magikarp": [
-    "Water"
-  ],
-  "Meowth": [
-    "Normal"
-  ],
-  "Pachirisu": [
-    "Electric"
   ],
   "Dewgong": [
     "Water",
     "Ice"
   ],
-  "Timburr": [
-    "Fighting"
-  ],
-  "Spoink": [
-    "Psychic"
-  ],
-  "Bounsweet": [
+  "Leafeon": [
     "Grass"
   ],
-  "Feebas": [
-    "Water"
-  ],
-  "Slowpoke": [
-    "Water",
-    "Psychic"
+  "Victreebel": [
+    "Grass",
+    "Poison"
   ],
   "Appletun": [
     "Grass",
     "Dragon"
   ],
-  "Squawkabilly": [
+  "Trevenant": [
+    "Ghost",
+    "Grass"
+  ],
+  "Crabominable": [
+    "Fighting",
+    "Ice"
+  ],
+  "Samurott": [
+    "Water"
+  ],
+  "Stonjourner": [
+    "Rock"
+  ],
+  "Dusknoir": [
+    "Ghost"
+  ],
+  "Noctowl": [
     "Normal",
     "Flying"
   ],
-  "Electrode": [
-    "Electric"
+  "Misdreavus": [
+    "Ghost"
   ],
-  "Vivillon": [
+  "Luvdisc": [
+    "Water"
+  ],
+  "Beldum": [
+    "Steel",
+    "Psychic"
+  ],
+  "Pyroar": [
+    "Fire",
+    "Normal"
+  ],
+  "Ariados": [
     "Bug",
+    "Poison"
+  ],
+  "Regigigas": [
+    "Normal"
+  ],
+  "Squirtle": [
+    "Water"
+  ],
+  "Bulbasaur": [
+    "Grass",
+    "Poison"
+  ],
+  "Braviary": [
+    "Normal",
+    "Flying"
+  ],
+  "Sandaconda": [
+    "Ground"
+  ],
+  "Volbeat": [
+    "Bug"
+  ],
+  "Sunflora": [
+    "Grass"
+  ],
+  "Eevee": [
+    "Normal"
+  ],
+  "Dugtrio": [
+    "Ground"
+  ],
+  "Honchkrow": [
+    "Dark",
+    "Flying"
+  ],
+  "Wooper": [
+    "Water",
+    "Ground"
+  ],
+  "Rotom-Fan": [
+    "Electric",
     "Flying"
   ],
   "Delibird": [
     "Ice",
     "Flying"
   ],
-  "Stonjourner": [
-    "Rock"
+  "Whiscash": [
+    "Water",
+    "Ground"
   ],
-  "Qwilfish-Hisui": [
-    "Dark",
-    "Poison"
+  "Flapple": [
+    "Grass",
+    "Dragon"
   ],
-  "Tynamo": [
+  "Girafarig": [
+    "Normal",
+    "Psychic"
+  ],
+  "Greedent": [
+    "Normal"
+  ],
+  "Glalie": [
+    "Ice"
+  ],
+  "Ampharos": [
     "Electric"
   ],
-  "Plusle": [
+  "Dugtrio-Alola": [
+    "Ground",
+    "Steel"
+  ],
+  "Cacturne": [
+    "Grass",
+    "Dark"
+  ],
+  "Lurantis": [
+    "Grass"
+  ],
+  "Luxray": [
+    "Electric"
+  ],
+  "Wyrdeer": [
+    "Normal",
+    "Psychic"
+  ],
+  "Lanturn": [
+    "Water",
     "Electric"
   ],
   "Grumpig": [
     "Psychic"
   ],
-  "Hypno": [
-    "Psychic"
-  ],
-  "Shroodle": [
-    "Poison",
+  "Oinkologne-F": [
     "Normal"
   ],
-  "Murkrow": [
+  "Bastiodon": [
+    "Rock",
+    "Steel"
+  ],
+  "Houndoom": [
     "Dark",
-    "Flying"
-  ],
-  "Floragato": [
-    "Grass"
-  ],
-  "Toedscool": [
-    "Ground",
-    "Grass"
-  ],
-  "Bayleef": [
-    "Grass"
-  ],
-  "Seedot": [
-    "Grass"
-  ],
-  "Sliggoo-Hisui": [
-    "Steel",
-    "Dragon"
-  ],
-  "Swalot": [
-    "Poison"
-  ],
-  "Wooper": [
-    "Water",
-    "Ground"
-  ],
-  "Metang": [
-    "Steel",
-    "Psychic"
-  ],
-  "Wartortle": [
-    "Water"
-  ],
-  "Calyrex": [
-    "Psychic",
-    "Grass"
-  ],
-  "Hippopotas": [
-    "Ground"
-  ],
-  "Grovyle": [
-    "Grass"
-  ],
-  "Charjabug": [
-    "Bug",
-    "Electric"
-  ],
-  "Rellor": [
-    "Bug"
-  ],
-  "Gogoat": [
-    "Grass"
-  ],
-  "Munchlax": [
-    "Normal"
-  ],
-  "Rockruff-Dusk": [
-    "Rock"
-  ],
-  "Stantler": [
-    "Normal"
-  ],
-  "Mightyena": [
-    "Dark"
-  ],
-  "Totodile": [
-    "Water"
-  ],
-  "Grookey": [
-    "Grass"
-  ],
-  "Cranidos": [
-    "Rock"
-  ],
-  "Fuecoco": [
     "Fire"
   ],
-  "Mienfoo": [
-    "Fighting"
+  "Tropius": [
+    "Grass",
+    "Flying"
   ],
-  "Finneon": [
+  "Illumise": [
+    "Bug"
+  ],
+  "Seadra": [
     "Water"
   ],
-  "Impidimp": [
-    "Dark",
-    "Fairy"
-  ],
-  "Rufflet": [
-    "Normal",
-    "Flying"
-  ],
-  "Arctibax": [
-    "Dragon",
-    "Ice"
-  ],
-  "Monferno": [
-    "Fire",
-    "Fighting"
-  ],
-  "Gloom": [
-    "Grass",
-    "Poison"
-  ],
-  "Slakoth": [
-    "Normal"
-  ],
-  "Tandemaus": [
-    "Normal"
-  ],
-  "Drowzee": [
-    "Psychic"
-  ],
-  "Larvitar": [
-    "Rock",
-    "Ground"
-  ],
-  "Joltik": [
-    "Bug",
+  "Raichu": [
     "Electric"
   ],
-  "Dodrio": [
-    "Normal",
+  "Oricorio": [
+    "Fire",
     "Flying"
   ],
-  "Cutiefly": [
+  "Vivillon": [
     "Bug",
-    "Fairy"
-  ],
-  "Starly": [
-    "Normal",
     "Flying"
   ],
-  "Duskull": [
-    "Ghost"
-  ],
-  "Tauros-Paldea-Combat": [
+  "Gurdurr": [
     "Fighting"
+  ],
+  "Hitmonchan": [
+    "Fighting"
+  ],
+  "Skuntank": [
+    "Poison",
+    "Dark"
+  ],
+  "Vigoroth": [
+    "Normal"
   ],
   "Sneasel": [
     "Dark",
     "Ice"
   ],
-  "Dedenne": [
-    "Electric",
-    "Fairy"
+  "Growlithe": [
+    "Fire"
   ],
-  "Treecko": [
-    "Grass"
-  ],
-  "Oinkologne": [
-    "Normal"
-  ],
-  "Electabuzz": [
-    "Electric"
-  ],
-  "Cufant": [
-    "Steel"
-  ],
-  "Lechonk": [
-    "Normal"
-  ],
-  "Pawniard": [
-    "Dark",
-    "Steel"
-  ],
-  "Quaxwell": [
-    "Water"
-  ],
-  "Drakloak": [
-    "Dragon",
-    "Ghost"
-  ],
-  "Tarountula": [
-    "Bug"
-  ],
-  "Graveler-Alola": [
-    "Rock",
-    "Electric"
-  ],
-  "Scraggy": [
-    "Dark",
-    "Fighting"
-  ],
-  "Skiploom": [
-    "Grass",
-    "Flying"
-  ],
-  "Snivy": [
-    "Grass"
-  ],
-  "Pignite": [
+  "Numel": [
     "Fire",
-    "Fighting"
-  ],
-  "Steenee": [
-    "Grass"
-  ],
-  "Spinarak": [
-    "Bug",
-    "Poison"
-  ],
-  "Mudkip": [
-    "Water"
-  ],
-  "Porygon": [
-    "Normal"
-  ],
-  "Morgrem": [
-    "Dark",
-    "Fairy"
-  ],
-  "Lotad": [
-    "Water",
-    "Grass"
-  ],
-  "Azurill": [
-    "Normal",
-    "Fairy"
-  ],
-  "Doduo": [
-    "Normal",
-    "Flying"
-  ],
-  "Marill": [
-    "Water",
-    "Fairy"
-  ],
-  "Shinx": [
-    "Electric"
-  ],
-  "Nosepass": [
-    "Rock"
-  ],
-  "Grimer-Alola": [
-    "Poison",
-    "Dark"
-  ],
-  "Mareanie": [
-    "Poison",
-    "Water"
-  ],
-  "Drifloon": [
-    "Ghost",
-    "Flying"
-  ],
-  "Vulpix-Alola": [
-    "Ice"
-  ],
-  "Sentret": [
-    "Normal"
-  ],
-  "Gastly": [
-    "Ghost",
-    "Poison"
-  ],
-  "Qwilfish": [
-    "Water",
-    "Poison"
-  ],
-  "Mudbray": [
     "Ground"
   ],
-  "Scatterbug": [
-    "Bug"
-  ],
-  "Sunkern": [
-    "Grass"
-  ],
-  "Diglett-Alola": [
+  "Gligar": [
     "Ground",
-    "Steel"
-  ],
-  "Carkol": [
-    "Rock",
-    "Fire"
-  ],
-  "Nymble": [
-    "Bug"
-  ],
-  "Fidough": [
-    "Fairy"
-  ],
-  "Kricketot": [
-    "Bug"
-  ],
-  "Hoothoot": [
-    "Normal",
     "Flying"
   ],
-  "Jigglypuff": [
-    "Normal",
-    "Fairy"
-  ],
-  "Wooper-Paldea": [
-    "Poison",
-    "Ground"
-  ],
-  "Tentacool": [
-    "Water",
-    "Poison"
-  ],
-  "Voltorb-Hisui": [
-    "Electric",
-    "Grass"
-  ],
-  "Skwovet": [
-    "Normal"
-  ],
-  "Floette": [
-    "Fairy"
-  ],
-  "Psyduck": [
-    "Water"
-  ],
-  "Drilbur": [
-    "Ground"
-  ],
-  "Voltorb": [
-    "Electric"
-  ],
-  "Eevee": [
-    "Normal"
-  ],
-  "Cyndaquil": [
-    "Fire"
-  ],
-  "Glalie": [
-    "Ice"
-  ],
-  "Lampent": [
-    "Ghost",
-    "Fire"
-  ],
-  "Dartrix": [
-    "Grass",
-    "Flying"
-  ],
-  "Frogadier": [
-    "Water"
-  ],
-  "Dolliv": [
-    "Grass",
-    "Normal"
-  ],
-  "Zorua-Hisui": [
-    "Normal",
-    "Ghost"
-  ],
-  "Seadra": [
-    "Water"
-  ],
-  "Diglett": [
-    "Ground"
-  ],
-  "Shellder": [
-    "Water"
-  ],
-  "Rotom-Fan": [
-    "Electric",
-    "Flying"
-  ],
-  "Swadloon": [
-    "Bug",
-    "Grass"
-  ],
-  "Cacnea": [
-    "Grass"
-  ],
-  "Oddish": [
-    "Grass",
-    "Poison"
-  ],
-  "Solosis": [
-    "Psychic"
-  ],
-  "Duosion": [
-    "Psychic"
-  ],
-  "Sandshrew-Alola": [
-    "Ice",
-    "Steel"
-  ],
-  "Yanma": [
-    "Bug",
-    "Flying"
-  ],
-  "Crabrawler": [
-    "Fighting"
+  "Lycanroc-Midnight": [
+    "Rock"
   ],
   "Torracat": [
     "Fire"
   ],
-  "Litten": [
-    "Fire"
+  "Gabite": [
+    "Dragon",
+    "Ground"
   ],
-  "Flittle": [
+  "Grovyle": [
+    "Grass"
+  ],
+  "Sewaddle": [
+    "Bug",
+    "Grass"
+  ],
+  "Rockruff": [
+    "Rock"
+  ],
+  "Bombirdier": [
+    "Flying",
+    "Dark"
+  ],
+  "Oinkologne": [
+    "Normal"
+  ],
+  "Nymble": [
+    "Bug"
+  ],
+  "Seviper": [
+    "Poison"
+  ],
+  "Snom": [
+    "Ice",
+    "Bug"
+  ],
+  "Espurr": [
     "Psychic"
   ],
   "Litwick": [
     "Ghost",
     "Fire"
   ],
-  "Marshtomp": [
-    "Water",
-    "Ground"
-  ],
-  "Milcery": [
-    "Fairy"
-  ],
-  "Staravia": [
-    "Normal",
-    "Flying"
-  ],
-  "Charcadet": [
-    "Fire"
-  ],
-  "Wattrel": [
-    "Electric",
-    "Flying"
-  ],
-  "Noibat": [
-    "Flying",
+  "Goomy": [
     "Dragon"
   ],
-  "Zorua": [
-    "Dark"
-  ],
-  "Snom": [
-    "Ice",
-    "Bug"
-  ],
-  "Numel": [
-    "Fire",
-    "Ground"
-  ],
-  "Nacli": [
-    "Rock"
-  ],
-  "Raboot": [
-    "Fire"
-  ],
-  "Quilava": [
-    "Fire"
-  ],
-  "Sobble": [
-    "Water"
-  ],
-  "Inkay": [
-    "Dark",
-    "Psychic"
-  ],
-  "Oinkologne-F": [
+  "Dunsparce": [
     "Normal"
-  ],
-  "Charmeleon": [
-    "Fire"
-  ],
-  "Wingull": [
-    "Water",
-    "Flying"
-  ],
-  "Fomantis": [
-    "Grass"
-  ],
-  "Magmar": [
-    "Fire"
-  ],
-  "Bergmite": [
-    "Ice"
-  ],
-  "Venonat": [
-    "Bug",
-    "Poison"
-  ],
-  "Seel": [
-    "Water"
-  ],
-  "Shellos": [
-    "Water"
-  ],
-  "Buizel": [
-    "Water"
-  ],
-  "Turtwig": [
-    "Grass"
-  ],
-  "Torchic": [
-    "Fire"
-  ],
-  "Dewott": [
-    "Water"
-  ],
-  "Axew": [
-    "Dragon"
-  ],
-  "Bonsly": [
-    "Rock"
-  ],
-  "Skiddo": [
-    "Grass"
-  ],
-  "Chikorita": [
-    "Grass"
-  ],
-  "Swinub": [
-    "Ice",
-    "Ground"
-  ],
-  "Chimchar": [
-    "Fire"
-  ],
-  "Graveler": [
-    "Rock",
-    "Ground"
-  ],
-  "Sewaddle": [
-    "Bug",
-    "Grass"
-  ],
-  "Pichu": [
-    "Electric"
   ],
   "Glimmet": [
     "Rock",
     "Poison"
   ],
-  "Bramblin": [
-    "Grass",
-    "Ghost"
-  ],
-  "Chespin": [
-    "Grass"
-  ],
-  "Poltchageist": [
-    "Grass",
-    "Ghost"
-  ],
-  "Braixen": [
-    "Fire"
-  ],
-  "Greavard": [
-    "Ghost"
-  ],
-  "Phantump": [
-    "Ghost",
-    "Grass"
-  ],
-  "Oshawott": [
-    "Water"
-  ],
-  "Gabite": [
-    "Dragon",
-    "Ground"
-  ],
-  "Pupitar": [
-    "Rock",
-    "Ground"
-  ],
-  "Poliwhirl": [
-    "Water"
-  ],
-  "Koffing": [
-    "Poison"
-  ],
-  "Elekid": [
-    "Electric"
-  ],
-  "Brionne": [
-    "Water"
-  ],
-  "Magby": [
-    "Fire"
-  ],
-  "Cosmog": [
-    "Psychic"
-  ],
-  "Sliggoo": [
-    "Dragon"
-  ],
-  "Swablu": [
-    "Normal",
+  "Yanma": [
+    "Bug",
     "Flying"
   ],
-  "Mankey": [
-    "Fighting"
-  ],
-  "Goomy": [
-    "Dragon"
-  ],
-  "Luxio": [
-    "Electric"
-  ],
-  "Gible": [
-    "Dragon",
-    "Ground"
-  ],
-  "Charmander": [
-    "Fire"
-  ],
-  "Tepig": [
-    "Fire"
-  ],
-  "Dratini": [
-    "Dragon"
-  ],
-  "Weepinbell": [
-    "Grass",
-    "Poison"
-  ],
-  "Vulpix": [
-    "Fire"
-  ],
-  "Igglybuff": [
-    "Normal",
-    "Fairy"
-  ],
-  "Grimer": [
-    "Poison"
-  ],
-  "Corphish": [
-    "Water"
-  ],
-  "Meowth-Galar": [
-    "Steel"
-  ],
-  "Lombre": [
-    "Water",
-    "Grass"
-  ],
-  "Scorbunny": [
-    "Fire"
-  ],
-  "Sandile": [
-    "Ground",
-    "Dark"
-  ],
-  "Growlithe-Hisui": [
-    "Fire",
-    "Rock"
-  ],
-  "Minccino": [
-    "Normal"
-  ],
-  "Chingling": [
+  "Drowzee": [
     "Psychic"
   ],
-  "Shelgon": [
-    "Dragon"
+  "Magmar": [
+    "Fire"
   ],
-  "Hakamo-o": [
-    "Dragon",
+  "Magnemite": [
+    "Electric",
+    "Steel"
+  ],
+  "Diglett": [
+    "Ground"
+  ],
+  "Pineco": [
+    "Bug"
+  ],
+  "Tinkatuff": [
+    "Fairy",
+    "Steel"
+  ],
+  "Passimian": [
     "Fighting"
   ],
-  "Aipom": [
+  "Oricorio-Pa'u": [
+    "Psychic",
+    "Flying"
+  ],
+  "Lampent": [
+    "Ghost",
+    "Fire"
+  ],
+  "Dolliv": [
+    "Grass",
     "Normal"
   ],
   "Kirlia": [
     "Psychic",
     "Fairy"
   ],
-  "Fletchinder": [
-    "Fire",
+  "Rotom": [
+    "Electric",
+    "Ghost"
+  ],
+  "Murkrow": [
+    "Dark",
     "Flying"
   ],
-  "Shieldon": [
-    "Rock",
-    "Steel"
+  "Electabuzz": [
+    "Electric"
   ],
-  "Rowlet": [
-    "Grass",
-    "Flying"
+  "Oranguru": [
+    "Normal",
+    "Psychic"
   ],
-  "Piplup": [
-    "Water"
+  "Pachirisu": [
+    "Electric"
   ],
-  "Sandygast": [
-    "Ghost",
-    "Ground"
+  "Meowth": [
+    "Normal"
   ],
-  "Slugma": [
-    "Fire"
-  ],
-  "Grotle": [
+  "Snivy": [
     "Grass"
   ],
-  "Gulpin": [
-    "Poison"
-  ],
-  "Drizzile": [
+  "Oshawott": [
     "Water"
   ],
-  "Prinplup": [
+  "Pignite": [
+    "Fire",
+    "Fighting"
+  ],
+  "Wartortle": [
     "Water"
   ],
-  "Happiny": [
-    "Normal"
+  "Pawmo": [
+    "Electric",
+    "Fighting"
+  ],
+  "Pawmi": [
+    "Electric"
+  ],
+  "Riolu": [
+    "Fighting"
+  ],
+  "Nosepass": [
+    "Rock"
+  ],
+  "Sliggoo-Hisui": [
+    "Steel",
+    "Dragon"
+  ],
+  "Lumineon": [
+    "Water"
+  ],
+  "Floette": [
+    "Fairy"
+  ],
+  "Crocalor": [
+    "Fire"
+  ],
+  "Cottonee": [
+    "Grass",
+    "Fairy"
+  ],
+  "Magikarp": [
+    "Water"
+  ],
+  "Kricketune": [
+    "Bug"
+  ],
+  "Charjabug": [
+    "Bug",
+    "Electric"
+  ],
+  "Granbull": [
+    "Fairy"
+  ],
+  "Plusle": [
+    "Electric"
   ],
   "Phione": [
     "Water"
   ],
-  "Ralts": [
+  "Calyrex": [
     "Psychic",
-    "Fairy"
-  ],
-  "Magnemite": [
-    "Electric",
-    "Steel"
-  ],
-  "Shuppet": [
-    "Ghost"
-  ],
-  "Sprigatito": [
     "Grass"
   ],
-  "Bagon": [
-    "Dragon"
+  "Solosis": [
+    "Psychic"
   ],
-  "Croconaw": [
+  "Ducklett": [
+    "Water",
+    "Flying"
+  ],
+  "Mudbray": [
+    "Ground"
+  ],
+  "Graveler": [
+    "Rock",
+    "Ground"
+  ],
+  "Raboot": [
+    "Fire"
+  ],
+  "Buizel": [
     "Water"
   ],
-  "Makuhita": [
+  "Grimer": [
+    "Poison"
+  ],
+  "Vespiquen": [
+    "Bug",
+    "Flying"
+  ],
+  "Larvitar": [
+    "Rock",
+    "Ground"
+  ],
+  "Minun": [
+    "Electric"
+  ],
+  "Tauros-Paldea-Combat": [
     "Fighting"
   ],
   "Hoppip": [
     "Grass",
     "Flying"
   ],
-  "Fennekin": [
+  "Golett": [
+    "Ground",
+    "Ghost"
+  ],
+  "Duskull": [
+    "Ghost"
+  ],
+  "Salandit": [
+    "Poison",
     "Fire"
   ],
-  "Cosmoem": [
-    "Psychic"
-  ],
-  "Larvesta": [
-    "Bug",
-    "Fire"
-  ],
-  "Espurr": [
-    "Psychic"
-  ],
-  "Surskit": [
-    "Bug",
-    "Water"
-  ],
-  "Shroomish": [
-    "Grass"
-  ],
-  "Teddiursa": [
+  "Munchlax": [
     "Normal"
   ],
-  "Cubchoo": [
-    "Ice"
+  "Croagunk": [
+    "Poison",
+    "Fighting"
   ],
-  "Cetoddle": [
-    "Ice"
+  "Clefairy": [
+    "Fairy"
+  ],
+  "Cutiefly": [
+    "Bug",
+    "Fairy"
+  ],
+  "Ivysaur": [
+    "Grass",
+    "Poison"
+  ],
+  "Scraggy": [
+    "Dark",
+    "Fighting"
+  ],
+  "Poltchageist": [
+    "Grass",
+    "Ghost"
+  ],
+  "Piloswine": [
+    "Ice",
+    "Ground"
+  ],
+  "Bayleef": [
+    "Grass"
+  ],
+  "Lechonk": [
+    "Normal"
+  ],
+  "Carkol": [
+    "Rock",
+    "Fire"
   ],
   "Zweilous": [
     "Dark",
     "Dragon"
   ],
-  "Chinchou": [
-    "Water",
-    "Electric"
-  ],
-  "Wiglett": [
-    "Water"
-  ],
-  "Quaxly": [
-    "Water"
-  ],
-  "Ducklett": [
-    "Water",
-    "Flying"
-  ],
-  "Applin": [
-    "Grass",
-    "Dragon"
-  ],
-  "Dreepy": [
-    "Dragon",
+  "Sinistea": [
     "Ghost"
   ],
-  "Deino": [
-    "Dark",
-    "Dragon"
-  ],
-  "Tyrogue": [
+  "Monferno": [
+    "Fire",
     "Fighting"
   ],
-  "Rhyhorn": [
-    "Ground",
-    "Rock"
+  "Shroodle": [
+    "Poison",
+    "Normal"
   ],
-  "Sandshrew": [
-    "Ground"
+  "Skiploom": [
+    "Grass",
+    "Flying"
   ],
-  "Meditite": [
-    "Fighting",
-    "Psychic"
-  ],
-  "Meowth-Alola": [
-    "Dark"
-  ],
-  "Toxel": [
-    "Electric",
+  "Venonat": [
+    "Bug",
     "Poison"
   ],
-  "Clauncher": [
-    "Water"
+  "Pawniard": [
+    "Dark",
+    "Steel"
   ],
-  "Deerling": [
-    "Normal",
-    "Grass"
-  ],
-  "Corvisquire": [
-    "Flying"
-  ],
-  "Pawmo": [
-    "Electric",
-    "Fighting"
-  ],
-  "Arrokuda": [
-    "Water"
-  ],
-  "Pawmi": [
-    "Electric"
-  ],
-  "Trumbeak": [
-    "Normal",
-    "Flying"
-  ],
-  "Blitzle": [
-    "Electric"
-  ],
-  "Gimmighoul": [
+  "Banette": [
     "Ghost"
   ],
-  "Kubfu": [
-    "Fighting"
+  "Braixen": [
+    "Fire"
   ],
-  "Horsea": [
+  "Mightyena": [
+    "Dark"
+  ],
+  "Greavard": [
+    "Ghost"
+  ],
+  "Charmander": [
+    "Fire"
+  ],
+  "Frogadier": [
     "Water"
   ],
-  "Slowpoke-Galar": [
-    "Psychic"
-  ],
-  "Flaaffy": [
+  "Pichu": [
     "Electric"
+  ],
+  "Foongus": [
+    "Grass",
+    "Poison"
+  ],
+  "Krokorok": [
+    "Ground",
+    "Dark"
   ],
   "Finizen": [
     "Water"
   ],
-  "Fletchling": [
+  "Skwovet": [
+    "Normal"
+  ],
+  "Shellder": [
+    "Water"
+  ],
+  "Steenee": [
+    "Grass"
+  ],
+  "Corphish": [
+    "Water"
+  ],
+  "Zorua-Hisui": [
+    "Normal",
+    "Ghost"
+  ],
+  "Hatenna": [
+    "Psychic"
+  ],
+  "Bagon": [
+    "Dragon"
+  ],
+  "Stantler": [
+    "Normal"
+  ],
+  "Flittle": [
+    "Psychic"
+  ],
+  "Minccino": [
+    "Normal"
+  ],
+  "Metang": [
+    "Steel",
+    "Psychic"
+  ],
+  "Floragato": [
+    "Grass"
+  ],
+  "Bramblin": [
+    "Grass",
+    "Ghost"
+  ],
+  "Skiddo": [
+    "Grass"
+  ],
+  "Sunkern": [
+    "Grass"
+  ],
+  "Dragonair": [
+    "Dragon"
+  ],
+  "Shieldon": [
+    "Rock",
+    "Steel"
+  ],
+  "Drifloon": [
+    "Ghost",
+    "Flying"
+  ],
+  "Sandile": [
+    "Ground",
+    "Dark"
+  ],
+  "Sentret": [
+    "Normal"
+  ],
+  "Crabrawler": [
+    "Fighting"
+  ],
+  "Gastly": [
+    "Ghost",
+    "Poison"
+  ],
+  "Gloom": [
+    "Grass",
+    "Poison"
+  ],
+  "Psyduck": [
+    "Water"
+  ],
+  "Slowpoke": [
+    "Water",
+    "Psychic"
+  ],
+  "Phantump": [
+    "Ghost",
+    "Grass"
+  ],
+  "Froakie": [
+    "Water"
+  ],
+  "Elekid": [
+    "Electric"
+  ],
+  "Snover": [
+    "Grass",
+    "Ice"
+  ],
+  "Clauncher": [
+    "Water"
+  ],
+  "Shroomish": [
+    "Grass"
+  ],
+  "Turtwig": [
+    "Grass"
+  ],
+  "Rookidee": [
+    "Flying"
+  ],
+  "Rowlet": [
+    "Grass",
+    "Flying"
+  ],
+  "Geodude-Alola": [
+    "Rock",
+    "Electric"
+  ],
+  "Blitzle": [
+    "Electric"
+  ],
+  "Tinkatink": [
+    "Fairy",
+    "Steel"
+  ],
+  "Gible": [
+    "Dragon",
+    "Ground"
+  ],
+  "Impidimp": [
+    "Dark",
+    "Fairy"
+  ],
+  "Doduo": [
     "Normal",
     "Flying"
   ],
-  "Yungoos": [
+  "Porygon": [
+    "Normal"
+  ],
+  "Ralts": [
+    "Psychic",
+    "Fairy"
+  ],
+  "Ekans": [
+    "Poison"
+  ],
+  "Sandshrew": [
+    "Ground"
+  ],
+  "Starly": [
+    "Normal",
+    "Flying"
+  ],
+  "Quilladin": [
+    "Grass"
+  ],
+  "Thwackey": [
+    "Grass"
+  ],
+  "Morgrem": [
+    "Dark",
+    "Fairy"
+  ],
+  "Rockruff-Dusk": [
+    "Rock"
+  ],
+  "Wooper-Paldea": [
+    "Poison",
+    "Ground"
+  ],
+  "Tandemaus": [
     "Normal"
   ],
   "Eelektrik": [
     "Electric"
   ],
+  "Duosion": [
+    "Psychic"
+  ],
+  "Hippopotas": [
+    "Ground"
+  ],
+  "Quaxly": [
+    "Water"
+  ],
+  "Quaxwell": [
+    "Water"
+  ],
+  "Toxel": [
+    "Electric",
+    "Poison"
+  ],
+  "Servine": [
+    "Grass"
+  ],
+  "Charmeleon": [
+    "Fire"
+  ],
+  "Litten": [
+    "Fire"
+  ],
+  "Teddiursa": [
+    "Normal"
+  ],
+  "Poliwhirl": [
+    "Water"
+  ],
+  "Grimer-Alola": [
+    "Poison",
+    "Dark"
+  ],
+  "Lombre": [
+    "Water",
+    "Grass"
+  ],
+  "Chespin": [
+    "Grass"
+  ],
+  "Meowth-Galar": [
+    "Steel"
+  ],
+  "Cosmoem": [
+    "Psychic"
+  ],
+  "Aipom": [
+    "Normal"
+  ],
+  "Happiny": [
+    "Normal"
+  ],
+  "Zorua": [
+    "Dark"
+  ],
+  "Staravia": [
+    "Normal",
+    "Flying"
+  ],
+  "Shelgon": [
+    "Dragon"
+  ],
+  "Phanpy": [
+    "Ground"
+  ],
+  "Joltik": [
+    "Bug",
+    "Electric"
+  ],
+  "Vulpix": [
+    "Fire"
+  ],
+  "Magby": [
+    "Fire"
+  ],
+  "Mienfoo": [
+    "Fighting"
+  ],
+  "Naclstack": [
+    "Rock"
+  ],
+  "Meditite": [
+    "Fighting",
+    "Psychic"
+  ],
+  "Rhyhorn": [
+    "Ground",
+    "Rock"
+  ],
+  "Pikipek": [
+    "Normal",
+    "Flying"
+  ],
+  "Feebas": [
+    "Water"
+  ],
+  "Azurill": [
+    "Normal",
+    "Fairy"
+  ],
+  "Scatterbug": [
+    "Bug"
+  ],
+  "Kricketot": [
+    "Bug"
+  ],
   "Nuzleaf": [
     "Grass",
     "Dark"
   ],
-  "Hatenna": [
-    "Psychic"
+  "Spinarak": [
+    "Bug",
+    "Poison"
   ],
-  "Rockruff": [
+  "Sprigatito": [
+    "Grass"
+  ],
+  "Shellos": [
+    "Water"
+  ],
+  "Oddish": [
+    "Grass",
+    "Poison"
+  ],
+  "Charcadet": [
+    "Fire"
+  ],
+  "Cranidos": [
     "Rock"
   ],
-  "Beldum": [
-    "Steel",
+  "Mudkip": [
+    "Water"
+  ],
+  "Trapinch": [
+    "Ground"
+  ],
+  "Igglybuff": [
+    "Normal",
+    "Fairy"
+  ],
+  "Snorunt": [
+    "Ice"
+  ],
+  "Grookey": [
+    "Grass"
+  ],
+  "Drakloak": [
+    "Dragon",
+    "Ghost"
+  ],
+  "Corvisquire": [
+    "Flying"
+  ],
+  "Pupitar": [
+    "Rock",
+    "Ground"
+  ],
+  "Dreepy": [
+    "Dragon",
+    "Ghost"
+  ],
+  "Marshtomp": [
+    "Water",
+    "Ground"
+  ],
+  "Fletchinder": [
+    "Fire",
+    "Flying"
+  ],
+  "Geodude": [
+    "Rock",
+    "Ground"
+  ],
+  "Larvesta": [
+    "Bug",
+    "Fire"
+  ],
+  "Diglett-Alola": [
+    "Ground",
+    "Steel"
+  ],
+  "Toedscool": [
+    "Ground",
+    "Grass"
+  ],
+  "Dratini": [
+    "Dragon"
+  ],
+  "Slowpoke-Galar": [
     "Psychic"
   ],
-  "Quilladin": [
+  "Gimmighoul-Roaming": [
+    "Ghost"
+  ],
+  "Rolycoly": [
+    "Rock"
+  ],
+  "Combusken": [
+    "Fire",
+    "Fighting"
+  ],
+  "Cosmog": [
+    "Psychic"
+  ],
+  "Koffing": [
+    "Poison"
+  ],
+  "Fletchling": [
+    "Normal",
+    "Flying"
+  ],
+  "Voltorb": [
+    "Electric"
+  ],
+  "Seedot": [
     "Grass"
+  ],
+  "Slakoth": [
+    "Normal"
+  ],
+  "Spoink": [
+    "Psychic"
+  ],
+  "Torchic": [
+    "Fire"
+  ],
+  "Weepinbell": [
+    "Grass",
+    "Poison"
+  ],
+  "Jigglypuff": [
+    "Normal",
+    "Fairy"
+  ],
+  "Horsea": [
+    "Water"
+  ],
+  "Graveler-Alola": [
+    "Rock",
+    "Electric"
+  ],
+  "Noibat": [
+    "Flying",
+    "Dragon"
+  ],
+  "Fidough": [
+    "Fairy"
+  ],
+  "Piplup": [
+    "Water"
+  ],
+  "Treecko": [
+    "Grass"
+  ],
+  "Bonsly": [
+    "Rock"
+  ],
+  "Swablu": [
+    "Normal",
+    "Flying"
+  ],
+  "Rufflet": [
+    "Normal",
+    "Flying"
+  ],
+  "Chimchar": [
+    "Fire"
+  ],
+  "Mankey": [
+    "Fighting"
+  ],
+  "Popplio": [
+    "Water"
+  ],
+  "Swinub": [
+    "Ice",
+    "Ground"
+  ],
+  "Kubfu": [
+    "Fighting"
+  ],
+  "Scorbunny": [
+    "Fire"
+  ],
+  "Quilava": [
+    "Fire"
+  ],
+  "Shuppet": [
+    "Ghost"
+  ],
+  "Cyndaquil": [
+    "Fire"
+  ],
+  "Deino": [
+    "Dark",
+    "Dragon"
+  ],
+  "Stunky": [
+    "Poison",
+    "Dark"
+  ],
+  "Fuecoco": [
+    "Fire"
+  ],
+  "Cleffa": [
+    "Fairy"
+  ],
+  "Fomantis": [
+    "Grass"
+  ],
+  "Dartrix": [
+    "Grass",
+    "Flying"
+  ],
+  "Frigibax": [
+    "Dragon",
+    "Ice"
+  ],
+  "Totodile": [
+    "Water"
+  ],
+  "Makuhita": [
+    "Fighting"
+  ],
+  "Yungoos": [
+    "Normal"
+  ],
+  "Cacnea": [
+    "Grass"
+  ],
+  "Wingull": [
+    "Water",
+    "Flying"
+  ],
+  "Wattrel": [
+    "Electric",
+    "Flying"
+  ],
+  "Arctibax": [
+    "Dragon",
+    "Ice"
+  ],
+  "Rellor": [
+    "Bug"
+  ],
+  "Poochyena": [
+    "Dark"
+  ],
+  "Fennekin": [
+    "Fire"
+  ],
+  "Combee": [
+    "Bug",
+    "Flying"
+  ],
+  "Nacli": [
+    "Rock"
+  ],
+  "Deerling": [
+    "Normal",
+    "Grass"
+  ],
+  "Lotad": [
+    "Water",
+    "Grass"
+  ],
+  "Axew": [
+    "Dragon"
+  ],
+  "Inkay": [
+    "Dark",
+    "Psychic"
+  ],
+  "Sliggoo": [
+    "Dragon"
+  ],
+  "Marill": [
+    "Water",
+    "Fairy"
+  ],
+  "Luxio": [
+    "Electric"
+  ],
+  "Cufant": [
+    "Steel"
+  ],
+  "Wiglett": [
+    "Water"
+  ],
+  "Chinchou": [
+    "Water",
+    "Electric"
+  ],
+  "Tarountula": [
+    "Bug"
+  ],
+  "Gothita": [
+    "Psychic"
+  ],
+  "Mareanie": [
+    "Poison",
+    "Water"
+  ],
+  "Seel": [
+    "Water"
+  ],
+  "Gothorita": [
+    "Psychic"
+  ],
+  "Gulpin": [
+    "Poison"
+  ],
+  "Bounsweet": [
+    "Grass"
+  ],
+  "Chingling": [
+    "Psychic"
+  ],
+  "Litleo": [
+    "Fire",
+    "Normal"
   ],
   "Barboach": [
     "Water",
+    "Ground"
+  ],
+  "Poliwag": [
+    "Water"
+  ],
+  "Sobble": [
+    "Water"
+  ],
+  "Cubchoo": [
+    "Ice"
+  ],
+  "Sandygast": [
+    "Ghost",
     "Ground"
   ],
   "Bellsprout": [
     "Grass",
     "Poison"
   ],
-  "Froakie": [
-    "Water"
-  ],
-  "Rolycoly": [
-    "Rock"
-  ],
-  "Popplio": [
-    "Water"
-  ],
-  "Silicobra": [
-    "Ground"
-  ],
-  "Ekans": [
-    "Poison"
-  ],
-  "Frigibax": [
-    "Dragon",
-    "Ice"
-  ],
-  "Litleo": [
-    "Fire",
-    "Normal"
-  ],
-  "Dewpider": [
-    "Water",
-    "Bug"
-  ],
-  "Snover": [
-    "Grass",
-    "Ice"
-  ],
-  "Poliwag": [
-    "Water"
-  ],
-  "Rookidee": [
+  "Vullaby": [
+    "Dark",
     "Flying"
+  ],
+  "Chewtle": [
+    "Water"
+  ],
+  "Dewott": [
+    "Water"
+  ],
+  "Voltorb-Hisui": [
+    "Electric",
+    "Grass"
+  ],
+  "Cetoddle": [
+    "Ice"
+  ],
+  "Varoom": [
+    "Steel",
+    "Poison"
   ],
   "Bronzor": [
     "Steel",
     "Psychic"
   ],
-  "Cleffa": [
+  "Drizzile": [
+    "Water"
+  ],
+  "Vulpix-Alola": [
+    "Ice"
+  ],
+  "Tepig": [
+    "Fire"
+  ],
+  "Bergmite": [
+    "Ice"
+  ],
+  "Growlithe-Hisui": [
+    "Fire",
+    "Rock"
+  ],
+  "Milcery": [
     "Fairy"
   ],
-  "Mareep": [
-    "Electric"
-  ],
-  "Stunky": [
-    "Poison",
-    "Dark"
-  ],
-  "Pikipek": [
-    "Normal",
-    "Flying"
+  "Spewpa": [
+    "Bug"
   ],
   "Vibrava": [
     "Ground",
     "Dragon"
   ],
-  "Skrelp": [
-    "Poison",
-    "Water"
-  ],
-  "Croagunk": [
-    "Poison",
-    "Fighting"
-  ],
-  "Foongus": [
-    "Grass",
-    "Poison"
-  ],
   "Tadbulb": [
     "Electric"
-  ],
-  "Gothorita": [
-    "Psychic"
   ],
   "Smoliv": [
     "Grass",
     "Normal"
   ],
-  "Chewtle": [
-    "Water"
+  "Timburr": [
+    "Fighting"
   ],
-  "Geodude-Alola": [
-    "Rock",
+  "Tentacool": [
+    "Water",
+    "Poison"
+  ],
+  "Applin": [
+    "Grass",
+    "Dragon"
+  ],
+  "Petilil": [
+    "Grass"
+  ],
+  "Silicobra": [
+    "Ground"
+  ],
+  "Shinx": [
     "Electric"
   ],
-  "Capsakid": [
+  "Chikorita": [
     "Grass"
+  ],
+  "Gimmighoul": [
+    "Ghost"
+  ],
+  "Flaaffy": [
+    "Electric"
+  ],
+  "Skrelp": [
+    "Poison",
+    "Water"
+  ],
+  "Trumbeak": [
+    "Normal",
+    "Flying"
+  ],
+  "Grubbin": [
+    "Bug"
+  ],
+  "Brionne": [
+    "Water"
+  ],
+  "Grotle": [
+    "Grass"
+  ],
+  "Hoothoot": [
+    "Normal",
+    "Flying"
   ],
   "Snubbull": [
     "Fairy"
   ],
-  "Tinkatink": [
-    "Fairy",
-    "Steel"
+  "Tynamo": [
+    "Electric"
   ],
-  "Spewpa": [
-    "Bug"
-  ],
-  "Combee": [
-    "Bug",
-    "Flying"
+  "Finneon": [
+    "Water"
   ],
   "Terapagos": [
     "Normal"
   ],
-  "Tapu Lele": [
-    "Psychic",
-    "Fairy"
+  "Melmetal": [
+    "Steel"
   ],
   "Diancie-Mega": [
     "Rock",
@@ -2666,12 +2657,13 @@
     "Bug",
     "Steel"
   ],
+  "Tapu Lele": [
+    "Psychic",
+    "Fairy"
+  ],
   "Charizard-Mega-X": [
     "Fire",
     "Dragon"
-  ],
-  "Melmetal": [
-    "Steel"
   ],
   "Urshifu-Rapid-Strike": [
     "Fighting",
@@ -2681,21 +2673,17 @@
     "Grass",
     "Steel"
   ],
+  "Tapu Koko": [
+    "Electric",
+    "Fairy"
+  ],
   "Volcarona": [
     "Bug",
     "Fire"
   ],
-  "Tyranitar-Mega": [
-    "Rock",
-    "Dark"
-  ],
   "Lopunny-Mega": [
     "Normal",
     "Fighting"
-  ],
-  "Tapu Koko": [
-    "Electric",
-    "Fairy"
   ],
   "Charizard-Mega-Y": [
     "Fire",
@@ -2705,25 +2693,53 @@
     "Grass",
     "Poison"
   ],
-  "Sableye-Mega": [
-    "Dark",
-    "Ghost"
-  ],
-  "Swampert-Mega": [
-    "Water",
-    "Ground"
-  ],
-  "Pinsir-Mega": [
-    "Bug",
-    "Flying"
+  "Tyranitar-Mega": [
+    "Rock",
+    "Dark"
   ],
   "Mawile-Mega": [
     "Steel",
     "Fairy"
   ],
+  "Swampert-Mega": [
+    "Water",
+    "Ground"
+  ],
+  "Latios-Mega": [
+    "Dragon",
+    "Psychic"
+  ],
+  "Pinsir-Mega": [
+    "Bug",
+    "Flying"
+  ],
   "Kartana": [
     "Grass",
     "Steel"
+  ],
+  "Sableye-Mega": [
+    "Dark",
+    "Ghost"
+  ],
+  "Golisopod": [
+    "Bug",
+    "Water"
+  ],
+  "Archaludon": [
+    "Steel",
+    "Dragon"
+  ],
+  "Victini": [
+    "Psychic",
+    "Fire"
+  ],
+  "Gardevoir-Mega": [
+    "Psychic",
+    "Fairy"
+  ],
+  "Gyarados-Mega": [
+    "Water",
+    "Dark"
   ],
   "Tapu Fini": [
     "Water",
@@ -2733,61 +2749,81 @@
     "Fighting",
     "Psychic"
   ],
-  "Latios-Mega": [
-    "Dragon",
-    "Psychic"
-  ],
-  "Archaludon": [
-    "Steel",
-    "Dragon"
-  ],
-  "Banette-Mega": [
-    "Ghost"
-  ],
-  "Gardevoir-Mega": [
-    "Psychic",
-    "Fairy"
-  ],
-  "Victini": [
-    "Psychic",
-    "Fire"
-  ],
   "Celesteela": [
     "Steel",
     "Flying"
-  ],
-  "Gyarados-Mega": [
-    "Water",
-    "Dark"
-  ],
-  "Arctozolt": [
-    "Electric",
-    "Ice"
-  ],
-  "Tangrowth": [
-    "Grass"
   ],
   "Beedrill-Mega": [
     "Bug",
     "Poison"
   ],
-  "Golisopod": [
+  "Shedinja": [
     "Bug",
-    "Water"
-  ],
-  "Altaria-Mega": [
-    "Dragon",
-    "Fairy"
-  ],
-  "Latias-Mega": [
-    "Dragon",
-    "Psychic"
+    "Ghost"
   ],
   "Scolipede": [
     "Bug",
     "Poison"
   ],
+  "Marowak-Alola": [
+    "Fire",
+    "Ghost"
+  ],
+  "Tangrowth": [
+    "Grass"
+  ],
+  "Blacephalon": [
+    "Fire",
+    "Ghost"
+  ],
+  "Arctozolt": [
+    "Electric",
+    "Ice"
+  ],
+  "Aegislash": [
+    "Steel",
+    "Ghost"
+  ],
+  "Altaria-Mega": [
+    "Dragon",
+    "Fairy"
+  ],
+  "Sharpedo-Mega": [
+    "Water",
+    "Dark"
+  ],
+  "Banette-Mega": [
+    "Ghost"
+  ],
+  "Latias-Mega": [
+    "Dragon",
+    "Psychic"
+  ],
   "Garchomp-Mega": [
+    "Dragon",
+    "Ground"
+  ],
+  "Heracross-Mega": [
+    "Bug",
+    "Fighting"
+  ],
+  "Aerodactyl-Mega": [
+    "Rock",
+    "Flying"
+  ],
+  "Tapu Bulu": [
+    "Grass",
+    "Fairy"
+  ],
+  "Stakataka": [
+    "Rock",
+    "Steel"
+  ],
+  "Shuckle": [
+    "Bug",
+    "Rock"
+  ],
+  "Zygarde-10%": [
     "Dragon",
     "Ground"
   ],
@@ -2795,450 +2831,351 @@
     "Electric",
     "Dragon"
   ],
-  "Marowak-Alola": [
-    "Fire",
-    "Ghost"
+  "Sceptile-Mega": [
+    "Grass",
+    "Dragon"
   ],
-  "Aerodactyl-Mega": [
-    "Rock",
+  "Pidgeot-Mega": [
+    "Normal",
     "Flying"
-  ],
-  "Xurkitree": [
-    "Electric"
-  ],
-  "Blacephalon": [
-    "Fire",
-    "Ghost"
   ],
   "Buzzwole": [
     "Bug",
     "Fighting"
   ],
+  "Xurkitree": [
+    "Electric"
+  ],
   "Gallade-Mega": [
     "Psychic",
     "Fighting"
   ],
-  "Heracross-Mega": [
-    "Bug",
-    "Fighting"
+  "Togekiss": [
+    "Fairy",
+    "Flying"
   ],
-  "Sharpedo-Mega": [
-    "Water",
-    "Dark"
-  ],
-  "Tapu Bulu": [
-    "Grass",
-    "Fairy"
-  ],
-  "Aegislash": [
-    "Steel",
-    "Ghost"
-  ],
-  "Shuckle": [
-    "Bug",
-    "Rock"
-  ],
-  "Shedinja": [
-    "Bug",
-    "Ghost"
+  "Camerupt-Mega": [
+    "Fire",
+    "Ground"
   ],
   "Nihilego": [
     "Rock",
     "Poison"
   ],
-  "Nidoqueen": [
-    "Poison",
-    "Ground"
+  "Audino-Mega": [
+    "Normal",
+    "Fairy"
   ],
-  "Zygarde-10%": [
-    "Dragon",
+  "Nidoking": [
+    "Poison",
     "Ground"
   ],
   "Houndoom-Mega": [
     "Dark",
     "Fire"
   ],
-  "Abomasnow-Mega": [
-    "Grass",
-    "Ice"
-  ],
-  "Nidoking": [
-    "Poison",
-    "Ground"
+  "Manectric-Mega": [
+    "Electric"
   ],
   "Zeraora": [
     "Electric"
   ],
-  "Aggron-Mega": [
-    "Steel"
-  ],
-  "Camerupt-Mega": [
-    "Fire",
-    "Ground"
-  ],
-  "Sceptile-Mega": [
+  "Abomasnow-Mega": [
     "Grass",
-    "Dragon"
-  ],
-  "Stakataka": [
-    "Rock",
-    "Steel"
-  ],
-  "Togekiss": [
-    "Fairy",
-    "Flying"
-  ],
-  "Slowbro-Mega": [
-    "Water",
-    "Psychic"
+    "Ice"
   ],
   "Steelix-Mega": [
     "Steel",
     "Ground"
   ],
-  "Slurpuff": [
-    "Fairy"
-  ],
   "Alakazam": [
     "Psychic"
   ],
-  "Manectric-Mega": [
-    "Electric"
-  ],
-  "Starmie": [
-    "Water",
-    "Psychic"
-  ],
-  "Pidgeot-Mega": [
-    "Normal",
-    "Flying"
-  ],
-  "Swellow": [
-    "Normal",
-    "Flying"
-  ],
-  "Audino": [
-    "Normal"
-  ],
-  "Heliolisk": [
-    "Electric",
-    "Normal"
+  "Aggron-Mega": [
+    "Steel"
   ],
   "Ampharos-Mega": [
     "Electric",
     "Dragon"
   ],
-  "Silvally": [
-    "Normal"
-  ],
-  "Gourgeist-Super": [
-    "Ghost",
-    "Grass"
-  ],
   "Glalie-Mega": [
     "Ice"
   ],
-  "Diggersby": [
-    "Normal",
+  "Slowbro-Mega": [
+    "Water",
+    "Psychic"
+  ],
+  "Dubwool": [
+    "Normal"
+  ],
+  "Starmie": [
+    "Water",
+    "Psychic"
+  ],
+  "Nidoqueen": [
+    "Poison",
     "Ground"
   ],
   "Darmanitan": [
     "Fire"
   ],
-  "Audino-Mega": [
-    "Normal",
+  "Slurpuff": [
     "Fairy"
   ],
-  "Absol-Mega": [
-    "Dark"
-  ],
-  "Pyukumuku": [
-    "Water"
-  ],
-  "Roserade": [
-    "Grass",
-    "Poison"
-  ],
-  "Togedemaru": [
-    "Electric",
-    "Steel"
-  ],
-  "Dhelmise": [
-    "Ghost",
-    "Grass"
-  ],
-  "Aurorus": [
-    "Rock",
-    "Ice"
-  ],
-  "Crobat": [
-    "Poison",
-    "Flying"
-  ],
-  "Sirfetch'd": [
-    "Fighting"
-  ],
-  "Gigalith": [
-    "Rock"
-  ],
-  "Arctovish": [
-    "Water",
-    "Ice"
-  ],
-  "Armaldo": [
-    "Rock",
-    "Bug"
-  ],
-  "Cofagrigus": [
-    "Ghost"
-  ],
-  "Aerodactyl": [
-    "Rock",
-    "Flying"
-  ],
-  "Shiinotic": [
-    "Grass",
-    "Fairy"
-  ],
-  "Jellicent": [
-    "Water",
-    "Ghost"
-  ],
-  "Celebi": [
-    "Psychic",
-    "Grass"
-  ],
-  "Barbaracle": [
-    "Rock",
-    "Water"
-  ],
-  "Omastar": [
-    "Rock",
-    "Water"
+  "Kangaskhan": [
+    "Normal"
   ],
   "Mantine": [
     "Water",
     "Flying"
   ],
-  "Seismitoad": [
-    "Water",
-    "Ground"
-  ],
-  "Guzzlord": [
-    "Dark",
-    "Dragon"
-  ],
-  "Archeops": [
-    "Rock",
-    "Flying"
-  ],
-  "Druddigon": [
-    "Dragon"
-  ],
-  "Thievul": [
-    "Dark"
-  ],
-  "Gourgeist-Small": [
-    "Ghost",
+  "Eldegoss": [
     "Grass"
   ],
-  "Obstagoon": [
-    "Dark",
-    "Normal"
+  "Roserade": [
+    "Grass",
+    "Poison"
   ],
-  "Aggron": [
-    "Steel",
-    "Rock"
-  ],
-  "Dubwool": [
-    "Normal"
-  ],
-  "Pangoro": [
-    "Fighting",
+  "Absol-Mega": [
     "Dark"
+  ],
+  "Jellicent": [
+    "Water",
+    "Ghost"
+  ],
+  "Omastar": [
+    "Rock",
+    "Water"
+  ],
+  "Pyukumuku": [
+    "Water"
+  ],
+  "Heliolisk": [
+    "Electric",
+    "Normal"
+  ],
+  "Corsola-Galar": [
+    "Ghost"
   ],
   "Machamp": [
     "Fighting"
   ],
-  "Eldegoss": [
+  "Dhelmise": [
+    "Ghost",
     "Grass"
-  ],
-  "Doublade": [
-    "Steel",
-    "Ghost"
-  ],
-  "Bibarel": [
-    "Normal",
-    "Water"
   ],
   "Exploud": [
     "Normal"
+  ],
+  "Diggersby": [
+    "Normal",
+    "Ground"
+  ],
+  "Aurorus": [
+    "Rock",
+    "Ice"
+  ],
+  "Cofagrigus": [
+    "Ghost"
   ],
   "Claydol": [
     "Ground",
     "Psychic"
   ],
-  "Musharna": [
-    "Psychic"
+  "Vanilluxe": [
+    "Ice"
+  ],
+  "Aggron": [
+    "Steel",
+    "Rock"
+  ],
+  "Xatu": [
+    "Psychic",
+    "Flying"
+  ],
+  "Gigalith": [
+    "Rock"
+  ],
+  "Wishiwashi": [
+    "Water"
   ],
   "Sigilyph": [
     "Psychic",
+    "Flying"
+  ],
+  "Audino": [
+    "Normal"
+  ],
+  "Doublade": [
+    "Steel",
+    "Ghost"
+  ],
+  "Stoutland": [
+    "Normal"
+  ],
+  "Sharpedo": [
+    "Water",
+    "Dark"
+  ],
+  "Arctovish": [
+    "Water",
+    "Ice"
+  ],
+  "Steelix": [
+    "Steel",
+    "Ground"
+  ],
+  "Seismitoad": [
+    "Water",
+    "Ground"
+  ],
+  "Durant": [
+    "Bug",
+    "Steel"
+  ],
+  "Clamperl": [
+    "Water"
+  ],
+  "Togedemaru": [
+    "Electric",
+    "Steel"
+  ],
+  "Swellow": [
+    "Normal",
+    "Flying"
+  ],
+  "Crobat": [
+    "Poison",
     "Flying"
   ],
   "Crustle": [
     "Bug",
     "Rock"
   ],
-  "Linoone": [
-    "Normal"
-  ],
-  "Silvally-Ghost": [
-    "Ghost"
-  ],
-  "Golbat": [
-    "Poison",
-    "Flying"
+  "Musharna": [
+    "Psychic"
   ],
   "Tyrantrum": [
     "Rock",
     "Dragon"
   ],
-  "Drapion": [
-    "Poison",
-    "Dark"
-  ],
-  "Garbodor": [
-    "Poison"
-  ],
-  "Cursola": [
-    "Ghost"
-  ],
-  "Accelgor": [
-    "Bug"
-  ],
-  "Sharpedo": [
-    "Water",
-    "Dark"
-  ],
-  "Bunnelby": [
-    "Normal"
-  ],
-  "Xatu": [
-    "Psychic",
-    "Flying"
-  ],
-  "Durant": [
-    "Bug",
-    "Steel"
-  ],
   "Stunfisk": [
     "Ground",
     "Electric"
   ],
-  "Cradily": [
+  "Silvally-Ghost": [
+    "Ghost"
+  ],
+  "Lunatone": [
     "Rock",
-    "Grass"
+    "Psychic"
   ],
-  "Relicanth": [
-    "Water",
-    "Rock"
+  "Solrock": [
+    "Rock",
+    "Psychic"
   ],
-  "Vanilluxe": [
-    "Ice"
+  "Miltank": [
+    "Normal"
+  ],
+  "Emolga": [
+    "Electric",
+    "Flying"
   ],
   "Bewear": [
     "Normal",
     "Fighting"
   ],
-  "Mr. Rime": [
-    "Ice",
-    "Psychic"
-  ],
-  "Drampa": [
-    "Normal",
-    "Dragon"
-  ],
-  "Unfezant": [
-    "Normal",
-    "Flying"
-  ],
-  "Swoobat": [
-    "Psychic",
-    "Flying"
-  ],
-  "Corsola-Galar": [
-    "Ghost"
-  ],
   "Runerigus": [
     "Ground",
     "Ghost"
-  ],
-  "Butterfree": [
-    "Bug",
-    "Flying"
-  ],
-  "Steelix": [
-    "Steel",
-    "Ground"
-  ],
-  "Silvally-Ground": [
-    "Ground"
-  ],
-  "Turtonator": [
-    "Fire",
-    "Dragon"
-  ],
-  "Beheeyem": [
-    "Psychic"
-  ],
-  "Buneary": [
-    "Normal"
-  ],
-  "Mr. Mime": [
-    "Psychic",
-    "Fairy"
-  ],
-  "Liepard": [
-    "Dark"
-  ],
-  "Centiskorch": [
-    "Fire",
-    "Bug"
-  ],
-  "Gorebyss": [
-    "Water"
-  ],
-  "Escavalier": [
-    "Bug",
-    "Steel"
-  ],
-  "Kecleon": [
-    "Normal"
-  ],
-  "Marowak": [
-    "Ground"
-  ],
-  "Parasect": [
-    "Bug",
-    "Grass"
-  ],
-  "Chatot": [
-    "Normal",
-    "Flying"
-  ],
-  "Wishiwashi": [
-    "Water"
-  ],
-  "Ninjask": [
-    "Bug",
-    "Flying"
   ],
   "Kabutops": [
     "Rock",
     "Water"
   ],
-  "Clamperl": [
+  "Celebi": [
+    "Psychic",
+    "Grass"
+  ],
+  "Accelgor": [
+    "Bug"
+  ],
+  "Swoobat": [
+    "Psychic",
+    "Flying"
+  ],
+  "Shiinotic": [
+    "Grass",
+    "Fairy"
+  ],
+  "Sirfetch'd": [
+    "Fighting"
+  ],
+  "Pangoro": [
+    "Fighting",
+    "Dark"
+  ],
+  "Thievul": [
+    "Dark"
+  ],
+  "Archeops": [
+    "Rock",
+    "Flying"
+  ],
+  "Relicanth": [
+    "Water",
+    "Rock"
+  ],
+  "Druddigon": [
+    "Dragon"
+  ],
+  "Gorebyss": [
     "Water"
+  ],
+  "Jynx": [
+    "Ice",
+    "Psychic"
+  ],
+  "Silvally": [
+    "Normal"
+  ],
+  "Wailord": [
+    "Water"
+  ],
+  "Drapion": [
+    "Poison",
+    "Dark"
+  ],
+  "Carracosta": [
+    "Water",
+    "Rock"
+  ],
+  "Stunfisk-Galar": [
+    "Ground",
+    "Steel"
+  ],
+  "Aerodactyl": [
+    "Rock",
+    "Flying"
+  ],
+  "Wormadam-Trash": [
+    "Bug",
+    "Steel"
+  ],
+  "Mawile": [
+    "Steel",
+    "Fairy"
+  ],
+  "Mr. Rime": [
+    "Ice",
+    "Psychic"
+  ],
+  "Raticate": [
+    "Normal"
+  ],
+  "Obstagoon": [
+    "Dark",
+    "Normal"
   ],
   "Corsola": [
     "Water",
@@ -3247,446 +3184,338 @@
   "Lickilicky": [
     "Normal"
   ],
-  "Klinklang": [
-    "Steel"
-  ],
-  "Type: Null": [
+  "Linoone": [
     "Normal"
   ],
-  "Dottler": [
-    "Bug",
-    "Psychic"
+  "Marowak": [
+    "Ground"
   ],
-  "Watchog": [
-    "Normal"
-  ],
-  "Bouffalant": [
-    "Normal"
-  ],
-  "Raticate-Alola": [
-    "Dark",
-    "Normal"
-  ],
-  "Silvally-Water": [
-    "Water"
-  ],
-  "Emolga": [
-    "Electric",
-    "Flying"
-  ],
-  "Octillery": [
-    "Water"
+  "Cursola": [
+    "Ghost"
   ],
   "Rapidash-Galar": [
     "Psychic",
     "Fairy"
   ],
-  "Cherrim": [
+  "Turtonator": [
+    "Fire",
+    "Dragon"
+  ],
+  "Cradily": [
+    "Rock",
     "Grass"
   ],
-  "Rapidash": [
-    "Fire"
+  "Klinklang": [
+    "Steel"
+  ],
+  "Armaldo": [
+    "Rock",
+    "Bug"
+  ],
+  "Silvally-Ground": [
+    "Ground"
+  ],
+  "Boltund": [
+    "Electric"
+  ],
+  "Guzzlord": [
+    "Dark",
+    "Dragon"
+  ],
+  "Wobbuffet": [
+    "Psychic"
+  ],
+  "Silvally-Fighting": [
+    "Fighting"
+  ],
+  "Silvally-Dark": [
+    "Dark"
+  ],
+  "Unfezant": [
+    "Normal",
+    "Flying"
+  ],
+  "Absol": [
+    "Dark"
+  ],
+  "Gourgeist": [
+    "Ghost",
+    "Grass"
   ],
   "Kingler": [
     "Water"
   ],
-  "Throh": [
-    "Fighting"
-  ],
-  "Silvally-Steel": [
-    "Steel"
-  ],
-  "Ferroseed": [
-    "Grass",
-    "Steel"
-  ],
-  "Wailmer": [
-    "Water"
-  ],
-  "Castform": [
-    "Normal"
-  ],
-  "Silvally-Grass": [
+  "Gourgeist-Super": [
+    "Ghost",
     "Grass"
   ],
-  "Stoutland": [
+  "Bouffalant": [
     "Normal"
   ],
-  "Wormadam-Trash": [
-    "Bug",
-    "Steel"
+  "Lairon": [
+    "Steel",
+    "Rock"
   ],
-  "Ledian": [
+  "Chatot": [
+    "Normal",
+    "Flying"
+  ],
+  "Bibarel": [
+    "Normal",
+    "Water"
+  ],
+  "Butterfree": [
     "Bug",
     "Flying"
   ],
-  "Raticate": [
-    "Normal"
+  "Silvally-Flying": [
+    "Flying"
   ],
-  "Silvally-Fighting": [
+  "Sawk": [
     "Fighting"
   ],
   "Aron": [
     "Steel",
     "Rock"
   ],
-  "Absol": [
-    "Dark"
-  ],
-  "Tangela": [
-    "Grass"
-  ],
-  "Wobbuffet": [
-    "Psychic"
-  ],
-  "Stunfisk-Galar": [
-    "Ground",
-    "Steel"
-  ],
-  "Gourgeist": [
-    "Ghost",
-    "Grass"
-  ],
-  "Lunatone": [
-    "Rock",
-    "Psychic"
-  ],
-  "Beautifly": [
-    "Bug",
-    "Flying"
-  ],
-  "Wailord": [
-    "Water"
-  ],
-  "Carracosta": [
-    "Water",
-    "Rock"
-  ],
   "Grapploct": [
     "Fighting"
   ],
-  "Mime Jr.": [
-    "Psychic",
-    "Fairy"
-  ],
-  "Miltank": [
+  "Castform": [
     "Normal"
   ],
-  "Dustox": [
-    "Bug",
-    "Poison"
+  "Centiskorch": [
+    "Fire",
+    "Bug"
   ],
-  "Lickitung": [
-    "Normal"
+  "Maractus": [
+    "Grass"
   ],
-  "Natu": [
-    "Psychic",
-    "Flying"
-  ],
-  "Silvally-Electric": [
+  "Manectric": [
     "Electric"
   ],
-  "Kangaskhan": [
-    "Normal"
-  ],
-  "Nidorina": [
-    "Poison"
-  ],
-  "Walrein": [
-    "Ice",
-    "Water"
-  ],
-  "Boltund": [
-    "Electric"
-  ],
-  "Sawk": [
-    "Fighting"
-  ],
-  "Bidoof": [
-    "Normal"
-  ],
-  "Seaking": [
-    "Water"
-  ],
-  "Jynx": [
-    "Ice",
-    "Psychic"
-  ],
-  "Furfrou": [
-    "Normal"
+  "Liepard": [
+    "Dark"
   ],
   "Orbeetle": [
     "Bug",
     "Psychic"
   ],
-  "Aromatisse": [
-    "Fairy"
+  "Tangela": [
+    "Grass"
   ],
-  "Lairon": [
-    "Steel",
-    "Rock"
+  "Gourgeist-Small": [
+    "Ghost",
+    "Grass"
   ],
-  "Delcatty": [
-    "Normal"
+  "Pidgeot": [
+    "Normal",
+    "Flying"
   ],
-  "Wormadam": [
+  "Parasect": [
     "Bug",
     "Grass"
+  ],
+  "Walrein": [
+    "Ice",
+    "Water"
+  ],
+  "Seaking": [
+    "Water"
+  ],
+  "Barbaracle": [
+    "Rock",
+    "Water"
+  ],
+  "Drampa": [
+    "Normal",
+    "Dragon"
+  ],
+  "Ferroseed": [
+    "Grass",
+    "Steel"
+  ],
+  "Unown": [
+    "Psychic"
+  ],
+  "Kadabra": [
+    "Psychic"
+  ],
+  "Mr. Mime": [
+    "Psychic",
+    "Fairy"
+  ],
+  "Beheeyem": [
+    "Psychic"
+  ],
+  "Rapidash": [
+    "Fire"
+  ],
+  "Lickitung": [
+    "Normal"
+  ],
+  "Raticate-Alola": [
+    "Dark",
+    "Normal"
   ],
   "Rattata": [
     "Normal"
   ],
-  "Mawile": [
-    "Steel",
-    "Fairy"
+  "Escavalier": [
+    "Bug",
+    "Steel"
+  ],
+  "Wormadam-Sandy": [
+    "Bug",
+    "Ground"
+  ],
+  "Furfrou": [
+    "Normal"
   ],
   "Fearow": [
     "Normal",
     "Flying"
   ],
-  "Simisear": [
-    "Fire"
+  "Roselia": [
+    "Grass",
+    "Poison"
+  ],
+  "Silvally-Fairy": [
+    "Fairy"
+  ],
+  "Simipour": [
+    "Water"
+  ],
+  "Pumpkaboo-Small": [
+    "Ghost",
+    "Grass"
+  ],
+  "Ninjask": [
+    "Bug",
+    "Flying"
+  ],
+  "Watchog": [
+    "Normal"
+  ],
+  "Octillery": [
+    "Water"
+  ],
+  "Golbat": [
+    "Poison",
+    "Flying"
+  ],
+  "Kecleon": [
+    "Normal"
   ],
   "Swirlix": [
     "Fairy"
   ],
-  "Solrock": [
-    "Rock",
-    "Psychic"
-  ],
-  "Spinda": [
+  "Delcatty": [
     "Normal"
   ],
   "Mothim": [
     "Bug",
     "Flying"
   ],
-  "Taillow": [
-    "Normal",
-    "Flying"
-  ],
-  "Weedle": [
-    "Bug",
-    "Poison"
-  ],
-  "Yamask-Galar": [
-    "Ground",
-    "Ghost"
-  ],
-  "Boldore": [
-    "Rock"
-  ],
-  "Maractus": [
-    "Grass"
-  ],
-  "Simipour": [
-    "Water"
-  ],
-  "Purugly": [
-    "Normal"
-  ],
-  "Pidgeotto": [
-    "Normal",
-    "Flying"
-  ],
-  "Cubone": [
-    "Ground"
-  ],
-  "Silvally-Fairy": [
+  "Aromatisse": [
     "Fairy"
   ],
-  "Gothita": [
-    "Psychic"
-  ],
-  "Whirlipede": [
-    "Bug",
-    "Poison"
-  ],
-  "Kakuna": [
-    "Bug",
-    "Poison"
-  ],
-  "Krokorok": [
-    "Ground",
-    "Dark"
-  ],
-  "Wynaut": [
-    "Psychic"
-  ],
-  "Gourgeist-Large": [
-    "Ghost",
-    "Grass"
-  ],
-  "Kadabra": [
-    "Psychic"
-  ],
-  "Simisage": [
-    "Grass"
-  ],
-  "Rattata-Alola": [
-    "Dark",
+  "Spinda": [
     "Normal"
   ],
-  "Pidove": [
-    "Normal",
-    "Flying"
+  "Onix": [
+    "Rock",
+    "Ground"
   ],
-  "Silvally-Ice": [
-    "Ice"
-  ],
-  "Poipole": [
+  "Garbodor": [
     "Poison"
   ],
-  "Lopunny": [
+  "Bunnelby": [
+    "Normal"
+  ],
+  "Beedrill": [
+    "Bug",
+    "Poison"
+  ],
+  "Heatmor": [
+    "Fire"
+  ],
+  "Lillipup": [
     "Normal"
   ],
   "Farfetch'd": [
     "Normal",
     "Flying"
   ],
-  "Heatmor": [
+  "Silvally-Fire": [
     "Fire"
-  ],
-  "Pinsir": [
-    "Bug"
-  ],
-  "Roselia": [
-    "Grass",
-    "Poison"
-  ],
-  "Silvally-Dark": [
-    "Dark"
   ],
   "Carnivine": [
     "Grass"
   ],
-  "Linoone-Galar": [
-    "Dark",
+  "Pidgeotto": [
+    "Normal",
+    "Flying"
+  ],
+  "Poipole": [
+    "Poison"
+  ],
+  "Simisear": [
+    "Fire"
+  ],
+  "Pidove": [
+    "Normal",
+    "Flying"
+  ],
+  "Beautifly": [
+    "Bug",
+    "Flying"
+  ],
+  "Natu": [
+    "Psychic",
+    "Flying"
+  ],
+  "Simisage": [
+    "Grass"
+  ],
+  "Loudred": [
     "Normal"
   ],
-  "Pidgeot": [
-    "Normal",
-    "Flying"
+  "Throh": [
+    "Fighting"
   ],
-  "Amaura": [
-    "Rock",
-    "Ice"
-  ],
-  "Huntail": [
-    "Water"
-  ],
-  "Silvally-Fire": [
-    "Fire"
-  ],
-  "Onix": [
-    "Rock",
-    "Ground"
-  ],
-  "Krabby": [
-    "Water"
-  ],
-  "Anorith": [
-    "Rock",
-    "Bug"
-  ],
-  "Silvally-Rock": [
+  "Boldore": [
     "Rock"
   ],
-  "Manectric": [
-    "Electric"
-  ],
-  "Ponyta": [
-    "Fire"
-  ],
-  "Silvally-Flying": [
-    "Flying"
-  ],
-  "Pidgey": [
+  "Taillow": [
     "Normal",
     "Flying"
   ],
-  "Beedrill": [
+  "Bidoof": [
+    "Normal"
+  ],
+  "Type: Null": [
+    "Normal"
+  ],
+  "Whirlipede": [
     "Bug",
     "Poison"
   ],
-  "Carvanha": [
-    "Water",
-    "Dark"
-  ],
-  "NidoranF": [
-    "Poison"
-  ],
-  "Kabuto": [
-    "Rock",
-    "Water"
-  ],
-  "Caterpie": [
-    "Bug"
+  "Lopunny": [
+    "Normal"
   ],
   "Mr. Mime-Galar": [
     "Ice",
     "Psychic"
   ],
-  "Whismur": [
-    "Normal"
-  ],
-  "Palpitoad": [
-    "Water",
-    "Ground"
-  ],
-  "Pancham": [
-    "Fighting"
-  ],
-  "Wormadam-Sandy": [
-    "Bug",
-    "Ground"
-  ],
-  "Woobat": [
-    "Psychic",
-    "Flying"
-  ],
-  "Unown": [
-    "Psychic"
-  ],
-  "Munna": [
-    "Psychic"
-  ],
-  "Sealeo": [
-    "Ice",
-    "Water"
-  ],
-  "NidoranM": [
-    "Poison"
-  ],
-  "Morelull": [
-    "Grass",
-    "Fairy"
-  ],
-  "Nidorino": [
-    "Poison"
-  ],
-  "Vanillish": [
-    "Ice"
-  ],
-  "Grubbin": [
+  "Caterpie": [
     "Bug"
   ],
-  "Spearow": [
-    "Normal",
-    "Flying"
-  ],
-  "Pumpkaboo-Small": [
-    "Ghost",
-    "Grass"
-  ],
-  "Goldeen": [
+  "Silvally-Water": [
     "Water"
   ],
-  "Abra": [
-    "Psychic"
-  ],
-  "Maschiff": [
-    "Dark"
+  "Purugly": [
+    "Normal"
   ],
   "Archen": [
     "Rock",
@@ -3696,146 +3525,302 @@
     "Fairy",
     "Flying"
   ],
-  "Tyrunt": [
-    "Rock",
-    "Dragon"
-  ],
-  "Ponyta-Galar": [
-    "Psychic"
-  ],
-  "Sizzlipede": [
-    "Fire",
-    "Bug"
-  ],
-  "Panpour": [
-    "Water"
-  ],
-  "Metapod": [
-    "Bug"
-  ],
-  "Mantyke": [
-    "Water",
-    "Flying"
-  ],
-  "Pumpkaboo-Super": [
-    "Ghost",
-    "Grass"
-  ],
   "Purrloin": [
     "Dark"
   ],
-  "Skitty": [
-    "Normal"
+  "Darumaka-Galar": [
+    "Ice"
   ],
-  "Machoke": [
+  "Wormadam": [
+    "Bug",
+    "Grass"
+  ],
+  "Pancham": [
     "Fighting"
   ],
-  "Burmy": [
+  "Wurmple": [
     "Bug"
   ],
-  "Clobbopus": [
-    "Fighting"
-  ],
-  "Venipede": [
-    "Bug",
-    "Poison"
-  ],
-  "Honedge": [
-    "Steel",
-    "Ghost"
-  ],
-  "Varoom": [
-    "Steel",
-    "Poison"
-  ],
-  "Loudred": [
-    "Normal"
-  ],
-  "Karrablast": [
-    "Bug"
-  ],
-  "Ledyba": [
-    "Bug",
-    "Flying"
-  ],
-  "Stufful": [
-    "Normal",
-    "Fighting"
+  "Gourgeist-Large": [
+    "Ghost",
+    "Grass"
   ],
   "Togepi": [
     "Fairy"
   ],
-  "Klang": [
-    "Steel"
+  "Ledian": [
+    "Bug",
+    "Flying"
   ],
-  "Blipbug": [
-    "Bug"
-  ],
-  "Darumaka": [
-    "Fire"
-  ],
-  "Trubbish": [
-    "Poison"
-  ],
-  "Cascoon": [
-    "Bug"
-  ],
-  "Shelmet": [
-    "Bug"
-  ],
-  "Vanillite": [
-    "Ice"
+  "Cherrim": [
+    "Grass"
   ],
   "Spheal": [
     "Ice",
     "Water"
   ],
+  "Silvally-Electric": [
+    "Electric"
+  ],
+  "Venipede": [
+    "Bug",
+    "Poison"
+  ],
+  "Silvally-Steel": [
+    "Steel"
+  ],
+  "Dustox": [
+    "Bug",
+    "Poison"
+  ],
+  "Huntail": [
+    "Water"
+  ],
+  "Pidgey": [
+    "Normal",
+    "Flying"
+  ],
+  "Herdier": [
+    "Normal"
+  ],
+  "Yamper": [
+    "Electric"
+  ],
+  "Silvally-Dragon": [
+    "Dragon"
+  ],
+  "Buneary": [
+    "Normal"
+  ],
+  "Shelmet": [
+    "Bug"
+  ],
   "Silvally-Bug": [
     "Bug"
   ],
-  "Silcoon": [
+  "Nickit": [
+    "Dark"
+  ],
+  "Yamask": [
+    "Ghost"
+  ],
+  "Tirtouga": [
+    "Water",
+    "Rock"
+  ],
+  "Klink": [
+    "Steel"
+  ],
+  "Maschiff": [
+    "Dark"
+  ],
+  "Weedle": [
+    "Bug",
+    "Poison"
+  ],
+  "Mime Jr.": [
+    "Psychic",
+    "Fairy"
+  ],
+  "Silvally-Grass": [
+    "Grass"
+  ],
+  "Arrokuda": [
+    "Water"
+  ],
+  "Vanillish": [
+    "Ice"
+  ],
+  "Tyrogue": [
+    "Fighting"
+  ],
+  "Yamask-Galar": [
+    "Ground",
+    "Ghost"
+  ],
+  "Spearow": [
+    "Normal",
+    "Flying"
+  ],
+  "Remoraid": [
+    "Water"
+  ],
+  "Skitty": [
+    "Normal"
+  ],
+  "Zigzagoon": [
+    "Normal"
+  ],
+  "Silvally-Ice": [
+    "Ice"
+  ],
+  "Metapod": [
     "Bug"
+  ],
+  "Mareep": [
+    "Electric"
+  ],
+  "Krabby": [
+    "Water"
+  ],
+  "Morelull": [
+    "Grass",
+    "Fairy"
+  ],
+  "Kakuna": [
+    "Bug",
+    "Poison"
+  ],
+  "Panpour": [
+    "Water"
+  ],
+  "Pinsir": [
+    "Bug"
+  ],
+  "Pansage": [
+    "Grass"
+  ],
+  "Hakamo-o": [
+    "Dragon",
+    "Fighting"
+  ],
+  "Abra": [
+    "Psychic"
+  ],
+  "Smoochum": [
+    "Ice",
+    "Psychic"
+  ],
+  "Anorith": [
+    "Rock",
+    "Bug"
+  ],
+  "Trubbish": [
+    "Poison"
+  ],
+  "Klang": [
+    "Steel"
+  ],
+  "Drilbur": [
+    "Ground"
+  ],
+  "Machoke": [
+    "Fighting"
+  ],
+  "Binacle": [
+    "Rock",
+    "Water"
+  ],
+  "Glameow": [
+    "Normal"
+  ],
+  "Silvally-Rock": [
+    "Rock"
+  ],
+  "Clobbopus": [
+    "Fighting"
+  ],
+  "Amaura": [
+    "Rock",
+    "Ice"
+  ],
+  "Dewpider": [
+    "Water",
+    "Bug"
+  ],
+  "Rattata-Alola": [
+    "Dark",
+    "Normal"
+  ],
+  "Baltoy": [
+    "Ground",
+    "Psychic"
+  ],
+  "Paras": [
+    "Bug",
+    "Grass"
+  ],
+  "Flabebe": [
+    "Fairy"
+  ],
+  "Slugma": [
+    "Fire"
+  ],
+  "Wooloo": [
+    "Normal"
+  ],
+  "Pansear": [
+    "Fire"
+  ],
+  "Sealeo": [
+    "Ice",
+    "Water"
   ],
   "Dwebble": [
     "Bug",
     "Rock"
   ],
-  "Omanyte": [
-    "Rock",
+  "Vanillite": [
+    "Ice"
+  ],
+  "Stufful": [
+    "Normal",
+    "Fighting"
+  ],
+  "Prinplup": [
     "Water"
-  ],
-  "Yamask": [
-    "Ghost"
-  ],
-  "Silvally-Poison": [
-    "Poison"
   ],
   "Silvally-Psychic": [
     "Psychic"
   ],
-  "Wimpod": [
+  "Wynaut": [
+    "Psychic"
+  ],
+  "Ponyta-Galar": [
+    "Psychic"
+  ],
+  "Munna": [
+    "Psychic"
+  ],
+  "NidoranF": [
+    "Poison"
+  ],
+  "Dottler": [
     "Bug",
-    "Water"
+    "Psychic"
   ],
-  "Zubat": [
-    "Poison",
-    "Flying"
-  ],
-  "Silvally-Dragon": [
-    "Dragon"
-  ],
-  "Nincada": [
-    "Bug",
-    "Ground"
-  ],
-  "Zigzagoon": [
+  "Linoone-Galar": [
+    "Dark",
     "Normal"
   ],
-  "Wurmple": [
+  "Skorupi": [
+    "Poison",
     "Bug"
   ],
-  "Houndour": [
-    "Dark",
+  "Goldeen": [
+    "Water"
+  ],
+  "Capsakid": [
+    "Grass"
+  ],
+  "Pumpkaboo": [
+    "Ghost",
+    "Grass"
+  ],
+  "Staryu": [
+    "Water"
+  ],
+  "Whismur": [
+    "Normal"
+  ],
+  "Machop": [
+    "Fighting"
+  ],
+  "Omanyte": [
+    "Rock",
+    "Water"
+  ],
+  "Ponyta": [
     "Fire"
   ],
   "Golisopod-Mega": [
@@ -3845,10 +3830,6 @@
   "Garchomp-Mega-Z": [
     "Dragon"
   ],
-  "Sneasler": [
-    "Fighting",
-    "Poison"
-  ],
   "Absol-Mega-Z": [
     "Dark",
     "Ghost"
@@ -3857,8 +3838,13 @@
     "Fairy",
     "Flying"
   ],
-  "Raichu-Mega-Y": [
-    "Electric"
+  "Pyroar-Mega": [
+    "Fire",
+    "Normal"
+  ],
+  "Meganium-Mega": [
+    "Grass",
+    "Fairy"
   ],
   "Floette-Mega": [
     "Fairy"
@@ -3867,13 +3853,13 @@
     "Fighting",
     "Ghost"
   ],
-  "Staraptor-Mega": [
-    "Fighting",
+  "Dragonite-Mega": [
+    "Dragon",
     "Flying"
   ],
-  "Meganium-Mega": [
-    "Grass",
-    "Fairy"
+  "Glimmora-Mega": [
+    "Rock",
+    "Poison"
   ],
   "Metagross-Mega": [
     "Steel",
@@ -3883,57 +3869,40 @@
     "Fire",
     "Psychic"
   ],
-  "Pyroar-Mega": [
-    "Fire",
-    "Normal"
-  ],
   "Dragalge-Mega": [
     "Poison",
     "Dragon"
-  ],
-  "Dragonite-Mega": [
-    "Dragon",
-    "Flying"
-  ],
-  "Espathra": [
-    "Psychic"
   ],
   "Froslass-Mega": [
     "Ice",
     "Ghost"
   ],
-  "Glimmora-Mega": [
+  "Barbaracle-Mega": [
     "Rock",
-    "Poison"
-  ],
-  "Chesnaught-Mega": [
-    "Grass",
     "Fighting"
+  ],
+  "Espathra": [
+    "Psychic"
+  ],
+  "Staraptor-Mega": [
+    "Fighting",
+    "Flying"
+  ],
+  "Victreebel-Mega": [
+    "Grass",
+    "Poison"
   ],
   "Feraligatr-Mega": [
     "Water",
     "Dragon"
   ],
-  "Meowstic-F-Mega": [
-    "Psychic"
-  ],
-  "Greninja-Mega": [
-    "Water",
-    "Dark"
-  ],
-  "Barbaracle-Mega": [
-    "Rock",
-    "Fighting"
-  ],
-  "Raichu-Mega-X": [
-    "Electric"
+  "Hawlucha-Mega": [
+    "Fighting",
+    "Flying"
   ],
   "Scovillain-Mega": [
     "Grass",
     "Fire"
-  ],
-  "Falinks-Mega": [
-    "Fighting"
   ],
   "Excadrill-Mega": [
     "Ground",
@@ -3943,46 +3912,30 @@
     "Ghost",
     "Fire"
   ],
-  "Kangaskhan-Mega": [
-    "Normal"
-  ],
-  "Victreebel-Mega": [
-    "Grass",
-    "Poison"
-  ],
   "Eelektross-Mega": [
     "Electric"
-  ],
-  "Drampa-Mega": [
-    "Normal",
-    "Dragon"
-  ],
-  "Floette-Eternal": [
-    "Fairy"
-  ],
-  "Skarmory-Mega": [
-    "Steel",
-    "Flying"
-  ],
-  "Crabominable-Mega": [
-    "Fighting",
-    "Ice"
   ],
   "Chimecho-Mega": [
     "Psychic",
     "Steel"
   ],
-  "Emboar-Mega": [
-    "Fire",
+  "Chesnaught-Mega": [
+    "Grass",
     "Fighting"
   ],
-  "Hawlucha-Mega": [
-    "Fighting",
+  "Floette-Eternal": [
+    "Fairy"
+  ],
+  "Greninja-Mega": [
+    "Water",
+    "Dark"
+  ],
+  "Skarmory-Mega": [
+    "Steel",
     "Flying"
   ],
-  "Golurk-Mega": [
-    "Ground",
-    "Ghost"
+  "Raichu-Mega-X": [
+    "Electric"
   ],
   "Scrafty-Mega": [
     "Dark",
@@ -3992,11 +3945,36 @@
     "Bug",
     "Poison"
   ],
+  "Crabominable-Mega": [
+    "Fighting",
+    "Ice"
+  ],
+  "Meowstic-F-Mega": [
+    "Psychic"
+  ],
+  "Kangaskhan-Mega": [
+    "Normal"
+  ],
+  "Emboar-Mega": [
+    "Fire",
+    "Fighting"
+  ],
+  "Falinks-Mega": [
+    "Fighting"
+  ],
   "Malamar-Mega": [
     "Dark",
     "Psychic"
   ],
   "Meowstic-M-Mega": [
     "Psychic"
+  ],
+  "Golurk-Mega": [
+    "Ground",
+    "Ghost"
+  ],
+  "Drampa-Mega": [
+    "Normal",
+    "Dragon"
   ]
 }
