@@ -789,7 +789,11 @@ def _fix(team, format_id, g, month):
         return
     fit = _fit(json.dumps(rest, sort_keys=True, default=str), json.dumps(pick, sort_keys=True, default=str), format_id, month)
     st.markdown(STYLE + _fix_card(target, pick, fit, format_id), unsafe_allow_html=True)
-    st.button("See all options", key="cg_fix_more", on_click=_open_recommendations, args=(target["swap"],))
+    from metamatch import team_edit
+    with st.container(horizontal=True):
+        st.button(f"Swap {target['swap']} for {pick['name']}", key="cg_fix_do", type="primary", icon=":material/swap_horiz:",
+                  on_click=team_edit.swap, args=(team, target["swap"], pick["name"], format_id))
+        st.button("See all options", key="cg_fix_more", on_click=_open_recommendations, args=(target["swap"],))
 
 
 def render(type_map=None):

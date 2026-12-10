@@ -18,13 +18,10 @@ STYLE = """
 .tc-head img { width: 64px; }
 .tc-name { font-weight: 700; font-size: 1.1rem; }
 .tc-sub { font-size: .8rem; color: #8fa1bf; }
-.tc-line { font-size: .88rem; margin-top: 8px; }
 .tc-chip { display: inline-block; font: 600 .74rem Inter, system-ui, sans-serif; letter-spacing: .1px; padding: 2px 8px; border-radius: 999px; margin: 6px 4px 0 0; }
 .tc-chip.pair { background: rgba(52,211,153,.14); color: #34d399; }
 .tc-chip.flat { background: rgba(148,163,184,.14); color: #9aa7bf; }
 .tc-chip.role { background: rgba(250,204,21,.12); color: #facc15; }
-.tc-bar { height: 7px; border-radius: 4px; background: rgba(255,255,255,.08); margin-top: 10px; overflow: hidden; }
-.tc-bar i { display: block; height: 100%; background: #22d3ee; border-radius: 4px; }
 .tc-pop { position: relative; cursor: help; }
 .tc-tip { visibility: hidden; opacity: 0; position: absolute; left: 0; bottom: calc(100% + 8px); width: 290px; z-index: 30;
   padding: 12px 14px; border-radius: 12px; background: #0f1729; border: 1px solid rgba(255,255,255,.12);
@@ -38,6 +35,13 @@ STYLE = """
 .tc-trow em.up { color: #34d399; } .tc-trow em.down { color: #f87171; }
 .tc-trow.all { border-top: 1px solid rgba(255,255,255,.1); margin-top: 4px; padding-top: 6px; color: #9aa7bf; }
 .tc-tfoot { display: block; margin-top: 8px; font-size: .72rem; color: #8fa1bf; }
+.tc-wsk { margin-top: 12px; font: 800 .64rem system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #8fa1bf; }
+.tc-wss { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tc-ws { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px 2px 3px; border-radius: 999px; font-size: .76rem;
+  font-weight: 600; color: #6f7b91; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07); cursor: help; }
+.tc-ws img { width: 24px; height: 24px; object-fit: contain; filter: grayscale(1); opacity: .45; }
+.tc-ws.on { color: #c9f6ff; background: rgba(34,211,238,.10); border-color: rgba(34,211,238,.38); }
+.tc-ws.on img { filter: none; opacity: 1; }
 </style>
 """
 
@@ -66,19 +70,6 @@ ROLE_WORDS = {"Hazard Setter": "Adds a hazard setter", "Hazard Remover": "Adds h
 def _join(names):
     names = list(names)
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
-
-
-def _coverage_line(covers, holes):
-    """Why this pick, in one plain sentence about the team's weak spots."""
-    if not holes:
-        return ""
-    if not covers:
-        return "Doesn't beat any of your weak spots"
-    worst = holes[0][0]
-    if worst in covers:
-        rest = [t for t in covers if t != worst]
-        return f"Beats {worst}, your weakest matchup" + (f", and {_join(rest)}" if rest else "")
-    return f"Beats {_join(covers)}, {'one' if len(covers) == 1 else len(covers)} of your weak spots"
 
 
 def _coverage_count(covers, holes):
@@ -125,20 +116,78 @@ def _pair_chip(c, format_id=None):
     return f'<span class="tc-chip {cls} tc-pop">{text}{_pair_tip(c, format_id)}</span>'
 
 
+def _weak_spots(covers, holes):
+    """Each weak spot as a small sprite chip, lit when this pick beats it; the first is the weakest matchup."""
+    if not holes:
+        return ""
+    chips = "".join(
+        f'<span class="tc-ws{" on" if n in covers else ""}" title="{escape(n)}: '
+        f'{"beaten by this pick" if n in covers else "not beaten by this pick"}'
+        f'{", your weakest matchup" if i == 0 else ""}"><img src="{escape(get_sprite(n) or "")}" alt="">{escape(n)}</span>'
+        for i, (n, _) in enumerate(holes))
+    return (f'<div class="tc-wsk">{escape(_coverage_count(covers, holes))}</div><div class="tc-wss">{chips}</div>')
+
+
 def _card(c, holes, dim=False, current=None, format_id=None):
     sprite = get_sprite(c["name"]) or ""
     mine = '<span class="tc-chip role">Your current pick</span>' if c["name"] == current else ""
-    line = _coverage_line(c["covers"], holes)
-    count = _coverage_count(c["covers"], holes)
-    share = (len(c["covers"]) / len(holes) * 100) if holes else 0
     roles = "".join(f'<span class="tc-chip role">{escape(ROLE_WORDS.get(r, r))}</span>' for r in c["roles"])
-    bar = (f'<div class="tc-bar"><i style="width:{share:.0f}%"></i></div><div class="tc-sub">{escape(count)}</div>'
-           if holes else "")
     return (f'<div class="tc-card{" dim" if dim else ""}"><div class="tc-head">'
             f'<img src="{escape(sprite)}" alt=""><div><div class="tc-name">{escape(c["name"])}</div>'
             f'<div class="tc-sub">{escape(share_phrase(format_id, c["name"], c["usage"]).capitalize())}</div></div></div>'
-            + (f'<div class="tc-line">{escape(line)}</div>' if line else "")
-            + f'<div>{mine}{_pair_chip(c, format_id)}{roles}</div>{bar}</div>')
+            f'<div>{mine}{_pair_chip(c, format_id)}{roles}</div>{_weak_spots(c["covers"], holes)}</div>')
+
+
+SWAP_STYLE = """<style>
+[class*="st-key-tc_cell_"] { gap: 12px; padding: 14px 14px 12px; border-radius: 14px; background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08); transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease; }
+[class*="st-key-tc_cell_"]:hover { border-color: rgba(34,211,238,.35); transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.4), 0 0 0 1px rgba(34,211,238,.10); }
+[class*="st-key-tc_cell_"] { min-height: 274px; }
+[class*="st-key-tc_cell_"] .tc-card { background: none; border: none; padding: 0; min-height: 0; }
+/* The button sits at the foot of the card, so a row's buttons line up */
+[class*="st-key-tc_cell_"] > div:last-child { margin-top: auto; }
+@media (max-width: 640px) { [class*="st-key-tc_cell_"] { min-height: 0; } }
+[class*="st-key-tc_cell_"] > div:last-child { align-self: flex-end; }
+[class*="st-key-tc_swap_"] button, [class*="st-key-tl_swap_"] button { min-height: 30px; padding: 0 12px 0 10px; gap: 4px;
+  border-radius: 999px; color: #9cf1ff; background: rgba(34,211,238,.07); border: 1px solid rgba(34,211,238,.32);
+  transition: background .15s ease, color .15s ease, box-shadow .15s ease, border-color .15s ease; }
+[class*="st-key-tc_swap_"] button p, [class*="st-key-tl_swap_"] button p { font-size: .78rem; font-weight: 700; letter-spacing: .1px; }
+[class*="st-key-tc_swap_"] button [data-testid="stIconMaterial"], [class*="st-key-tl_swap_"] button [data-testid="stIconMaterial"] { font-size: 1rem; }
+[class*="st-key-tc_swap_"] button:hover, [class*="st-key-tl_swap_"] button:hover { background: #22d3ee; color: #04141a;
+  border-color: #22d3ee; box-shadow: 0 0 16px rgba(34,211,238,.4); }
+[class*="st-key-tl_card_"] { gap: 6px; padding: 14px 14px 8px; border-radius: 14px; background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08); }
+[class*="st-key-tl_opt_"] { gap: 8px; padding: 4px 0; flex-wrap: nowrap; }
+[class*="st-key-tl_opt_"] > div:first-child { flex: 1 1 auto; min-width: 0; }
+[class*="st-key-tl_opt_"] + [class*="st-key-tl_opt_"] { border-top: 1px dashed rgba(255,255,255,.06); }
+@media (prefers-reduced-motion: reduce) { [class*="st-key-tc_cell_"]:hover { transform: none; } }
+</style>"""
+
+
+def _swap_button(team_data, out_name, in_name, format_id, key):
+    """One click from a suggestion to the team with it: swaps the open slot's member (or fills a free slot) and
+    opens the new team."""
+    from metamatch import team_edit
+    if in_name == out_name or in_name in {p["Pokemon"] for p in team_data.values()}:
+        return
+    label = f"Replace {out_name}" if out_name else "Add to team"
+    st.button(label, key=key, icon=":material/swap_horiz:" if out_name else ":material/add:", width="content",
+              help=f"Swaps {in_name} in for {out_name} and opens the new team" if out_name else f"Adds {in_name} to your team",
+              on_click=team_edit.swap, args=(team_data, out_name, in_name, format_id))
+
+
+def _focused(picks, format_id):
+    """The picks, those that beat the threat the Threat Board sent the player here for first."""
+    focus = st.session_state.get("tc_focus")
+    if not focus:
+        return picks
+    first = [c for c in picks if focus in c["covers"]]
+    if first:
+        st.caption(f"Picks that beat {focus} come first.")
+    else:
+        st.caption(f"None of these beats {focus} one on one; they're the best fits for the rest of your weak spots.")
+    return first + [c for c in picks if c not in first]
 
 
 def render(team_data: dict, pokemon_names: list):
@@ -165,18 +214,19 @@ def render(team_data: dict, pokemon_names: list):
         st.info("No candidates found. Make sure usage stats are downloaded and Node is installed for the damage calculator.")
         return
 
+    st.html(SWAP_STYLE)
     cols = st.columns(3)
-    for i, c in enumerate(picks):
-        with cols[i % 3]:
+    for i, c in enumerate(_focused(picks, format_id)):
+        # The card and its swap button are one box, so the action sits inside the card it acts on
+        with cols[i % 3], st.container(key=f"tc_cell_{i}"):
             st.markdown(STYLE + _card(c, holes, current=weakest, format_id=format_id), unsafe_allow_html=True)
+            _swap_button(team_data, weakest, c["name"], format_id, f"tc_swap_{i}")
     if redundant:
         st.markdown("**Popular picks that don't fix anything here**")
         cols = st.columns(3)
         for i, c in enumerate(redundant):
             with cols[i % 3]:
                 st.markdown(STYLE + _card(c, holes, dim=True, current=weakest, format_id=format_id), unsafe_allow_html=True)
-    st.caption("\"Beats\" means it wins one on one on both Pokémon's most common sets, worked out by the damage calculator. "
-               "Pairing comes from this month's ladder teams; hover a chip for the numbers.")
     _teams_like_yours(members, format_id)
 
 
@@ -193,8 +243,18 @@ NEAR_STYLE = """
 .tl-meta { font-size:.8rem; color:#aab3c5; }
 .tl-meta b { color:#fff; }
 .tl-meta a { color:#7fe6ff; text-decoration:none; } .tl-meta a:hover { text-decoration:underline; }
-.tl-sub { font-size:.84rem; color:#d6dbe6; margin:6px 0; }
-.tl-sub b { color:#fff; }
+.tl-k { margin:18px 0 2px; font:800 .68rem system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:#8fa1bf; }
+.tl-head { display:flex; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,.07); }
+.tl-head img { width:44px; height:44px; object-fit:contain; filter:grayscale(.85); opacity:.55; }
+.tl-hn { font-weight:800; color:#fff; font-size:.95rem; }
+.tl-hs { font-size:.76rem; color:#8fa1bf; margin-top:1px; }
+.tl-opt { display:flex; align-items:center; gap:10px; min-width:0; }
+.tl-opt img { width:40px; height:40px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 2px 4px rgba(0,0,0,.5)); }
+.tl-on { display:grid; gap:3px; min-width:0; }
+.tl-on b { color:#e6edf7; font-size:.86rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.tl-on small { color:#8fa1bf; font-size:.7rem; }
+.tl-bar { display:block; width:90px; height:4px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; }
+.tl-bar i { display:block; height:100%; border-radius:999px; background:#22d3ee; }
 </style>
 """
 
@@ -226,11 +286,36 @@ def _teams_like_yours(members, format_id):
         rows.append(f'<div class="tl-row"><div class="tl-mons">{mons}</div><div class="tl-meta">Shares '
                     f'<b>{len(r["shared"])} of {len(members)}</b> · {rating}{_month(r["time"])} · {link}</div></div>')
     subs = team_neighbors.substitutions(members, near)
-    lines = []
-    for name, s in sorted(subs.items(), key=lambda kv: -kv[1]["without"]):
-        if s["without"] < 3 or not s["instead"]:
-            continue
-        runs = ", ".join(f"{escape(x)} ({n})" for x, n in s["instead"])
-        lines.append(f'<div class="tl-sub"><b>{s["without"]} of {len(near)}</b> don&#39;t run {escape(name)}. '
-                     f'Those teams run {runs}.</div>')
-    st.html(NEAR_STYLE + "".join(rows) + "".join(lines[:3]))
+    st.html(NEAR_STYLE + "".join(rows))
+    drops = [(name, s) for name, s in sorted(subs.items(), key=lambda kv: -kv[1]["without"])
+             if s["without"] >= 3 and s["instead"]][:3]
+    if not drops:
+        return
+    from metamatch import team_edit
+    team_data = st.session_state.get("analysis", {}).get("team") or {}
+    known = _listed(format_id)
+    st.html(NEAR_STYLE + '<div class="tl-k">What the closest teams run instead</div>')
+    cols = st.columns(3)
+    for i, (base_name, s) in enumerate(drops):
+        # The neighbour search compares base species: swap out the member as the team has it (Charizard-Mega-Y)
+        name = next((m for m in members if team_neighbors.base(m) == base_name), base_name)
+        # Their names are base species (a preview never shows the Mega): swap in the forme the format lists
+        options = [(y, n) for x, n in s["instead"] if (y := known(x))][:3]
+        with cols[i], st.container(key=f"tl_card_{i}"):
+            st.html(NEAR_STYLE + f'<div class="tl-head"><img src="{escape(get_sprite(name) or "")}" alt="">'
+                    f'<div><div class="tl-hn">Instead of {escape(name)}</div><div class="tl-hs">{s["without"]} of the '
+                    f'{len(near)} closest teams don&#39;t run it</div></div></div>')
+            for j, (x, n) in enumerate(options):
+                with st.container(horizontal=True, vertical_alignment="center", key=f"tl_opt_{i}_{j}"):
+                    st.html(NEAR_STYLE + f'<div class="tl-opt"><img src="{escape(get_sprite(x) or "")}" alt="">'
+                            f'<div class="tl-on"><b>{escape(x)}</b><span class="tl-bar"><i style="width:'
+                            f'{n / s["without"] * 100:.0f}%"></i></span><small>on {n} of {s["without"]}</small></div></div>')
+                    st.button("Swap", key=f"tl_swap_{i}_{j}", icon=":material/swap_horiz:", width="content",
+                              help=f"Swap {name} for {x} and open the new team",
+                              on_click=team_edit.swap, args=(team_data, name, x, format_id))
+
+
+def _listed(format_id):
+    from metamatch.engine import team_fill
+    known = team_fill._known(format_id)
+    return lambda n: team_fill._as_listed(n, format_id, known)

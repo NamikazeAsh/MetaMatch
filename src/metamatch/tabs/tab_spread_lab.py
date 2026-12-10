@@ -201,6 +201,12 @@ def _ladder_table(rows):
             + "".join(body) + "</table>")
 
 
+def _apply(team, name, nature, evs, format_id):
+    from metamatch import team_edit
+    paste = team_edit.spread_paste(st.session_state.get("pokemon_data"), team, name, nature, evs)
+    team_edit.request_open(paste, format_id, f"{name} has its new spread. Back returns to the old one.")
+
+
 def render(team=None):
     format_id = st.session_state.get("format_id") or config.DEFAULT_FORMAT
     game = config.format_game(format_id)
@@ -286,6 +292,10 @@ def render(team=None):
         if result.ok:
             st.markdown("**Ready to paste**")
             st.code(showdown_block(name, base.get("item"), base.get("ability"), result.nature, result.evs, moves), language=None)
+            if name in mine and team and config.team_format(team) == format_id:
+                st.button(f"Use this spread on my {name}", key="sl_apply", type="primary", icon=":material/check:",
+                          on_click=_apply, args=(team, name, result.nature, result.evs, format_id),
+                          help="Opens your team with this spread; Back returns to the old one.")
     with right:
         st.markdown("**How the ladder's spreads do**")
         rows = []

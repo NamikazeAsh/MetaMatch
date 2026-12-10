@@ -208,10 +208,11 @@ def _win(members, n, boosts=None):
     return {"name": m.name, "text": text, "points": points, "keep": keep, "threats": m.loses[:3]}
 
 
-def _leads(members, n, win_name, setters=None, rates=None):
+def _leads(members, n, win_name, setters=None, rates=None, against=None):
     """Two leads: weather and terrain setters (they set it on entry) and hazard setters first, then pivots, then
     whoever wins the most matchups and moves first, nudged by how often ladder players lead with it.
-    setters: {member: 'Sets sun on entry with Drought'}; rates: meta_trends.lead_rates, {member: (rate, listed)}."""
+    setters: {member: 'Sets sun on entry with Drought'}; rates: meta_trends.lead_rates, {member: (rate, listed)}.
+    against: who the beats count is out of ("their 6" for one opponent), the format's most used by default."""
     setters, rates = setters or {}, rates or {}
     pool = [m for m in members if m.name != win_name] or members
     def score(m):
@@ -227,7 +228,7 @@ def _leads(members, n, win_name, setters=None, rates=None):
             jobs.append(f"Pivots out with {_and(m.pivots)}")
         if m.removal and not jobs:
             jobs.append(f"Clears hazards with {_and(m.removal)}")
-        points = jobs + [f"Beats {len(m.beats)} of the {n} most used Pokémon one on one"]
+        points = jobs + [f"Beats {len(m.beats)} of {against or f'the {n} most used Pokémon'} one on one"]
         rate, listed = rates.get(m.name, (None, False))
         if listed:
             points.append(f"Leads {_pct(rate)} of the ladder games it's in")

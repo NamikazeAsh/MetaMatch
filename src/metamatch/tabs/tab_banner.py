@@ -24,7 +24,53 @@ STYLE = """
 .bn { position:relative; border-radius:18px; margin:4px 0 6px; border:1px solid rgba(0,212,255,0.22);
   background:radial-gradient(circle at 85% 15%, rgba(119,102,238,0.16), transparent 45%),
              linear-gradient(135deg, rgba(0,212,255,0.08), rgba(255,255,255,0.015) 55%); }
-.bn-top { padding:22px 26px 12px; }
+.bn-top { padding:22px 26px 12px; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:22px; align-items:center; }
+/* Team score: a ring beside the archetype, its eight parts in a fold under the stats */
+.bn-score { display:flex; align-items:center; gap:14px; padding:12px 18px 12px 12px; border-radius:20px; min-width:0;
+  background:linear-gradient(145deg, #1b2130, #141924); border:1px solid color-mix(in srgb, var(--sc) 35%, transparent);
+  box-shadow:10px 10px 24px rgba(0,0,0,0.45), inset 1px 1px 0 rgba(255,255,255,0.05), 0 0 28px -10px var(--sc); }
+.bn-gauge { --p:0; width:84px; height:84px; border-radius:50%; flex-shrink:0; display:grid; place-items:center;
+  background:conic-gradient(var(--sc) calc(var(--p) * 1%), rgba(255,255,255,0.07) 0); }
+.bn-gauge span { width:68px; height:68px; border-radius:50%; background:#141a26; display:grid; place-items:center; align-content:center;
+  box-shadow:inset 0 2px 8px rgba(0,0,0,0.5); }
+.bn-gauge b { font-weight:900; font-size:1.65rem; line-height:1; color:#fff; font-variant-numeric:tabular-nums; }
+.bn-gauge small { font-size:0.62rem; font-weight:700; color:#8a93a6; margin-top:2px; }
+.bn-score .bn-txt { max-width:22ch; }
+.bn-score .bn-lbl { color:color-mix(in srgb, var(--sc) 70%, #fff); }
+.bn-score { position:relative; cursor:help; outline:none; transition:box-shadow .15s ease, border-color .15s ease; }
+.bn-score:hover, .bn-score:focus { border-color:color-mix(in srgb, var(--sc) 65%, transparent);
+  box-shadow:10px 10px 24px rgba(0,0,0,0.45), inset 1px 1px 0 rgba(255,255,255,0.05), 0 0 34px -8px var(--sc); }
+.bn-hint { font-size:0.7rem; font-weight:700; color:color-mix(in srgb, var(--sc) 60%, #8a93a6); margin-top:4px; }
+/* The breakdown: a hover card under the ring, opened by tap or keyboard focus too */
+.bn-pop { position:absolute; right:0; top:calc(100% + 12px); width:min(500px, 92vw); z-index:60; padding:14px 16px 12px;
+  border-radius:18px; cursor:default; text-align:left;
+  background:linear-gradient(165deg, color-mix(in srgb, var(--sc) 9%, #151b28), #121722 65%);
+  border:1px solid color-mix(in srgb, var(--sc) 38%, transparent); box-shadow:0 20px 44px rgba(0,0,0,0.7);
+  opacity:0; visibility:hidden; transform:translateY(6px); transition:opacity .14s ease, transform .14s ease, visibility .14s;
+  pointer-events:none; }
+.bn-pop::before { content:""; position:absolute; right:46px; bottom:100%; border:8px solid transparent;
+  border-bottom-color:color-mix(in srgb, var(--sc) 38%, transparent); }
+.bn-score:hover .bn-pop, .bn-score:focus .bn-pop { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; }
+.bn-g { --gc:#00d4ff; }
+.bn-g.build { --gc:#9a8cff; margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.07); }
+.bn-gh { display:flex; align-items:center; gap:10px; margin-bottom:6px; }
+.bn-gi { width:26px; height:26px; flex-shrink:0; border-radius:8px; background:color-mix(in srgb, var(--gc) 18%, #141924); position:relative; }
+.bn-gi::after { content:""; position:absolute; inset:5px; background:var(--gc); -webkit-mask:var(--ic) center / contain no-repeat;
+  mask:var(--ic) center / contain no-repeat; }
+.bn-gt { font-weight:800; font-size:0.86rem; color:#fff; }
+.bn-gp { margin-left:auto; font-weight:900; color:#fff; font-variant-numeric:tabular-nums; }
+.bn-gp small { color:#8a93a6; font-weight:700; font-size:0.74rem; }
+.bn-r { display:grid; grid-template-columns:minmax(0, 1fr) 96px 54px; gap:10px; align-items:center; padding:4px 0 4px 36px; }
+.bn-r .l { font-size:0.8rem; color:#d6dbe6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bn-r .bar { height:5px; border-radius:999px; background:rgba(255,255,255,0.08); overflow:hidden; }
+.bn-r .bar i { display:block; height:100%; border-radius:999px; }
+.bn-r b { font-size:0.8rem; font-weight:800; color:#fff; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.bn-r b small { color:#8a93a6; font-weight:700; }
+.bn-r.weak .l { color:#ffd866; font-weight:700; }
+.bn-rw { padding:0 0 6px 36px; font-size:0.74rem; line-height:1.45; color:#e8d9a8; }
+.bn-pn { margin-top:10px; font-size:0.7rem; color:#8a93a6; line-height:1.4; }
+.bn-g.fight .bn-gi { --ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14.5%2017.5%203%206V3h3l11.5%2011.5%22/%3E%3Cpath%20d%3D%22m13%2019%206-6%22/%3E%3Cpath%20d%3D%22m16%2016%204%204%22/%3E%3Cpath%20d%3D%22m19%2021%202-2%22/%3E%3Cpath%20d%3D%22M9.5%206.5%2021%2018v3h-3l-1.5-1.5%22/%3E%3C/svg%3E"); }
+.bn-g.build .bn-gi { --ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22/%3E%3C/svg%3E"); }
 .bn-k { font-size:0.7rem; font-weight:800; letter-spacing:2.4px; text-transform:uppercase; color:#00d4ff; }
 .bn-t { font-weight:900; font-size:2.6rem; line-height:1.05; letter-spacing:-0.5px; margin-top:4px;
   background:linear-gradient(90deg, #ffffff 0%, #9cf1ff 55%, #00ffcc 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
@@ -117,7 +163,10 @@ STYLE = """
 .bn-fast { display:flex; flex-shrink:0; }
 .bn-fast img { width:34px; height:34px; object-fit:contain; margin-right:-6px; }
 @media (max-width: 1100px) { .bn-team { grid-template-columns:repeat(2, minmax(0, 1fr)); } .bn-stats { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .bn-team, .bn-stats { grid-template-columns:minmax(0, 1fr); padding:4px 14px 14px; } .bn-t { font-size:2rem; } }
+@media (max-width: 640px) { .bn-team, .bn-stats { grid-template-columns:minmax(0, 1fr); padding:4px 14px 14px; } .bn-t { font-size:2rem; }
+  .bn-top { grid-template-columns:minmax(0, 1fr); padding:18px 16px 10px; }
+  .bn-pop { left:0; right:auto; width:auto; min-width:100%; } .bn-pop::before { right:auto; left:40px; }
+  .bn-r { grid-template-columns:minmax(0, 1fr) 52px 62px; gap:8px; padding-left:0; } .bn-rw { padding-left:0; } }
 @media (prefers-reduced-motion: reduce) { .bn-tile, .bn-stat, .bn-ped > img { transition:none; } .bn-tile:hover, .bn-stat:hover { transform:none; } }
 </style>
 """
@@ -142,6 +191,75 @@ def _facts(team_json, format_id, stats_month):
         if f["name"] in boosted:
             f["field"] = boosted[f["name"]]
     return rows, facts
+
+
+@st.cache_data(show_spinner=False, max_entries=16)
+def _score(team_json, format_id, stats_month):
+    """The team score (engine/team_score) on the banner's cached Threat Board, as plain data."""
+    from types import SimpleNamespace as NS
+    from metamatch.engine.team_score import LABELS, WEIGHTS, score_team
+    from metamatch.tabs.tab_threats import _board
+    rows = [NS(name=r["name"], usage=r["usage"], answers=r["answers"], losses=r["losses"],
+               cells={m: NS(verdict=c["verdict"], n=c["n"]) for m, c in r["cells"].items()})
+            for r in _board(team_json, format_id, stats_month)]
+    if not rows:
+        return None
+    s = score_team(json.loads(team_json), format_id, rows=rows)
+    return {"total": s.total, "percentile": s.percentile, "sample": s.sample, "notes": s.notes,
+            "parts": [{"key": p.key, "label": LABELS[p.key], "points": p.points, "weight": WEIGHTS[p.key],
+                       "value": p.value, "evidence": p.evidence.replace("Pokemon", "Pokémon"), "hint": p.hint}
+                      for p in s.parts]}
+
+
+# The score's two halves: how the team does against the top threats, and how it is built
+GROUPS = (
+    ("fight", "Against the top threats", ("coverage", "switchins", "mutual_cover")),
+    ("build", "How the team is built", ("hazards", "weaknesses", "speed", "roles", "cores")),
+)
+
+def _score_color(fraction):
+    return "#5fd38d" if fraction >= 0.75 else "#00d4ff" if fraction >= 0.5 else "#ffd866" if fraction >= 0.3 else "#ff7b7b"
+
+
+def _score_ring(score):
+    """The score ring, with its breakdown as a hover card: the two halves, their eight parts, and why the two with
+    the most points to gain scored what they did."""
+    if not score:
+        return ""
+    total = score["total"]
+    if score["percentile"] is not None:
+        where = f"Higher than {score['percentile'] * 100:.0f}% of {score['sample']} ladder teams"
+    else:
+        where = "Out of 100"
+    return (f'<div class="bn-score" tabindex="0" style="--sc:{_score_color(total / 100)}"><div class="bn-gauge" style="--p:{total:.0f}">'
+            f'<span><b>{total:.0f}</b><small>/ 100</small></span></div>'
+            f'<div><div class="bn-lbl">Team score</div><div class="bn-txt">{escape(where)}</div>'
+            f'<div class="bn-hint">Hover or tap for the breakdown</div></div>{_score_pop(score)}</div>')
+
+
+def _score_pop(score):
+    gain = lambda p: p["weight"] - p["points"]
+    # The engines part is a bonus most teams lack, so it is never one to chase first
+    weakest = {p["key"] for p in sorted((p for p in score["parts"] if p["key"] != "cores"), key=gain, reverse=True)[:2]
+               if gain(p) > 0}
+    by_key = {p["key"]: p for p in score["parts"]}
+    out = ""
+    for cls, title, keys in GROUPS:
+        parts = [by_key[k] for k in keys if k in by_key]
+        got, out_of = sum(p["points"] for p in parts), sum(p["weight"] for p in parts)
+        rows = ""
+        for p in parts:
+            weak = p["key"] in weakest
+            rows += (f'<div class="bn-r{" weak" if weak else ""}" title="{escape(p["evidence"])}">'
+                     f'<span class="l">{escape(p["label"])}</span>'
+                     f'<span class="bar"><i style="width:{p["value"] * 100:.0f}%;background:{_score_color(p["value"])}"></i></span>'
+                     f'<b>{p["points"]:g}<small> / {p["weight"]}</small></b></div>')
+            if weak and p.get("hint"):
+                rows += f'<div class="bn-rw">{escape(p["hint"])}</div>'
+        out += (f'<div class="bn-g {cls}"><div class="bn-gh"><span class="bn-gi"></span><span class="bn-gt">{escape(title)}</span>'
+                f'<span class="bn-gp">{got:.1f}<small> / {out_of}</small></span></div>{rows}</div>')
+    notes = " ".join(score["notes"])
+    return f'<div class="bn-pop">{out}<div class="bn-pn">{escape(notes)}</div></div>'
 
 
 def _type_icon(t, type_map, small=False):
@@ -251,8 +369,14 @@ def render(team, coverage, weakness, type_map, team_name=None):
     from metamatch.tabs.tab_threats import _stats_month
     format_id = config.team_format(team)
     game = config.format_game(format_id)
+    team_json = json.dumps(team, sort_keys=True, default=str)
     with st.spinner("Sizing up your team..."):
-        rows, facts = _facts(json.dumps(team, sort_keys=True, default=str), format_id, _stats_month())
+        rows, facts = _facts(team_json, format_id, _stats_month())
+        try:
+            score = _score(team_json, format_id, _stats_month())
+        except Exception as e:   # the score is a summary: never let it break the banner
+            print(f"Team score failed: {e}")
+            score = None
     by_name = {f["name"]: dict(f, n=len(rows)) for f in facts}
     roles = {r for p in team.values() for r in p.get("Roles", [])}
     chips = "".join(f'<span class="bn-chip ok">✓ {label}</span>' for role, label in ROLE_CHIPS if role in roles)
@@ -262,6 +386,7 @@ def render(team, coverage, weakness, type_map, team_name=None):
     kicker = f"{label} team" + (f" · saved as {team_name}" if team_name else "")
     tiles = "".join(_tile(p, by_name.get(p["Pokemon"], {"beats": [], "loses": [], "speed": p.get("Speed", 0), "outspeeds": 0, "n": len(rows)}),
                           type_map, game) for p in team.values())
-    st.html(STYLE + f'<div class="bn"><div class="bn-top"><div class="bn-k">{escape(kicker)}</div>'
-                    f'<div class="bn-t">{escape(archetype(team))}</div><div class="bn-chips">{chips}</div></div>'
-                    f'<div class="bn-team">{tiles}</div>{_stats(team, rows, facts, coverage, weakness, type_map)}</div>')
+    st.html(STYLE + f'<div class="bn"><div class="bn-top"><div><div class="bn-k">{escape(kicker)}</div>'
+                    f'<div class="bn-t">{escape(archetype(team))}</div><div class="bn-chips">{chips}</div></div>{_score_ring(score)}</div>'
+                    f'<div class="bn-team">{tiles}</div>{_stats(team, rows, facts, coverage, weakness, type_map)}'
+                    f'</div>')

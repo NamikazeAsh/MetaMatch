@@ -176,6 +176,16 @@ def lead_rates(format_id, names, history=None):
     history = load(LEADS_PATH) if history is None else history
     months = _months(history, format_id, None)
     table = dict(history.get(format_id, {}).get(months[-1], [])) if months else {}
+    if not table:
+        # No lead stats for the format (the game's own ladder publishes none): Showdown replays under the same rules
+        from metamatch.engine import trios
+        measured = trios.bring_rates(format_id)
+        if measured:
+            out = {}
+            for name in names:
+                row = measured.get(trios._species(name, format_id))
+                out[name] = (row["lead"], True) if row else (None, False)
+            return out
     floor = min(table.values()) if table else 0.0
     out = {}
     for name in names:

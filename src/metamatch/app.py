@@ -846,7 +846,7 @@ def replay_page():
     tour.redirect("replay-auditor", _tour_go)
     page_header("After the battle", "Replay Auditor", "Paste a Showdown replay for a turn by turn review of your battle.")
     how_it_works("replay-auditor")
-    tab_replay.render()
+    tab_replay.render(open_preview=lambda: st.switch_page(TOOL_PAGES["matchup-preview"]))
     tour.render()
 
 
@@ -868,6 +868,12 @@ nav = st.navigation([HOME_PAGE, TEAM_PAGE, *TOOL_PAGES.values()], position="top"
 # Search picks would vanish on a trip to another page. Writing each value back to itself keeps it across pages.
 for _key in [k for k in st.session_state if str(k).startswith(("quick_match_select_", "qm_set_", "move_search_select_"))]:
     st.session_state[_key] = st.session_state[_key]
+# A swap, a new spread or a replay's team queued by a tab opens as its own team link before any page draws
+from metamatch import team_edit  # noqa: E402
+_pending = team_edit.take_pending()
+if _pending:
+    open_team(*_pending)
+team_edit.show_toast()
 nav.run()
 # Shared deployment: after the page has drawn, read this browser's saved teams (first run of a visit) or write
 # back whatever changed

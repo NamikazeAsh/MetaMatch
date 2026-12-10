@@ -137,7 +137,15 @@ def _precedent(members, threat, format_id, answers=()):
             f'<a href="{url}" target="_blank" rel="noopener" style="color:#7fe6ff">See it in a real game</a></div>')
 
 
+def _find_answer(threat):
+    """Opens Recommendations with the picks that beat `threat` first."""
+    st.session_state["tc_focus"] = threat
+    st.session_state["dashboard_tab"] = "Recommendations"
+
+
 def render(team_data):
+    # A focus the player asked for last time is spent once they come back here
+    st.session_state.pop("tc_focus", None)
     format_id = config.team_format(team_data)
     label = config.format_info(format_id)["label"]
     section_header("Your matchups", "Threat Board")
@@ -178,6 +186,9 @@ def render(team_data):
                     + (f'<div class="tb-note">Smogon\'s checks data agrees on {escape(", ".join(r["cc"]))}.</div>' if r["cc"] else "")
                     + _precedent(members, pick, format_id, r["answers"]),
                     unsafe_allow_html=True)
+        if len(r["answers"]) <= 1:
+            st.button(f"Find a teammate that beats {pick}", key="tb_find", icon=":material/person_search:",
+                      on_click=_find_answer, args=(pick,))
     with right:
         st.markdown(STYLE + f'<div class="tb-head">Loses to {escape(pick)} ({len(r["losses"])})</div>'
                     + _cards(r["losses"], pick, r, "lose"), unsafe_allow_html=True)

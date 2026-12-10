@@ -265,7 +265,48 @@ def _keep_side():
     st.session_state.replay_me = st.session_state.replay_perspective
 
 
-def render():
+def _our_format(format_id):
+    """The app's format for a replay's format id (Battle Stadium Singles under the game's rules is Champions Ranked)."""
+    from metamatch import config
+    return next((k for k, v in config.FORMATS.items() if format_id in (k, v.get("replays"))), None)
+
+
+def _six(battle, side):
+    """The six a side showed at team preview, or the Pokemon it sent out when the format has no preview."""
+    names = [n.replace("-*", "") for n in battle.preview.get(side) or []]
+    return names or list(dict.fromkeys(m.species for m in battle.mons[side].values()))
+
+
+def _next_steps(battle, me, them, open_preview):
+    """Where to take the game next: the team you used on the Team page, or a rerun of this matchup."""
+    from metamatch import team_edit
+    from metamatch.engine import builder
+    fmt = _our_format(battle.format_id)
+    if not fmt:
+        return
+    from metamatch.engine import team_fill
+    known = team_fill._known(fmt)
+    # Team preview hides formes (Urshifu-*, a Mega's base): each as the format's stats list it
+    listed = lambda names: [team_fill._as_listed(n, fmt, known) or n for n in names]
+    mine, theirs = listed(_six(battle, me)), listed(_six(battle, them))
+    sets = builder.team_sets([(n, None) for n in mine], fmt)
+    paste = builder.team_paste(sets, fmt) if sets and all(sets) else None
+    section_header("Next", "Take it further", "Each member on its most common ladder set, since a replay only shows "
+                   "what came up in the game.")
+    with st.container(horizontal=True):
+        if paste and st.button("Analyze the team I used", icon=":material/insights:", type="primary", key="ra_open"):
+            team_edit.request_open(paste, fmt, "Your team from the replay, each member on its usual set.")
+            st.rerun()
+        if open_preview and st.button("Rerun this matchup", icon=":material/swords:", key="ra_preview",
+                                      help="Opens Matchup Preview against their six. An open team is used as yours."):
+            st.session_state[f"pv_theirs_{fmt}"] = ", ".join(theirs)
+            if paste and not st.session_state.get("analysis"):
+                st.session_state["pv_mine"] = paste
+            st.session_state["format_id"] = fmt
+            open_preview()
+
+
+def render(open_preview=None):
     # /replay-auditor?id=<replay id> opens straight onto that replay (refresh and bookmarks work)
     linked = st.query_params.get("id")
     if linked and "replay_url_input" not in st.session_state:
@@ -327,3 +368,4 @@ def render():
 
     section_header("End of game", "Both Teams", "How each Pokémon ended the game, and everything the opponent revealed.")
     st.html(STYLE + _teams(battle, me, them))
+    _next_steps(battle, me, them, open_preview)

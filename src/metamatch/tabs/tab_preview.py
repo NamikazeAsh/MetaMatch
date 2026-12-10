@@ -29,6 +29,13 @@ BRING_STYLE = """
 .pv-bring .big { font-weight: 800; font-size: 1.3rem; color: #e6edf7; }
 .pv-bring .sub { color: #9fb0cc; margin-top: 4px; }
 .pv-alt { color: #9fb0cc; font-size: .88rem; margin-top: 8px; }
+.pv-leads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.pv-lead { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.07); }
+.pv-lead img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+.pv-lead b { display: block; color: #fff; font-size: 1rem; margin-bottom: 3px; }
+.pv-lead span { display: block; color: #c8d1e0; font-size: .84rem; line-height: 1.45; }
+@media (max-width: 700px) { .pv-leads { grid-template-columns: minmax(0, 1fr); } }
 .pv-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; align-items: stretch; }
 .pv-them { background: rgba(248,113,113,.06); border: 1px solid rgba(248,113,113,.32); border-radius: 14px; padding: 16px 18px; }
 .pv-them .sub { color: #fca5a5; }
@@ -37,7 +44,14 @@ BRING_STYLE = """
 .pv-them .pv-trio img { width: 60px; height: 60px; }
 .pv-them .pv-trio { flex-wrap: nowrap; gap: 10px; }
 .pv-them .pv-trio div { min-width: 0; font-size: .82rem; text-align: center; }
-@media (max-width: 760px) { .pv-duo { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .pv-leads { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.pv-lead { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.07); }
+.pv-lead img { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; }
+.pv-lead b { display: block; color: #fff; font-size: 1rem; margin-bottom: 3px; }
+.pv-lead span { display: block; color: #c8d1e0; font-size: .84rem; line-height: 1.45; }
+@media (max-width: 700px) { .pv-leads { grid-template-columns: minmax(0, 1fr); } }
+.pv-duo { grid-template-columns: minmax(0, 1fr); }
   .pv-them .pv-trio img { width: 50px; height: 50px; } .pv-them .pv-trio div { font-size: .74rem; } }
 </style>
 """
@@ -193,6 +207,31 @@ def _likely_panel(likely):
             'bring in its top three about a third of the time.</div></div>')
 
 
+def _six_leads(team, data, format_id):
+    """Six on six: the two members to lead with against this team (the Coach Guide's lead rules, counted against
+    their six), and the lead their Pokemon open with most on the ladder."""
+    from metamatch import meta_trends
+    from metamatch.engine import guide
+    try:
+        members = guide.member_facts(team, format_id, data)
+        mine = [m.name for m in members]
+        rates = meta_trends.lead_rates(format_id, mine)
+        leads = guide._leads(members, len(data), None, None, rates, against=f"their {len(data)}")
+        theirs = meta_trends.lead_rates(format_id, [r["name"] for r in data])
+    except Exception as e:   # a bonus panel: never let it break the page
+        print(f"Preview leads failed: {e}")
+        return ""
+    if not leads:
+        return ""
+    cards = "".join(f'<div class="pv-lead"><img src="{escape(get_sprite(x["name"]) or "")}" alt=""><div><b>{escape(x["name"])}</b>'
+                    + "".join(f"<span>{escape(p)}</span>" for p in x["points"]) + "</div></div>" for x in leads)
+    listed = [(n, r) for n, (r, ok) in theirs.items() if ok and r]
+    usual = max(listed, key=lambda nr: nr[1], default=None)
+    them = (f'<div class="pv-alt">On the ladder, {escape(usual[0])} leads {usual[1] * 100:.0f}% of the games it&#39;s in, '
+            f'the most of their six.</div>' if usual else "")
+    return f'<div class="pv-bring"><div class="sub">Lead with</div><div class="pv-leads">{cards}</div>{them}</div>'
+
+
 def _vs_banner(mine, theirs):
     img = lambda names: "".join(f'<img src="{escape(get_sprite(n) or "")}" alt="{escape(n)}" title="{escape(n)}">' for n in names)
     return (f'<div class="pv-vs"><div class="pv-side"><div class="lbl">Your team</div><div class="pv-mons">{img(mine)}</div></div>'
@@ -290,6 +329,10 @@ def render(team=None, sample_team=None):
             panel = _likely_panel(likely) if likely else ""
             st.markdown(BRING_STYLE + (f'<div class="pv-duo">{panel}{bring}</div>' if panel else bring),
                         unsafe_allow_html=True)
+    else:
+        leads = _six_leads(team, data, format_id)
+        if leads:
+            st.markdown(BRING_STYLE + leads, unsafe_allow_html=True)
 
     names = [r["name"] for r in data]
     pick = st.pills("Look closer", names, default=names[0], key=f"pv_pick_{format_id}") or names[0]
