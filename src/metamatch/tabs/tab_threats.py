@@ -5,6 +5,7 @@ from html import escape
 import streamlit as st
 
 from metamatch import config
+from metamatch.usage_text import ranked, share_phrase
 from metamatch.engine import threat_board as tb
 from metamatch.sprites import get_sprite
 from metamatch.ui import section_header
@@ -84,9 +85,9 @@ def _tip(member, threat, cell):
     return f'<div class="tip"><div class="tt {cell["verdict"]}">{title}</div>{body}</div>'
 
 
-def _grid(rows, members, sub=None):
+def _grid(rows, members, sub=None, format_id=None):
     """The win or lose grid. sub(row) gives the line under each threat's name (its usage by default)."""
-    sub = sub or (lambda r: f"on {r['usage']:g}% of teams")
+    sub = sub or (lambda r: share_phrase(format_id, r["name"], r["usage"]))
     head = "<tr><th></th>" + "".join(f"<th>{escape(m)}</th>" for m in members) + "</tr>"
     body = []
     for i, r in enumerate(rows):
@@ -157,12 +158,14 @@ def render(team_data):
     weakest = holes[0]
     c1, c2, c3 = st.columns(3)
     c1.metric("Threats you answer", f"{len(answered)} of {len(rows)}",
-              help=f"{sum(r['usage'] for r in answered) / total * 100:.0f}% of these threats' usage has at least one answer.")
+              help=("Each has at least one member of your team that beats it one on one, ordered by the game's ranked data."
+                    if ranked(format_id) else
+                    f"{sum(r['usage'] for r in answered) / total * 100:.0f}% of these threats' usage has at least one answer."))
     c2.metric("Thin spots", str(len(thin)), help="Threats with one answer or none: lose that Pokémon and nothing else beats it.")
     n = len(weakest["answers"])
     c3.metric("Weakest matchup", weakest["name"], help=f"{n} answer{'s' if n != 1 else ''} on your team.")
 
-    st.markdown(STYLE + _grid(rows, members), unsafe_allow_html=True)
+    st.markdown(STYLE + _grid(rows, members, format_id=format_id), unsafe_allow_html=True)
     st.caption("Hover a cell to see how it plays out. Red names have no answer on your team.")
 
     names = [r["name"] for r in rows]

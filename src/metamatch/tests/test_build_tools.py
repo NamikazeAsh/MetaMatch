@@ -304,7 +304,7 @@ class TestMegaOutsideChampions(unittest.TestCase):
     def test_each_format_gets_only_the_gimmick_it_allows(self):
         from metamatch import config
         # National Dex runs Terastal Clause and allows Megas; SV OU and UU have Tera and no Megas
-        self.assertEqual([f for f in config.FORMATS if config.has_megas(f)], ["gen9natdex", "gen9championsou", "gen9championsuu"])
+        self.assertEqual([f for f in config.FORMATS if config.has_megas(f)], ["gen9natdex", "gen9championsou", "gen9championsuu", "championsranked"])
         self.assertEqual([f for f in config.FORMATS if config.has_tera(f)], ["gen9ou", "gen9uu"])
 
     def test_national_dex_megas_get_their_card(self):

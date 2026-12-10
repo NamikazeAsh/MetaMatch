@@ -357,22 +357,26 @@ def load_team(pokemon_data, fmt_id):
 
 
 def build_from_names(text, fmt_id):
-    """Names typed on Home. Six with sets open the analysis right away; fewer are filled from real ladder teams and
-    opened in Quick Match, so the player sees every pick and can swap any of them."""
+    """Names or a style typed on Home ("rain team with barraskewda"). Six names with sets open the analysis right
+    away; fewer are filled from real ladder teams (toward the style, when one is named) and opened in Quick Match, so
+    the player sees every pick and can swap any of them. A style alone opens Quick Match on its starter cards."""
     from metamatch.engine import builder, team_fill
-    names, unknown = team_fill.parse_names(text, fmt_id)
-    if not names:
+    names, unknown, style = team_fill.parse_request(text, fmt_id)
+    if not names and not style:
         st.warning(f"None of those Pokémon have a {config.format_info(fmt_id)['label']} record this month. "
                    "Check the format picker.")
         return
     # All six named and each has a set: nothing to fill, so straight to the analysis on their usual sets
-    sets = [builder.member_set(n, fmt_id) for n in names]
+    sets = builder.team_sets([(n, None) for n in names], fmt_id)
     if len(names) == team_fill.TEAM_SIZE and all(sets):
         open_team(builder.team_paste(sets, fmt_id), fmt_id)
         return
-    with st.spinner("Building your team..."):
-        team, filled = team_fill.fill(names, fmt_id, has_set=lambda n: builder.member_set(n, fmt_id) is not None)
-    st.session_state[f"qm_build_{fmt_id}"] = {"team": team, "filled": filled, "unknown": unknown}
+    team, filled = [], []
+    if names:
+        with st.spinner("Building your team..."):
+            team, filled = team_fill.fill(names, fmt_id, style=style,
+                                          has_set=lambda n: builder.member_set(n, fmt_id) is not None)
+    st.session_state[f"qm_build_{fmt_id}"] = {"team": team, "filled": filled, "unknown": unknown, "style": style}
     st.switch_page(TOOL_PAGES["quick-match"])
 
 
@@ -577,6 +581,10 @@ FORMAT_HELP = (
     "**NatDex (National Dex):** Gen 9 plus Pokémon from every past game and Mega Evolution. No Tera.\n\n"
     "**Champions OU / UU:** Showdown's ladders for Pokémon Champions rules: level 50, Megas, stat points instead of "
     "EVs, no Tera. You bring 3 of your 6.\n\n"
+    "**Champions Ranked:** the actual game's ranked singles, from its own Battle Data: the sets, items and stat "
+    "spreads real players run, refreshed weekly. The game ranks Pokémon without usage shares, so you'll see ranks, "
+    "and no two of your Pokémon can hold the same item. Battle data provided by Pokémon Champions Battle Data "
+    "(championsbattledata.com).\n\n"
     "Not sure? Start with OU."
 )
 
@@ -654,8 +662,8 @@ def home_page():
             pokemon_data = st.text_area(
                 "Team",
                 value=st.session_state.default_input,
-                placeholder="Paste a Showdown export or a pokepast.es link, or type a few Pokémon separated by commas to "
-                            "build around them"
+                placeholder="Paste a Showdown export or a pokepast.es link, or type a few Pokémon separated by commas, "
+                            "or a style like rain team with Pelipper"
                             "\n\nGholdengo, Great Tusk, Kingambit",
                 height=96,
                 label_visibility="collapsed",
@@ -674,10 +682,10 @@ def home_page():
         if sample_clicked:
             open_sample_team()
         elif analyze_clicked:
-            from metamatch.engine.team_fill import looks_like_names
+            from metamatch.engine.team_fill import looks_like_request
             if not pokemon_data.strip():
                 st.warning("Paste a team first, or try the sample team.")
-            elif looks_like_names(pokemon_data):
+            elif looks_like_request(pokemon_data):
                 build_from_names(pokemon_data, st.session_state.format_id)
             else:
                 open_team(pokemon_data, st.session_state.format_id)
@@ -793,7 +801,7 @@ def team_page():
 def quick_match_page():
     tour.redirect("quick-match", _tour_go)
     page_header("Team building", "Quick Match",
-                "No team yet? Pick a core, add the partners that pair best with it, then analyze or export it.",
+                "No team yet? Pick a style or a core, add the partners that fit, then analyze or export it.",
                 st.session_state.get("format_id"))
     how_it_works("quick-match")
     format_picker()

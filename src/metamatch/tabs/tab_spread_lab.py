@@ -5,6 +5,7 @@ import streamlit as st
 
 from metamatch import config
 from metamatch.engine.dex import dex_for_format
+from metamatch.engine.names import picker_label
 from metamatch.engine.sets import likely_set
 from metamatch.engine.spread_lab import (LABELS, STATS, Benchmark, Lab, _budget, check_spread, ladder_spreads,
                                          showdown_block, spread_text)
@@ -213,7 +214,7 @@ def render(team=None):
     c1, c2 = st.columns([2, 1])
     with c1:
         name = st.selectbox("Pokémon to tune", options, key=f"sl_mon_{format_id}",
-                            format_func=lambda n: f"{n} (your team)" if n in mine else n)
+                            format_func=lambda n: f"{picker_label(n)} (your team)" if n in mine else picker_label(n))
     base, moves, source = _base(name, format_id, team)
     if not base:
         st.warning("No usage data for that Pokémon in this format.")
@@ -234,7 +235,8 @@ def render(team=None):
             cols = st.columns([1.2, 1.6, 1.6, 1.1, 0.4], vertical_alignment="bottom")
             kind = KINDS[cols[0].selectbox("Goal", list(KINDS), key=f"sl_kind_{row}")]
             with cols[1]:
-                target = _select("Against", targets, f"sl_target_{row}_{format_id}", default_index=row)
+                target = _select("Against", targets, f"sl_target_{row}_{format_id}", default_index=row,
+                                 format_func=picker_label)
             b = Benchmark(kind, target)
             if kind == "ko":
                 b.move = (cols[2].selectbox("With", attacks, key=f"sl_move_{row}_{name}") if attacks else "")

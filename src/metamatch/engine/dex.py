@@ -13,6 +13,17 @@ from metamatch import config
 POKEAPI_STATS = {"hp": "hp", "atk": "attack", "def": "defense", "spa": "special-attack", "spd": "special-defense", "spe": "speed"}
 
 
+# Formes a Pokemon only takes mid battle (Showdown's battleOnly, Megas aside): teams register the base, and replays
+# and the calc may name the forme. Aegislash-Both is the calc's own Stance Change forme.
+BATTLE_ONLY = {
+    "Aegislash-Blade": "Aegislash", "Aegislash-Both": "Aegislash", "Castform-Rainy": "Castform",
+    "Castform-Snowy": "Castform", "Castform-Sunny": "Castform", "Mimikyu-Busted": "Mimikyu",
+    "Morpeko-Hangry": "Morpeko", "Palafin-Hero": "Palafin", "Cramorant-Gulping": "Cramorant",
+    "Cramorant-Gorging": "Cramorant", "Eiscue-Noice": "Eiscue", "Minior-Meteor": "Minior",
+    "Wishiwashi-School": "Wishiwashi", "Darmanitan-Zen": "Darmanitan", "Meloetta-Pirouette": "Meloetta",
+}
+
+
 def to_id(name):
     """Showdown style id: 'Landorus-Therian' -> 'landorustherian'."""
     return re.sub(r"[^a-z0-9]", "", (name or "").lower())
@@ -24,6 +35,14 @@ class Dex:
         self.move_data = data["moves"]
         self.item_data = data["items"]
         self._species = {to_id(n): n for n in self.species_data}
+        # A few Pokemon are only filed under formes (Aegislash-Shield, Aegislash-Blade): their plain name, which
+        # usage stats and team preview use, points at the forme a battle starts in
+        for n, d in self.species_data.items():
+            base = d.get("baseSpecies") or ""
+            plain = n.split("-")[0]
+            if base.startswith(f"{plain}-") and to_id(plain) not in self._species:
+                shield = f"{plain}-Shield"
+                self._species[to_id(plain)] = shield if shield in self.species_data else base
         self._moves = {to_id(n): n for n in self.move_data}
         self._items = {to_id(n): n for n in self.item_data}
         self._abilities = {to_id(n): n for n in data.get("abilities", [])}

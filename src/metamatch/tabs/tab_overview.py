@@ -117,7 +117,7 @@ def _faced(team):
     from metamatch.tabs.tab_threats import _board, _stats_month
     format_id = config.team_format(team)
     dex = dex_for_format(format_id)
-    table = meta_pulse._table(meta_pulse.load_history(), format_id, meta_pulse.current_month())
+    table = meta_pulse._table(meta_pulse.load_history(), format_id, meta_pulse.current_edition(format_id))
     try:
         board = {r["name"]: r["answers"] for r in _board(json.dumps(team, sort_keys=True, default=str), format_id, _stats_month())}
     except Exception:
@@ -151,7 +151,7 @@ def _tip(t, by, faced, label, type_map):
                     else '<span class="bad">no answer</span>')
         rows = "".join(
             f'<div class="ov-face"><img src="{escape(get_sprite(n) or "")}" alt=""><span style="min-width:0">'
-            f'<span class="nm">{escape(n)}</span> <small>#{rank} · {usage:.0f}%</small><br>{verdict(ans)}</span></div>'
+            f'<span class="nm">{escape(n)}</span> <small>#{rank}{f" · {usage:.0f}%" if usage is not None else ""}</small><br>{verdict(ans)}</span></div>'
             for n, rank, usage, ans in faced[:6])
         meta = f'<div class="ov-tip-k">{escape(t)} types you will face ({escape(label)} top 30)</div><div class="ov-faces">{rows}</div>'
     else:

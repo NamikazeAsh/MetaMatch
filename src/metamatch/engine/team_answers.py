@@ -15,6 +15,7 @@ from metamatch import config
 from metamatch.engine.guide import team_guide
 from metamatch.engine.packet import Fact, mon, plainify
 from metamatch.engine.solvers import Verdict
+from metamatch.usage_text import rank_phrase, ranked
 
 
 def _and(names):
@@ -94,7 +95,15 @@ def solve_lead(plan, dex, game):
 
 
 def _watch_facts(g):
-    return [f"{w['name']} (on {w['usage']:.0f}% of teams): {w['text']}." for w in g.watch]
+    return [f"{w['name']} ({_popularity(g, w)}): {w['text']}." for w in g.watch]
+
+
+def _popularity(g, w, ladder=False):
+    """'on 12% of teams' on Smogon's ladder, '#3 on the game's ranked ladder' in Champions Ranked."""
+    fid = getattr(g, "format_id", None)
+    if fid and ranked(fid):
+        return rank_phrase(fid, w["name"])
+    return f"on {w['usage']:.0f}% of {'ladder ' if ladder else ''}teams"
 
 
 def _watch_typed(g, why=True):
@@ -105,7 +114,7 @@ def _watch_typed(g, why=True):
         tail = (f"only {mon(answers[0], True)} beats it one on one" if len(answers) == 1 else
                 "nobody on your team beats it one on one" if not answers else
                 f"{_and(mon(a, True) for a in answers)} beat it one on one")
-        out.append(Fact("matchup", f"{opp[0].upper() + opp[1:]} is on {w['usage']:.0f}% of ladder teams, and {tail}.",
+        out.append(Fact("matchup", f"{opp[0].upper() + opp[1:]} is {_popularity(g, w, ladder=True)}, and {tail}.",
                         {"threat": w["name"], "usage": w["usage"], "answers": answers}, role="why" if why and i < 2 else "context"))
     return out
 

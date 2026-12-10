@@ -13,6 +13,8 @@ from metamatch import config
 from metamatch.engine.dex import to_id
 
 PATH = config.JSON_DIR / "learnsets.json"
+# Megas that evolve from a forme rather than the base: Floette-Mega comes from Floette-Eternal (Light of Ruin)
+MEGA_FROM = {"floettemega": "Floette-Eternal"}
 
 
 @lru_cache(maxsize=1)
@@ -52,6 +54,8 @@ def learns(name, format_id):
     """Every move id `name` can learn in `format_id` (frozenset), empty when there's no data for it."""
     t = _tables()
     sid = to_id(name)
+    if sid in MEGA_FROM:
+        return frozenset(learns(name.split("-Mega")[0], format_id) | learns(MEGA_FROM[sid], format_id))
     if config.format_game(format_id) == "champions":
         # Champions' own movepools; a Pokemon it doesn't list keeps its Scarlet and Violet one
         moves = _walk(sid, t["champions"], t["dex"], set())

@@ -186,6 +186,8 @@ Picks your next teammate by what it adds, not by popularity: threats it beats th
 * **Teams like yours:** the real ladder teams closest to yours, with replay links and what they run instead ("17 of your 20 closest teams don't run Gholdengo").
 * **Quick Match:** no team? Pick a Pokémon, add the partners players build with it (rare picks included), then analyze, export or share it as a PokéPaste.
 * **Build from names:** type a few names on Home ("gholdengo, great tusk") and the rest of the team is filled from what real ladder teams with them run, ready to swap in Quick Match. Six names go straight to the analysis. On held out ladder teams it recovers the hidden members about 1.7x as often as picking the most used Pokémon in OU, and its teams leave no more top threats unanswered than the real ones did.
+* **Champions Ranked:** the actual game's ranked singles, not just Showdown. Sets, items and stat point spreads are what real players run in Pokémon Champions, refreshed weekly from its Battle Data, with the game's rank in place of usage shares and its one item per team rule.
+* **Build around a style:** pick Rain, Sun, Sand, Snow, Trick Room, Hyper Offense, Balance or Stall in Quick Match, or type "rain team with Pelipper" on Home. You get the style's starters (the setter first), partners that supply what it still needs, a reason on every pick and a checklist of what the style requires. On held out ladder teams, every style fill completes its style, against about 70% for a plain fill, and it brings back more of the real player's picks.
 
 ### Speed Tiers
 
@@ -305,6 +307,7 @@ The benchmarks, their results and the commands that run them are in [bench/READM
 ## Acknowledgements
 
 * **[Smogon University](https://www.smogon.com/)**: usage statistics, strategy analyses and [`@smogon/calc`](https://github.com/smogon/damage-calc).
+* **[Pokémon Champions Battle Data](https://championsbattledata.com/)**: battle data provided by Pokémon Champions Battle Data. Champions Ranked's sets, items, stat point spreads, ranks and teammates come from its daily snapshots of the game's own ranked singles Battle Data, refreshed here weekly.
 * **[PokeAPI](https://pokeapi.co/)**: Pokémon relational data.
 * **[Pokémon Showdown](https://pokemonshowdown.com/)**: Pokémon HOME sprites, served from its sprite server, and ability and mechanics text from its [server repo](https://github.com/smogon/pokemon-showdown) (MIT).
 * **[Ollama](https://ollama.com/)**: local LLM runtime.

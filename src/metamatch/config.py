@@ -26,6 +26,13 @@ FORMATS = {
     "gen9natdex":      {"label": "NatDex",       "stats": "gen9nationaldex-1760", "sets": "gen9nationaldex", "game": "sv", "megas": True,  "tera": False},
     "gen9championsou": {"label": "Champions OU", "stats": "gen9championsou-1760", "sets": None,              "game": "champions", "megas": True,  "tera": False},
     "gen9championsuu": {"label": "Champions UU", "stats": "gen9championsuu-1760", "sets": None,              "game": "champions", "megas": True,  "tera": False},
+    # The actual game's ranked singles (Battle Stadium Singles: bring 3 of 6, item clause), from its own Battle Data
+    # screens as published by Pokemon Champions Battle Data (ingame.py). The game gives ranks, not usage shares, so
+    # the app shows ranks; the shares the maths needs are estimated from rank (ingame.estimate).
+    "championsranked": {"label": "Champions Ranked", "stats": "championsranked",   "sets": None,              "game": "champions", "megas": True,  "tera": False,
+                        "source": "ingame", "usage": "rank", "item_clause": True,
+                        # Showdown's ladder for the same rules, whose public replays give real teams and brought trios
+                        "replays": "gen9championsbssregmd"},
 }
 DEFAULT_FORMAT = "gen9ou"
 
@@ -59,6 +66,26 @@ def has_megas(format_id):
 
 def has_tera(format_id):
     return format_info(format_id)["tera"]
+
+
+def source(format_id):
+    """Where a format's numbers come from: "smogon" (Showdown ladder stats) or "ingame" (the game's own Battle Data)."""
+    return format_info(format_id).get("source", "smogon")
+
+
+def smogon_formats():
+    """{format id: format} for the formats Smogon's monthly stats cover."""
+    return {fid: f for fid, f in FORMATS.items() if f.get("source", "smogon") == "smogon"}
+
+
+def usage_kind(format_id):
+    """"percent" when a format knows each Pokemon's share of teams, "rank" when it only knows the ranking."""
+    return format_info(format_id).get("usage", "percent")
+
+
+def item_clause(format_id):
+    """No two Pokemon on a team may hold the same item (the game's own ranked rules)."""
+    return bool(format_info(format_id).get("item_clause"))
 
 
 def format_by_label(label):

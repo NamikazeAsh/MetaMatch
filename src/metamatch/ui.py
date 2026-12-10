@@ -52,9 +52,15 @@ def _meta(format_id):
     # Showdown's Scarlet and Violet formats name their generation; Champions is its own game
     if config.format_game(format_id) == "sv":
         label = f"Gen 9 {label}"
-    month = meta_pulse.month_label(meta_pulse.current_month())
-    return (f'<div class="ui-ph-meta"><span class="ui-chip ui-chip-fmt">{escape(label)}</span>'
-            f'<span class="ui-chip"><b>{escape(month)}</b> stats</span></div>')
+    if config.source(format_id) == "ingame":
+        # The game's own ranked Battle Data, refreshed weekly: the snapshot's date, not a Smogon month
+        from metamatch.ingame import snapshot_date
+        when = snapshot_date(format_id)
+        stamp = f'<span class="ui-chip" title="From the game&#39;s ranked Battle Data">In-game data<b>{escape(when)}</b></span>'
+    else:
+        month = meta_pulse.month_label(meta_pulse.current_month())
+        stamp = f'<span class="ui-chip"><b>{escape(month)}</b> stats</span>'
+    return f'<div class="ui-ph-meta"><span class="ui-chip ui-chip-fmt">{escape(label)}</span>{stamp}</div>'
 
 
 def page_header(kicker, title, tagline="", format_id=None):
@@ -67,12 +73,13 @@ def page_header(kicker, title, tagline="", format_id=None):
 # Each tool's "How it works": three steps (Material icon, title, one line) and a tip, shown in a dialog
 GUIDES = {
     "quick-match": ("Quick Match", (
-        ("search", "Pick one you like", "Search for a Pokémon you want to build around. One is enough to start."),
+        ("search", "Pick a Pokémon or a style",
+         "Search for one to build around, or pick a style like rain or stall to see what its teams start from."),
         ("group_add", "Add its partners",
          "Cards show who players pair with it most this month. Add the ones you like, or Fill the rest in one click."),
         ("rocket_launch", "Analyze or play",
          "Every member gets its usual set. Analyze the team, export it to Showdown or share a PokéPaste link."),
-    ), "Type a few Pokémon on Home separated by commas, like Gholdengo, Great Tusk, to build the rest of the team here."),
+    ), "On Home, type a few Pokémon separated by commas, or a style like rain team with Pelipper, to build the rest here."),
     "move-search": ("Move Search", (
         ("search", "Pick your moves", "Choose up to four moves, like Knock Off and U-turn."),
         ("format_list_bulleted", "See who runs them",

@@ -5,6 +5,8 @@ from html import escape
 import streamlit as st
 
 from metamatch import config
+from metamatch.engine.preview import is_bring_three as preview_brings_three
+from metamatch.usage_text import rank_phrase, ranked, teammate_chip
 from metamatch.engine import builder
 from metamatch.engine.completer import core_partners
 from metamatch.tabs.tab_recommender import STYLE as CARD_STYLE
@@ -17,6 +19,9 @@ QM_STYLE = """
 .qm-card:hover { z-index: 60; }
 .qm-card img.sprite { width: 72px; height: 72px; object-fit: contain; }
 .qm-card .tc-tip { text-align: left; }
+.qm-trio-sprites { display: flex; justify-content: center; }
+.qm-trio-sprites img.sprite { width: 60px; height: 60px; margin: 0 -7px; }
+.qm-trio .qm-name { font-size: .9rem; line-height: 1.35; }
 .qm-name { font-weight: 700; margin-top: 4px; }
 .qm-share { font-size: .82rem; color: #c6d1e3; margin-top: 4px; }
 /* The sets float over the page below the card on hover, so nothing around it moves */
@@ -43,7 +48,9 @@ def _options(format_id):
     return format_roster(format_id)
 
 
-def _chip(r):
+def _chip(r, format_id=None):
+    if ranked(format_id):
+        return _ranked_chip(r["name"], [m for m, _, _ in r["pairs"]], format_id)
     member, share, lift = r["pairs"][0]
     if lift >= 1.5:
         cls, text = "pair", f"Players often pair it with {escape(member)}"
@@ -60,6 +67,21 @@ def _chip(r):
            f'<div class="tc-trow all"><span>On all teams</span><b>{r["usage"]:.1f}%</b><em></em></div>'
            '<span class="tc-tfoot">From this month&#39;s ladder teams. 2.0x means twice as often as on an average team.</span></span>')
     return f'<span class="tc-chip {cls} tc-pop">{text}{tip}</span>'
+
+
+def _ranked_chip(name, members, format_id):
+    """A rank format's pairing chip: where it sits on the core's teammate lists in the game's data, with each
+    member's position in the hover card; nothing when no member lists it."""
+    chip = teammate_chip(format_id, name, members)
+    if not chip:
+        return ""
+    cls, text, spots = chip
+    rows = "".join(f'<div class="tc-trow"><span>On {escape(m)}&#39;s list</span><b>#{pos}</b><em></em></div>'
+                   for m, pos in spots[:3])
+    tip = (f'<span class="tc-tip"><span class="tc-tt">{escape(name)} as a teammate</span>{rows}'
+           '<span class="tc-tfoot">Each Pokémon&#39;s ten most common teammates, in order, from the game&#39;s ranked '
+           'Battle Data.</span></span>')
+    return f'<span class="tc-chip {cls} tc-pop">{escape(text)}{tip}</span>'
 
 
 def _sets_html(name, strat_data, label):
@@ -107,42 +129,239 @@ def _species(name, format_id):
     return species(name, format_id)
 
 
-def _fill_rest(key, format_id):
-    """'Fill the rest': the open slots filled with what real ladder teams around the team run, each on a set."""
+def _fill_rest(key, format_id, style=None):
+    """'Fill the rest': the open slots filled with what real ladder teams around the team run, each on a set.
+    With a style, its missing pieces come first (the setter, then what it powers up)."""
     from metamatch.engine import team_fill
     core = list(st.session_state.get(key) or [])
-    team, filled = team_fill.fill(core, format_id, has_set=lambda n: builder.member_set(n, format_id) is not None)
+    team, filled = team_fill.fill(core, format_id, style=style,
+                                  has_set=lambda n: bool((builder.member_set(n, format_id) or {}).get("moves")))
     st.session_state[key] = team
     st.session_state[f"qm_filled_{format_id}"] = [*st.session_state.get(f"qm_filled_{format_id}", []), *filled]
 
 
-def _partners(core, format_id, key, strat_data, label):
-    # The pairing ranking, reordered by what the closest real ladder teams run (engine/team_neighbors.reorder)
+# Style pills (engine/team_style.STYLES), drawn like Home's format picker; the picked one lights up in its own colour
+STYLE_ROW_CSS = """<style>
+.st-key-qm_style_row { gap: 14px; margin: 2px 0 6px; }
+.st-key-qm_style_row [role="radiogroup"] { gap: 3px; padding: 4px; border-radius: 999px; flex-wrap: wrap;
+  border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.03); }
+.st-key-qm_style_row [role="radiogroup"] button { min-height: 36px; padding: 4px 13px; border: none !important;
+  border-radius: 999px !important; background: transparent; box-shadow: none; transition: background .15s, box-shadow .15s; }
+.st-key-qm_style_row [role="radiogroup"] button p { font-size: .9rem; font-weight: 600; color: #aab3c5; }
+.st-key-qm_style_row [role="radiogroup"] button [data-testid="stIconMaterial"] { color: var(--pc, #7f8aa0); }
+.st-key-qm_style_row [role="radiogroup"] button:hover { background: rgba(255,255,255,0.05); }
+.st-key-qm_style_row [role="radiogroup"] button[aria-checked="true"] {
+  background: color-mix(in srgb, var(--pc, #00d4ff) 20%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc, #00d4ff) 70%, transparent),
+              0 0 14px color-mix(in srgb, var(--pc, #00d4ff) 28%, transparent); }
+.st-key-qm_style_row [role="radiogroup"] button[aria-checked="true"] p { color: #fff; }
+@media (max-width: 640px) { .st-key-qm_style_row { flex-direction: column; align-items: stretch; }
+  .st-key-qm_style_row [role="radiogroup"] { flex-wrap: nowrap; overflow-x: auto; border-radius: 14px; scrollbar-width: none; }
+  .st-key-qm_style_row [role="radiogroup"] button { flex: none; } }
+/* Building a style is the main action on its start screen: solid, like Analyze */
+[class*="st-key-qm_build_style_"] button { background: #00d4ff !important; color: #04141a !important; border-color: #00d4ff !important; }
+[class*="st-key-qm_build_style_"] button p { font-weight: 700; }
+[class*="st-key-qm_build_style_"] button:hover { box-shadow: 0 0 20px rgba(0,212,255,.45) !important; }
+/* Style cards end level, so their Add buttons line up */
+.qm-card.qm-sc { min-height: 196px; }
+/* Why a pick suits the style, the style's checklist, and its starter cards */
+.qm-why { display: inline-flex; align-items: center; gap: 5px; margin-top: 6px; padding: 3px 9px; border-radius: 999px;
+  font-size: .76rem; font-weight: 600; line-height: 1.3; text-align: left;
+  color: color-mix(in srgb, var(--sc) 40%, #fff); background: color-mix(in srgb, var(--sc) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sc) 45%, transparent); }
+.qm-strip { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 11px 14px; border-radius: 14px;
+  margin: 4px 0 12px; background: linear-gradient(90deg, color-mix(in srgb, var(--sc) 18%, transparent), rgba(255,255,255,.02));
+  border: 1px solid color-mix(in srgb, var(--sc) 35%, transparent); }
+.qm-strip .st-name { font-weight: 900; font-size: 1.15rem; letter-spacing: -.3px; color: color-mix(in srgb, var(--sc) 35%, #fff); }
+.qm-ck { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: .8rem;
+  font-weight: 600; white-space: nowrap; }
+.qm-ck.ok { color: #8ff0b4; background: rgba(46,204,113,.1); border: 1px solid rgba(46,204,113,.4); }
+.qm-ck.no { color: #ffd27a; background: rgba(255,193,7,.08); border: 1px solid rgba(255,193,7,.4); }
+.qm-ck.opt { color: #aab3c5; background: rgba(255,255,255,.03); border: 1px dashed rgba(255,255,255,.18); }
+.qm-start { padding: 16px 18px 6px; border-radius: 18px; margin: 4px 0 10px;
+  background: radial-gradient(circle at 0 0, color-mix(in srgb, var(--sc) 16%, transparent), transparent 42%), rgba(255,255,255,.015);
+  border: 1px solid rgba(255,255,255,.08); }
+.qm-start h3 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -.2px; }
+.qm-start p { margin: 4px 0 0; color: #c9d1de; font-size: .95rem; max-width: 92ch; }
+.qm-start p.qm-how { color: #8b95a8; font-size: .86rem; }
+.qm-badge { position: absolute; top: 10px; left: 10px; font-size: .62rem; font-weight: 800; letter-spacing: .5px;
+  text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: #fff;
+  background: color-mix(in srgb, var(--sc) 45%, #0e1117); border: 1px solid color-mix(in srgb, var(--sc) 80%, transparent); }
+</style>"""
+
+
+def _style_key(format_id):
+    return f"qm_style_{format_id}"
+
+
+def _style(format_id):
+    """The style picked in the pills, or None for Any."""
+    from metamatch.engine import team_style
+    value = st.session_state.get(_style_key(format_id))
+    return value if value in team_style.STYLES else None
+
+
+def _style_pills(format_id):
+    from metamatch.engine import team_style as ts
+    options = ["any", *ts.STYLES]
+    lit = "".join(f'.st-key-qm_style_row [role="radiogroup"] button:nth-child({i + 1}) {{ --pc: {ts.color(k)}; }}'
+                  for i, k in enumerate(options) if k != "any")
+    st.html(STYLE_ROW_CSS + f"<style>{lit}</style>")
+    st.session_state.setdefault(_style_key(format_id), "any")
+    with st.container(horizontal=True, vertical_alignment="center", key="qm_style_row"):
+        st.markdown("**Style**", width="content")
+        st.segmented_control(
+            "Style", options, key=_style_key(format_id), label_visibility="collapsed", width="content",
+            format_func=lambda k: ":material/apps: Any" if k == "any" else f":material/{ts.STYLES[k].icon}: {ts.STYLES[k].label}")
+
+
+def _style_reason(name, format_id, style):
+    """The why chip for a team member under the picked style ('Swift Swim doubles its Speed in rain'), or ''."""
+    if not style:
+        return ""
+    from metamatch.engine import team_style as ts
+    text = ts.reason(name, style, format_id)
+    return f'<div style="--sc:{ts.color(style)}">{_why(text)}</div>' if text else ""
+
+
+def _pair_line(r, core_word, format_id):
+    """How often teams with the core run a partner: a share on Smogon's ladder, where it sits among the core
+    member's teammates in the game's ranked data."""
+    if ranked(format_id):
+        # The game's ladder ranks without shares: the partner's own rank, and its chip says how it pairs
+        return escape(rank_phrase(format_id, r["name"]).capitalize())
+    return f'On {r["share"] * 100:.0f}% of teams with {core_word}'
+
+
+def _why(text):
+    return f'<span class="qm-why">{escape(text)}</span>' if text else ""
+
+
+def _checklist(core, format_id, style):
+    """The style's requirements as chips: green when met, amber when a required piece is missing, dashed when optional."""
+    from metamatch.engine import team_style as ts
+    chips = []
+    for c in ts.checklist(core, style, format_id):
+        r = c["req"]
+        cls = "ok" if c["met"] else "no" if r.required else "opt"
+        icon = "✓" if c["met"] else "!" if r.required else "○"
+        if c["met"]:
+            text = f"{r.label}: {c['have'][0]}" if r.count == 1 else f"{r.label} ({len(c['have'])})"
+        else:
+            text = f"{r.label} {len(c['have'])} of {r.count}"
+        chips.append(f'<span class="qm-ck {cls}" title="{escape(", ".join(c["have"]))}">{icon} {escape(text)}</span>')
+    # Members that work against the style: a rival weather setter, a fast Pokemon on Trick Room
+    label = ts.STYLES[style].avoid[0].label if ts.STYLES[style].avoid else ""
+    for name, why in ts.clashes(core, style, format_id):
+        chips.append(f'<span class="qm-ck no" title="{escape(why)}">! {escape(label)}: {escape(name)}</span>')
+    st.html(STYLE_ROW_CSS + f'<div class="qm-strip" style="--sc:{ts.color(style)}">'
+            f'<span class="st-name">{escape(ts.STYLES[style].label)}</span>{"".join(chips)}</div>')
+
+
+def _card(name, format_id, key, body, badge="", styled=False):
+    sprite = escape(get_sprite(name) or "")
+    st.markdown(CARD_STYLE + QM_STYLE + f'<div class="qm-card{" qm-sc" if styled else ""}">{badge}<img class="sprite" src="{sprite}" alt="">'
+                f'<div class="qm-name">{escape(name)}</div>{body}</div>', unsafe_allow_html=True)
+    st.button("Add to team", key=f"qm_add_{format_id}_{name}", icon=":material/add:", width="stretch",
+              on_click=_add, args=(key, name))
+
+
+def _starters(format_id, key, style):
+    """An empty team with a style picked: what its real teams start from (the setter first), and one click to
+    build all six."""
+    from metamatch.engine import team_style as ts
+    word = ts.word(style)
+    cards = ts.starters(style, format_id)
+    if not cards:
+        st.caption(f"No {ts.STYLES[style].label} teams on record in this format yet.")
+        return
+    # What the style is, then how to start one
+    how = ("Start from a setter below, then Fill the rest builds around it." if any(c["setter"] for c in cards) else
+           f"Start from one of the Pokémon real {word} teams run most, then Fill the rest builds around it.")
+    with st.container(horizontal=True, vertical_alignment="center"):
+        st.html(STYLE_ROW_CSS + f'<div class="qm-start" style="--sc:{ts.color(style)}"><h3>Start a {escape(word)} team</h3>'
+                f'<p>{escape(ts.STYLES[style].blurb)}</p><p class="qm-how">{escape(how)}</p></div>')
+        st.button(f"Build a {word} team", type="primary", icon=":material/auto_awesome:", key=f"qm_build_style_{format_id}",
+                  on_click=_fill_rest, args=(key, format_id, style))
+    st.html(f'<style>.qm-card {{ --sc: {ts.color(style)}; }}</style>')
+    for i in range(0, len(cards), 4):
+        cols = st.columns(4)
+        for col, c in zip(cols, cards[i:i + 4]):
+            with col:
+                badge = '<span class="qm-badge">Setter</span>' if c["setter"] else ""
+                share = f'<div class="qm-share">On {c["share"] * 100:.0f}% of real {escape(word)} teams</div>' if c["share"] else ""
+                _card(c["name"], format_id, key, f'<div>{_why(c["reason"])}</div>{share}', badge, styled=True)
+
+
+def _add_trio(key, trio):
+    """'Add trio': the three join the team (Species Clause and the six cap kept), before the picker redraws."""
+    picked = list(st.session_state.get(key) or [])
+    for name in trio:
+        if name not in picked and len(picked) < TEAM_SIZE:
+            picked.append(name)
+    st.session_state[key] = picked
+
+
+def _trio_starters(format_id, key):
+    """An empty team on a bring 3 format with trio data: its popular trios to start from, one click each."""
+    from metamatch.engine import trios
+    picks = trios.popular_trios(format_id, n=4)
+    if not picks:
+        return False
+    st.html(STYLE_ROW_CSS + '<div class="qm-start" style="--sc:#00d4ff"><h3>Start from a popular trio</h3>'
+            '<p>You bring 3 of your 6. These three show up together most in the game&#39;s ranked teammate data'
+            + (" and on Showdown&#39;s ladder for the same rules" if any(t["games"] for t in picks) else "")
+            + '.</p><p class="qm-how">Add one, then Fill the rest builds the other three around it.</p></div>')
+    cols = st.columns(4)
+    for col, t in zip(cols, picks):
+        with col:
+            sprites = "".join(f'<img class="sprite" src="{escape(get_sprite(n) or "")}" alt="">' for n in t["trio"])
+            chip = ('<span class="tc-chip pair">Core in the game&#39;s data</span>' if t["core_rank"] else "")
+            games = (f'<div class="qm-share">Together in {t["games"]} Showdown games</div>' if t["games"] else "")
+            st.markdown(CARD_STYLE + QM_STYLE +
+                        f'<div class="qm-card qm-sc qm-trio"><div class="qm-trio-sprites">{sprites}</div>'
+                        f'<div class="qm-name">{escape(" · ".join(t["trio"]))}</div>{games}<div>{chip}</div></div>',
+                        unsafe_allow_html=True)
+            st.button("Add trio", key=f"qm_trio_{format_id}_{'_'.join(t['trio'])}", icon=":material/group_add:",
+                      width="stretch", on_click=_add_trio, args=(key, t["trio"]))
+    return True
+
+
+def _partners(core, format_id, key, strat_data, label, style=None):
+    # The pairing ranking, reordered by what the closest real ladder teams run (engine/team_neighbors.reorder). With a
+    # style, what supplies its missing pieces leads, and the order follows that style's real teams (team_fill.style_partners)
     from metamatch.engine import team_neighbors
     taken = {_species(n, format_id) for n in core}
-    partners = [p for p in team_neighbors.reorder(core, format_id, core_partners(core, format_id, n=30))
-                if _species(p["name"], format_id) not in taken][:16]
-    if not partners:
+    pairing = {p["name"]: p for p in core_partners(core, format_id, n=60)}
+    if style:
+        from metamatch.engine import team_fill, team_style as ts
+        names = team_fill.style_partners(core, format_id, style, n=16)
+        shares = dict(ts.roster(style, format_id))
+        word = ts.word(style)
+        st.html(f'<style>.qm-card {{ --sc: {ts.color(style)}; }}</style>')
+    else:
+        names = [p["name"] for p in team_neighbors.reorder(core, format_id, list(pairing.values())[:30])]
+    names = [n for n in names if _species(n, format_id) not in taken][:16]
+    if not names:
         st.caption("No ladder data pairs with this core yet.")
         return
-    st.markdown("**Best partners for your core**")
-    for i in range(0, len(partners), 4):
+    st.markdown(f"**Best partners for a {word} team**" if style else "**Best partners for your core**")
+    core_word = "your core" if len(core) > 1 else escape(core[0])
+    for i in range(0, len(names), 4):
         cols = st.columns(4)
-        for col, r in zip(cols, partners[i:i + 4]):
+        for col, name in zip(cols, names[i:i + 4]):
             with col:
-                sprite = escape(get_sprite(r["name"]) or "")
-                core_word = "your core" if len(core) > 1 else escape(core[0])
-                st.markdown(
-                    CARD_STYLE + QM_STYLE +
-                    f'<div class="qm-card"><img class="sprite" src="{sprite}" alt="">'
-                    f'<div class="qm-name">{escape(r["name"])}</div>'
-                    f'<div class="qm-share">On {r["share"] * 100:.0f}% of teams with {core_word}</div>'
-                    f'<div>{_chip(r)}</div>{_sets_html(r["name"], strat_data, label)}</div>',
-                    unsafe_allow_html=True)
-                st.button("Add to team", key=f"qm_add_{format_id}_{r['name']}", icon=":material/add:", width="stretch",
-                          on_click=_add, args=(key, r["name"]))
-    st.caption("Ranked by how often teams with your core run each partner and by what the closest real ladder teams run. "
-               "Hover a card for its sets and a chip for the numbers.")
+                r = pairing.get(name)
+                if style:
+                    from metamatch.engine import team_style as ts
+                    why = _why(ts.reason(name, style, format_id))
+                    share = (f'On {shares[name] * 100:.0f}% of real {escape(word)} teams' if shares.get(name)
+                             else _pair_line(r, core_word, format_id) if r else "")
+                    body = f'<div class="qm-share">{share}</div><div>{why}</div>'
+                else:
+                    body = (f'<div class="qm-share">{_pair_line(r, core_word, format_id)}</div>'
+                            f'<div>{_chip(r, format_id)}</div>')
+                _card(name, format_id, key, body + _sets_html(name, strat_data, label), styled=bool(style))
 
 
 @st.dialog("Export for Showdown", width="medium")
@@ -198,7 +417,7 @@ def _types(name, dex):
     return ((dex.species(name) if dex else None) or {}).get("types") or ["Normal"]
 
 
-def _tile(s, name, dex, type_map, suggested=False):
+def _tile(s, name, dex, type_map, suggested=False, why=""):
     """A member's card: sprite with its item, types and Tera, ability, and the four moves tinted by type. Members
     MetaMatch filled in carry a Suggested tag."""
     from metamatch.sprites import get_item_icon, get_tera_icon
@@ -219,10 +438,34 @@ def _tile(s, name, dex, type_map, suggested=False):
     return (f'<div class="qm-tile"><div class="bn-ped"><img src="{escape(get_sprite(name) or "")}" alt="">{item}</div>'
             f'<div class="bn-body"><div class="bn-nm">{escape(name)}{tag}</div>'
             f'<div class="bn-icons">{"".join(_type_icon(t, type_map) for t in _types(name, dex))}{tera}</div>'
-            f'{_ability_pill(s.get("ability"))}</div><div class="bn-moves">{moves}</div></div>')
+            f'{_ability_pill(s.get("ability"))}{why}</div><div class="bn-moves">{moves}</div></div>')
 
 
-def _team(core, format_id, strat_data, label, open_team_fn, type_map, key):
+def _fill_caption(core, filled, format_id, style):
+    """What Fill the rest did, in a line: around the player's picks, or from nothing; with a style, whether it got
+    every piece the style needs."""
+    from metamatch.engine import team_style as ts
+    picked = [n for n in core if n not in filled]
+    swap = "Swap any of them out with the minus."
+    word = ts.word(style) if style else None
+    if not picked:
+        start = (f"Built from scratch: what a {word} team needs first, then what real {word} teams run with it."
+                 if style else "Built from scratch: the format's most used Pokémon, then what real teams run with it.")
+        swap = "Swap any member out with the minus."
+    else:
+        who = " and ".join(", ".join(picked).rsplit(", ", 1))
+        rest = f"The other {len(filled)} are" if len(filled) > 1 else "The last one is"
+        them = "it" if len(picked) == 1 else "them"
+        if style:
+            start = f"You picked {who}. {rest} what a {word} team needs, then what real {word} teams run with {them}."
+        else:
+            start = f"You picked {who}. {rest} what real ladder teams with {them} run."
+    if style and not ts.complete(core, style, format_id):
+        start += f" Nothing left in this format completes the {word} pieces marked amber."
+    return f"{start} {swap}"
+
+
+def _team(core, format_id, strat_data, label, open_team_fn, type_map, key, style=None):
     """Each member's card with its set (the ladder's most common, or a Smogon set), open slots up to six, and where
     to take the team."""
     from metamatch.engine.dex import dex_for_format
@@ -239,16 +482,13 @@ def _team(core, format_id, strat_data, label, open_team_fn, type_map, key):
         if len(core) < TEAM_SIZE:
             st.space("stretch")
             st.button("Fill the rest", key="qm_fill", icon=":material/auto_awesome:",
-                      help="Fills the open slots with what real ladder teams with your picks run",
-                      on_click=_fill_rest, args=(key, format_id))
+                      help="Fills the open slots with what real ladder teams with your picks run"
+                      + (", starting with what the style still needs" if style else ""),
+                      on_click=_fill_rest, args=(key, format_id, style))
+    if style:
+        _checklist(core, format_id, style)
     if filled:
-        picked = [n for n in core if n not in filled]
-        who = " and ".join(", ".join(picked).rsplit(", ", 1)) if picked else "your picks"
-        rest = f"The other {len(filled)}" if len(filled) > 1 else "The last one"
-        verb = "are" if len(filled) > 1 else "is"
-        them = "it" if len(picked) == 1 else "them"
-        st.caption(f":material/auto_awesome: You picked {who}. {rest} {verb} what real ladder teams with {them} run. "
-                   "Swap any of them out with the minus.")
+        st.caption(":material/auto_awesome: " + _fill_caption(core, filled, format_id, style))
     sets, missing = [], []
     # One open slot, not every empty one: five empty cards pushed the partner suggestions off the screen
     cells = min(TEAM_SIZE, len(core) + 1)
@@ -275,10 +515,15 @@ def _team(core, format_id, strat_data, label, open_team_fn, type_map, key):
                         pick = st.selectbox("Set", options, key=f"qm_set_{format_id}_{name}", label_visibility="collapsed",
                                             format_func=lambda o: o.rsplit(" (", 1)[0])
                     info = None if pick == builder.LADDER else strat_data[builder.paste_species(name)]["sets"][pick]
-                    s = builder.member_set(name, format_id, info)
+                    # Item clause (the game's own ranked rules): a later member whose usual item is taken holds its next one
+                    s = builder.member_set(name, format_id, info, taken_items=[x.get("item") for x in sets])
                     if s:
                         sets.append(s)
-                        tile.html(_tile(s, name, dex, type_map, suggested=name in filled))
+                        if s.get("item_swapped_from"):
+                            st.caption(f":material/swap_horiz: Holds {s['item']}: {s['item_swapped_from']} is taken, and "
+                                       "ranked allows one of each item.")
+                        tile.html(_tile(s, name, dex, type_map, suggested=name in filled,
+                                        why=_style_reason(name, format_id, style)))
                         if s.get("all_ratings"):
                             # Rare at the top of the ladder: its usual set comes from players at every rating
                             st.caption(":material/explore: Rare pick: its set comes from players at all ratings.")
@@ -329,6 +574,8 @@ def take_pending(format_id, key):
         st.session_state[key] = build["team"]
         st.session_state[f"qm_filled_{format_id}"] = build["filled"]
         st.session_state[f"qm_unknown_{format_id}"] = build["unknown"]
+        # The style the team was built toward, or Any for a names only build, so the pills match the team
+        st.session_state[_style_key(format_id)] = build.get("style") or "any"
     pending = st.session_state.pop(f"qm_pending_{format_id}", None)
     if not pending:
         return
@@ -347,24 +594,31 @@ def render(get_strat_data_fn, open_team_fn, type_map):
     label = config.format_info(format_id)["label"]
     key = f"quick_match_select_{format_id}"
     take_pending(format_id, key)
+    _style_pills(format_id)
+    style = _style(format_id)
     # Species Clause: once a Pokemon is on the team, its other formes and its Mega leave the list
     chosen = st.session_state.get(key) or []
     taken = {_species(n, format_id) for n in chosen}
     options = [n for n in _options(format_id) if n in chosen or _species(n, format_id) not in taken]
+    from metamatch.engine.names import picker_label
     core = st.multiselect("Your team (up to 6)", options=options, max_selections=TEAM_SIZE,
                           placeholder="Search for a Pokémon...", key=key, on_change=_one_per_species,
-                          args=(key, format_id))
+                          args=(key, format_id), format_func=picker_label)
     unknown = st.session_state.pop(f"qm_unknown_{format_id}", None)
     if unknown:
         one = len(unknown) == 1
         st.caption(f":material/info: {', '.join(unknown)} {'has' if one else 'have'} no {label} record this month, "
                    f"so {'it is' if one else 'they are'} left out. Check the format picker on Home.")
     if not core:
+        if style:
+            _starters(format_id, key, style)
+        elif preview_brings_three(format_id):
+            _trio_starters(format_id, key)
         return
     strat_data = get_strat_data_fn()
-    _team(core, format_id, strat_data, label, open_team_fn, type_map, key)
+    _team(core, format_id, strat_data, label, open_team_fn, type_map, key, style)
     st.markdown("---")
     if len(core) < TEAM_SIZE:
-        _partners(core, format_id, key, strat_data, label)
+        _partners(core, format_id, key, strat_data, label, style)
     else:
         st.caption("Your team is full. Remove a member above to see partners again.")

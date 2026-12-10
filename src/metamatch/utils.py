@@ -185,8 +185,8 @@ def fetch_pokemon_data(name):
     return None
 
 def sp_to_ev(sp):
-    """Converts a Champions stat point value to its rough EV equivalent (1 SP ~ 8 EVs)."""
-    return min(sp * 8, 252)
+    """The EVs that give a Champions stat point value's stat at level 50: 4 for the first point, 8 for each after."""
+    return min(8 * sp - 4, 252) if sp > 0 else 0
 
 
 def calculate_speed(base_speed, ev=0, iv=31, nature_mod=1.0, item="", game="sv"):

@@ -53,14 +53,69 @@ def unanswered(names, fmt):
     return sum(1 for r in threat_board(team, n=15, format_id=fmt) if not r.answers)
 
 
+# The most specific style a test team completes is the one it is tested on: weather and Trick Room first, Hyper
+# Offense (most ladder teams) last
+STYLE_ORDER = ("rain", "sun", "sand", "snow", "trick_room", "stall", "balance",
+               "hyper_offense")
+
+
+def style_bench(fmt, train, test):
+    """Held out teams that complete a style: keep k members, fill with and without the style, and compare how
+    often the filled team completes it (style hit rate) and how many hidden members come back (slot recall)."""
+    from metamatch.engine import team_style
+    rng = random.Random(7)
+    known = team_fill._known(fmt)
+    listed = lambda names: [team_fill._as_listed(n, fmt, known) or n for n in names]
+    trials = []
+    for r in test:
+        six = [tn.base(n) for n in r["team"]]
+        if len(set(six)) < 6:
+            continue
+        styles = team_style.styles_of(tuple(sorted(listed(six))), fmt)
+        style = next((s for s in STYLE_ORDER if s in styles), None)
+        if style:
+            for k in range(1, 6):
+                trials.append((style, six, rng.sample(six, k)))
+    hit = {"plain": [], "style": []}
+    recall = {"plain": [], "style": []}
+    with mock.patch.object(tn, "_corpus_file", lambda: {"formats": {fmt: train}}):
+        for f in (tn.corpus, tn._idf, team_style.corpus_styles, team_style.roster, team_style.meets):
+            f.cache_clear()
+        for style, six, kept in trials:
+            hidden = set(six) - set(kept)
+            for arm, st in (("plain", None), ("style", style)):
+                team, _ = team_fill.fill(listed(kept), fmt, style=st)
+                hit[arm].append(float(team_style.complete(team, style, fmt)))
+                recall[arm].append(len(hidden & {tn.base(n) for n in team}) / len(hidden))
+    print(f"{fmt} styles: {len(trials) // 5} test teams with a style, {len(trials)} trials")
+    print("  style           trials  hit plain  hit style  recall plain  recall style")
+    for s in STYLE_ORDER:
+        idx = [i for i, t in enumerate(trials) if t[0] == s]
+        if not idx:
+            continue
+        avg = lambda xs: sum(xs[i] for i in idx) / len(idx)
+        print(f"  {s:15} {len(idx):6}  {avg(hit['plain']):9.2f}  {avg(hit['style']):9.2f}"
+              f"  {avg(recall['plain']):12.3f}  {avg(recall['style']):12.3f}")
+    n = len(trials) or 1
+    print(f"  all             {len(trials):6}  {sum(hit['plain']) / n:9.2f}  {sum(hit['style']) / n:9.2f}"
+          f"  {sum(recall['plain']) / n:12.3f}  {sum(recall['style']) / n:12.3f}")
+    for metric, d in (("style hit rate", hit), ("slot recall", recall)):
+        diff, p = permutation_p(d["style"], d["plain"])
+        print(f"  style vs plain, {metric}: {diff:+.3f} (p = {p:.4f})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--format", default="gen9ou")
     ap.add_argument("--limit", type=int, default=0, help="test teams to use (0: all)")
     ap.add_argument("--sound", type=int, default=0, help="test teams to check for unanswered threats")
+    ap.add_argument("--style", action="store_true", help="compare style fills with plain fills on styled teams")
     args = ap.parse_args()
     fmt = args.format
     train, test = split(fmt)
+    if args.style:
+        style_bench(fmt, train, test)
+        return
     rng = random.Random(7)
     trials = []
     for r in test:

@@ -71,6 +71,21 @@ CSS = """
 .mp-row-name { font-size:0.84rem; color:#e6eaf2; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mp-bar { height:4px; border-radius:4px; margin-top:4px; background:var(--tc); box-shadow:0 0 8px -2px var(--tc); opacity:0.85; }
 .mp-row-usage { font-size:0.8rem; color:#fff; font-weight:700; text-align:right; }
+.mp-row-item { display:inline-block; max-width:9.5em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  font-size:0.74rem; font-weight:600; color:#aab3c5; vertical-align:middle; }
+/* The ranked ladder's featured story: its usual stat point spread as six bars */
+.mp-sp { padding:4px 2px; }
+.mp-sp-nature { font-weight:800; font-size:1.05rem; color:#fff; margin-bottom:10px; display:flex; flex-wrap:wrap;
+  align-items:baseline; gap:4px 10px; }
+.mp-sp-nature span { font-weight:500; font-size:0.8rem; color:#aab3c5; }
+.mp-sp-row { display:grid; grid-template-columns:34px minmax(0,1fr) 26px; align-items:center; gap:8px; margin:5px 0; }
+.mp-sp-row span { font-size:0.74rem; font-weight:700; color:#8a93a6; letter-spacing:.3px; }
+.mp-sp-row b { font-size:0.8rem; color:#e8ecf3; text-align:right; font-variant-numeric:tabular-nums; }
+.mp-sp-track { height:8px; border-radius:999px; background:rgba(255,255,255,0.06); overflow:hidden; }
+.mp-sp-track i { display:block; height:100%; border-radius:999px;
+  background:linear-gradient(90deg, var(--tc88), var(--tc)); box-shadow:0 0 10px var(--tc55); }
+.mp-credit { margin:22px 2px 4px; font-size:0.78rem; color:#7f8aa0; }
+.mp-credit a { color:#9cf1ff; text-decoration:none; } .mp-credit a:hover { text-decoration:underline; }
 .mp-row-move { font-size:0.72rem; font-weight:700; text-align:right; }
 
 /* Story cards */
@@ -228,6 +243,43 @@ CSS = """
 .mp-duo-sprites .mp-sprite { position:absolute; top:0; width:52px; height:52px; }
 .mp-duo-sprites .mp-sprite + .mp-sprite { left:32px; }
 .mp-core-names { font-weight:800; font-size:0.92rem; color:#fff; line-height:1.3; min-width:0; margin-top:8px; }
+/* Popular trios: three sprites overlapping, a chip saying where the trio comes from */
+.mp-trio-sprites { display:flex; align-items:center; }
+.mp-trio-sprites .mp-sprite { width:52px; height:52px; margin-right:-12px; }
+.mp-trio-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.mp-trio-chip { position:relative; display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px;
+  font-size:0.72rem; font-weight:700; cursor:help; }
+.mp-trio-chip.core { color:#9cf1ff; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.4); }
+.mp-trio-chip { --pc:var(--tc); }
+.mp-trio-chip:hover .mp-tip, .mp-trio-chip:focus .mp-tip { visibility:visible; opacity:1; transform:translateY(0); }
+.mp-trio-chip .mp-tip { width:260px; max-width:min(260px, 80vw); font-weight:400; cursor:default; }
+.mp-trio-chip .mp-tip-line { white-space:normal; line-height:1.35; }
+.mp-trio .mp-core-stat b { font-size:1.1rem; }
+/* Who gets brought: of the games a Pokemon is in the six, the share it's brought (type colour) and leads (bright) */
+.mp-brings { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:12px; }
+.mp-bring { position:relative; padding:12px 14px 13px; border-radius:16px; overflow:hidden;
+  background:radial-gradient(120% 90% at 0% 0%, var(--tc33), transparent 60%), linear-gradient(160deg, #161c29, #10141d);
+  border:1px solid var(--tc44); box-shadow:0 8px 22px -14px var(--tc88);
+  transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.mp-bring:hover { transform:translateY(-2px); border-color:var(--tc88); box-shadow:0 12px 26px -12px var(--tc88); }
+.mp-bring-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.mp-bring .mp-sprite { width:52px; height:52px; flex-shrink:0; filter:drop-shadow(0 0 8px var(--tc55)); }
+.mp-bring-name { font-weight:800; font-size:0.92rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mp-bring-teams { font-size:0.7rem; color:#8a93a6; margin-top:1px; }
+.mp-bring-big { text-align:right; line-height:1; }
+.mp-bring-big b { display:block; font-size:1.45rem; font-weight:900; color:#fff; letter-spacing:-0.5px; }
+.mp-bring-big small { font-size:0.62rem; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; color:var(--tc); }
+.mp-bring-bar { position:relative; height:8px; border-radius:99px; background:rgba(255,255,255,0.06); margin:11px 0 8px; overflow:hidden; }
+.mp-bring-bar .b { position:absolute; inset:0 auto 0 0; border-radius:99px; background:var(--tc88); }
+.mp-bring-bar .l { position:absolute; inset:0 auto 0 0; border-radius:99px; background:var(--tc); box-shadow:0 0 10px var(--tc); }
+.mp-bring-key { display:flex; justify-content:space-between; font-size:0.7rem; color:#aab3c5; }
+.mp-bring-key span { display:inline-flex; align-items:center; gap:5px; }
+.mp-bring-key i { width:8px; height:8px; border-radius:50%; background:var(--tc88); }
+.mp-bring-key span:first-child i { background:var(--tc); box-shadow:0 0 6px var(--tc); }
+.mp-bring-key b { color:#fff; }
+@media (max-width: 1100px) { .mp-brings { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .mp-brings { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .mp-bring { padding:10px; } .mp-bring .mp-sprite { width:40px; height:40px; } .mp-bring-big b { font-size:1.15rem; } }
 .mp-core-names div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mp-core-names span { color:#7fe6ff; margin-right:5px; }
 .mp-core-stat { display:flex; align-items:baseline; gap:8px; margin-top:8px; }
@@ -399,7 +451,9 @@ def _partner(p, type_map, label, show_name=False, extra=()):
                     for t in p.get("types") or [])
     lines = []
     if p.get("rank"):
-        lines.append(f'<span class="mp-tip-line"><b>#{p["rank"]}</b> in {escape(label)} · <b>{p["usage"]:.1f}%</b> usage</span>')
+        # The game's ranked ladder has ranks only
+        share = f' · <b>{p["usage"]:.1f}%</b> usage' if p.get("usage") is not None else ""
+        lines.append(f'<span class="mp-tip-line"><b>#{p["rank"]}</b> in {escape(label)}{share}</span>')
     held = " · ".join(escape(x) for x in (p.get("item"), p.get("ability")) if x)
     if held:
         lines.append(f'<span class="mp-tip-line">{held}</span>')
@@ -417,6 +471,12 @@ def _delta(card):
     d = card.get("delta")
     if d is None:
         return '<div class="mp-delta mp-up">NEW</div>' if card["kind"] == "newcomer" else ""
+    if card.get("usage") is None:
+        # A rank format: places climbed (or dropped) since last week
+        if d == 0:
+            return '<div class="mp-delta mp-flat">–</div>'
+        cls, arrow = ("mp-up", "▲") if d > 0 else ("mp-down", "▼")
+        return f'<div class="mp-delta {cls}">{arrow} {abs(d)}</div>'
     if abs(d) < 0.05:
         return '<div class="mp-delta mp-flat">±0.0</div>'
     cls, arrow = ("mp-up", "▲") if d > 0 else ("mp-down", "▼")
@@ -457,13 +517,34 @@ def _f_left(card, mates_html):
     return f'<div class="mp-f-set">{_rank_path(card)}</div>'
 
 
-def _feature(card, type_map, label_fmt=""):
+def _usual_spread(name, format_id):
+    """The featured story's right side for the game's ranked ladder: its usual stat point spread as six bars, with how
+    many of its sets run it (real in-game shares, where a usage chart would need numbers the game doesn't publish)."""
+    from metamatch.engine.sets import likely_set
+    s = likely_set(name, format_id)
+    if not s:
+        return ""
+    labels = (("hp", "HP"), ("atk", "Atk"), ("def", "Def"), ("spa", "SpA"), ("spd", "SpD"), ("spe", "Spe"))
+    cap = config.CHAMPIONS_SP_MAX
+    bars = "".join(f'<div class="mp-sp-row"><span>{lab}</span><div class="mp-sp-track"><i style="width:{min(s["evs"].get(k, 0), cap) / cap * 100:.0f}%"></i></div>'
+                   f'<b>{s["evs"].get(k, 0)}</b></div>' for k, lab in labels)
+    held = f' · {escape(s["item"])} on {s["item_share"] * 100:.0f}%' if s.get("item") else ""
+    return (f'<div class="mp-sp"><div class="mp-f-kicker" style="margin-bottom:8px">Its usual spread</div>'
+            f'<div class="mp-sp-nature">{escape(s["nature"])}<span>{s["spread_share"] * 100:.0f}% of its ranked sets{held}</span></div>'
+            f'{bars}</div>')
+
+
+def _feature(card, type_map, label_fmt="", format_id=None):
     color = _color(card.get("types"), type_map)
     icon, label = card["badge"]
-    pills = [f'<span class="mp-pill"><b>{card["usage"]:.1f}%</b>usage</span>']
+    by_rank = card.get("usage") is None
+    pills = [] if by_rank else [f'<span class="mp-pill"><b>{card["usage"]:.1f}%</b>usage</span>']
     rank = f"#{card['rank']}" + (f" (from #{card['prev_rank']})" if card.get("prev_rank") and card["prev_rank"] != card["rank"] else "")
-    pills.append(f'<span class="mp-pill"><b>{escape(rank)}</b>rank</span>')
-    if card.get("delta") is not None:
+    pills.append(f'<span class="mp-pill"><b>{escape(rank)}</b>{"on the ranked ladder" if by_rank else "rank"}</span>')
+    if by_rank and card.get("delta"):
+        way = "up" if card["delta"] > 0 else "down"
+        pills.append(f'<span class="mp-pill"><b>{abs(card["delta"])}</b>places {way} this week</span>')
+    elif card.get("delta") is not None and not by_rank:
         if abs(card["delta"]) < 0.05:
             pills.append('<span class="mp-pill"><b>Same</b>usage as last month</span>')
         else:
@@ -476,7 +557,7 @@ def _feature(card, type_map, label_fmt=""):
     # The all time peak, when it was a better rank than now
     if card.get("peak") and card["peak"][0] < card["rank"]:
         best, when = card["peak"]
-        pills.append(f'<span class="mp-pill"><b>#{best}</b>peak, {escape(meta_pulse.month_label(when))}</span>')
+        pills.append(f'<span class="mp-pill"><b>#{best}</b>peak, {escape(meta_pulse.edition_label(format_id, when) if format_id else meta_pulse.month_label(when))}</span>')
     mates = "".join(f'<span class="mp-f-mate">{_partner(p, type_map, label_fmt, show_name=True)}</span>'
                     for p in card.get("partners") or card.get("teammates") or [])
     mates_html = f'<div class="mp-f-mates"><span>Pairs with</span>{mates}</div>' if mates else ""
@@ -485,7 +566,7 @@ def _feature(card, type_map, label_fmt=""):
   <div class="mp-f-top">
     <div class="mp-f-sprite" style="{_sprite_bg(card['name'])}" role="img" aria-label="{escape(card['name'])}"></div>
     <div>
-      <div class="mp-f-kicker">{icon} Story of the month · {escape(label)}</div>
+      <div class="mp-f-kicker">{icon} Story of the {"week" if by_rank else "month"} · {escape(label)}</div>
       <div class="mp-f-name">{escape(card['name'])}</div>
       <div class="mp-f-headline">{escape(card['headline'])}</div>
       <div class="mp-pills">{''.join(pills)}</div>
@@ -493,7 +574,7 @@ def _feature(card, type_map, label_fmt=""):
   </div>
   <div class="mp-f-body">
     {_f_left(card, mates_html)}
-    {_chart(card.get('long_series') or card['series'], color)}
+    {_usual_spread(card['name'], format_id) if by_rank and format_id else _chart(card.get('long_series') or card['series'], color)}
   </div>
 </div>"""
 
@@ -501,7 +582,8 @@ def _feature(card, type_map, label_fmt=""):
 def _board(rows, type_map, label=""):
     if not rows:
         return ""
-    top = rows[0]["usage"] or 1
+    by_rank = rows[0].get("usage") is None
+    top = 1 if by_rank else (rows[0]["usage"] or 1)
     items = []
     for r in rows:
         color = _color(r["types"], type_map)
@@ -519,10 +601,27 @@ def _board(rows, type_map, label=""):
             f'<div class="mp-row" style="{_vars(color)}"><span class="mp-row-rank">{r["rank"]}</span>'
             f'{_partner(r.get("info") or r["name"], type_map, label)}'
             f'<div style="min-width:0"><div class="mp-row-name">{escape(r["name"])}</div>'
-            f'<div class="mp-bar" style="width:{max(r["usage"] / top * 100, 4):.0f}%"></div></div>'
-            f'<span class="mp-row-usage">{r["usage"]:.1f}%</span><span class="mp-row-move">{move}</span></div>')
-    return (f'<div class="mp-panel mp-list"><div class="mp-board-title">Top {len(rows)} by usage<span>rank change vs last month</span></div>'
+            f'<div class="mp-bar" style="width:{_bar(r, top, len(rows), by_rank):.0f}%"></div></div>'
+            f'<span class="mp-row-usage">{_board_value(r, by_rank)}</span><span class="mp-row-move">{move}</span></div>')
+    title = (f'Top {len(rows)} on the ranked ladder<span>rank change vs last week</span>' if by_rank else
+             f'Top {len(rows)} by usage<span>rank change vs last month</span>')
+    return (f'<div class="mp-panel mp-list"><div class="mp-board-title">{title}</div>'
             f'<div>{"".join(items)}</div></div>')
+
+
+def _bar(r, top, n, by_rank):
+    """Bar width in %: usage against the #1's, or for the game's ranked ladder (ranks only) a gentle step per place."""
+    if by_rank:
+        return 100 - (r["rank"] - 1) * 60 / max(n, 1)
+    return max(r["usage"] / top * 100, 4)
+
+
+def _board_value(r, by_rank):
+    """The number beside a leaderboard row: its usage, or on the ranked ladder its usual item's icon and name."""
+    if not by_rank:
+        return f'{r["usage"]:.1f}%'
+    item = (r.get("info") or {}).get("item")
+    return f'<span class="mp-row-item">{escape(item)}</span>' if item else ""
 
 
 def _card(card, type_map, label_fmt=""):
@@ -533,6 +632,12 @@ def _card(card, type_map, label_fmt=""):
     mate_icons = "".join(_partner(p, type_map, label_fmt) for p in mates)
     mates_html = f'<span>Pairs with</span>{mate_icons}' if mates else ""
     speed = f" · {card['speed']} Speed" if card.get("speed") else ""
+    by_rank = card.get("usage") is None
+    big = f"#{card['rank']}" if by_rank else f"{card['usage']:.1f}%"
+    under = (f"{card['speed']} Speed" if card.get("speed") else "ranked") if by_rank else f"#{card['rank']}{speed}"
+    # A rank format's sparkline follows its rank week by week (higher is better), once there are two weeks
+    spark = (_sparkline([(m, -r if r else None) for m, r in card.get("rank_series") or []], color, what="rank")
+             if by_rank else _sparkline(card['series'], color))
     return f"""
 <div class="mp-card" style="{_vars(color)}">
   <div class="mp-top">
@@ -543,14 +648,14 @@ def _card(card, type_map, label_fmt=""):
       <div class="mp-headline">{escape(card['headline'])}</div>
     </div>
     <div class="mp-stat">
-      <div class="mp-usage">{card['usage']:.1f}%</div>
-      <div class="mp-rank">#{card['rank']}{speed}</div>
+      <div class="mp-usage">{big}</div>
+      <div class="mp-rank">{under}</div>
       {_delta(card)}
     </div>
   </div>
   <div class="mp-set">{_set_bits(card)}</div>
   <div class="mp-moves">{_moves(card)}</div>
-  <div class="mp-foot"><div class="mp-mates">{mates_html}</div>{_sparkline(card['series'], color)}</div>
+  <div class="mp-foot"><div class="mp-mates">{mates_html}</div>{spark}</div>
 </div>"""
 
 
@@ -668,13 +773,78 @@ def _core_card(c, types, type_map):
             f'<div class="mp-trend-foot"><span class="mp-trend-text">{escape(since)}</span>{spark}</div></div>')
 
 
+def _trio_card(t, types, type_map):
+    """A popular trio: three sprites in their type colours, the names, and where it comes from (a core in the
+    game's teammate data, with the links on hover; how often Showdown players bring it under the same rules)."""
+    names = t["trio"]
+    colors = [_color(types.get(n), type_map) for n in names]
+    sprites = "".join(f'<div class="mp-sprite" style="{_sprite_bg(n)};filter:drop-shadow(0 0 8px {c}88)"></div>'
+                      for n, c in zip(names, colors))
+    chips = []
+    if t["core_rank"]:
+        links = "".join(f'<span class="mp-tip-line">{escape(m)} is {escape(of)}&#39;s <b>#{pos}</b> teammate</span>'
+                        for m, of, pos in t["evidence"])
+        chips.append(f'<span class="mp-trio-chip core" tabindex="0">Core in the game&#39;s data'
+                     f'<span class="mp-tip" role="tooltip"><span class="mp-tip-body"><span class="mp-tip-name">How they link</span>'
+                     f'{links}<span class="mp-tip-line">From the game&#39;s ranked teammate lists.</span></span></span></span>')
+    foot = ""
+    if t["games"]:
+        lead = f" · usually leads {escape(t['lead'])}" if t.get("lead") else ""
+        foot = (f'<div class="mp-core-stat"><b>{t["games"]}</b><small>Showdown games together under the same '
+                f'rules{lead}</small></div>')
+    return (f'<div class="mp-trend mp-trio" style="{_vars(colors[0])}"><div class="mp-trio-sprites">{sprites}</div>'
+            f'<div class="mp-core-names"><div>{escape(names[0])}</div><div><span>+</span>{escape(names[1])}</div>'
+            f'<div><span>+</span>{escape(names[2])}</div></div><div class="mp-trio-chips">{"".join(chips)}</div>{foot}</div>')
+
+
+def _trios_section(format_id, type_map):
+    """Popular trios for a bring 3 format with trio data (Champions Ranked), or ''."""
+    from metamatch.engine import trios
+    from metamatch.engine.dex import dex_for_format
+    picks = trios.popular_trios(format_id, n=8)
+    if not picks:
+        return ""
+    dex = dex_for_format(format_id)
+    types = {n: ((dex.species(n) or {}).get("types", []) if dex else []) for t in picks for n in t["trio"]}
+    return (_sec("Bring 3", "Popular trios")
+            + f'<div class="mp-grid4">{"".join(_trio_card(t, types, type_map) for t in picks)}</div>')
+
+
+def _brings_section(format_id, type_map, n=10):
+    """How often the most common Pokemon get brought, and lead, once they're in the six: from Showdown games under
+    the same rules. '' without replays."""
+    from metamatch.engine import trios
+    from metamatch.engine.dex import dex_for_format
+    rates = trios.bring_rates(format_id)
+    if not rates:
+        return ""
+    dex = dex_for_format(format_id)
+    cards = []
+    for name, r in sorted(rates.items(), key=lambda kv: -kv[1]["teams"])[:n]:
+        color = _color((dex.species(name) or {}).get("types", []) if dex else [], type_map)
+        brought, lead = r["brought"] * 100, r["lead"] * 100
+        cards.append(
+            f'<div class="mp-bring" style="{_vars(color)}" title="On {r["teams"]} teams: brought in {brought:.0f}% '
+            f'of those games, led in {lead:.0f}%">'
+            f'<div class="mp-bring-top"><div class="mp-sprite" style="{_sprite_bg(name)}" role="img" '
+            f'aria-label="{escape(name)}"></div>'
+            f'<div class="mp-bring-big"><b>{brought:.0f}%</b><small>brought</small></div></div>'
+            f'<div class="mp-bring-name">{escape(name)}</div><div class="mp-bring-teams">on {r["teams"]} teams</div>'
+            f'<div class="mp-bring-bar"><span class="b" style="width:{brought:.0f}%"></span>'
+            f'<span class="l" style="width:{lead:.0f}%"></span></div>'
+            f'<div class="mp-bring-key"><span><i></i>Leads <b>{lead:.0f}%</b></span><span><i></i>Brought</span></div></div>')
+    return _sec("Team preview", "Who gets brought") + f'<div class="mp-brings">{"".join(cards)}</div>'
+
+
 @st.cache_data(show_spinner=False)
 def _extras(format_id, month):
     """Speed to beat (the month the stats files are from only), a year ago vs now, and weather on the ladder, with
     a hover card for every name in them."""
-    speed = meta_trends.speed_benchmarks(format_id) if month == meta_pulse.current_month() else []
-    year = meta_trends.year_compare(format_id, month)
-    weather = meta_trends.weather_watch(format_id, month)
+    speed = meta_trends.speed_benchmarks(format_id) if month == meta_pulse.current_edition(format_id) else []
+    # The game's ranked ladder has weekly ranks only: no year ago month or weather shares to compare
+    by_rank = meta_pulse.rank_only(format_id)
+    year = None if by_rank else meta_trends.year_compare(format_id, month)
+    weather = [] if by_rank else meta_trends.weather_watch(format_id, month)
     names = {r["name"] for r in speed} | {s[0] for w in weather for s in w["setters"] + w["partners"]}
     if year:
         names |= {r[0] for r in year["top_then"] + year["top_now"]} | {c["name"] for c in year["climbs"] + year["drops"]}
@@ -875,10 +1045,13 @@ def render(format_id, type_map, team_page=None):
     months = sorted(meta_pulse.load_history().get(format_id, {}), reverse=True)
     if not months:   # no usage history for this format: nothing to show, and no picker on its own
         return
-    # The newest month on record, even if the stats manifest lags behind the history file
-    latest = max(m for m in (meta_pulse.current_month(), months[0]) if m)
+    by_rank = meta_pulse.rank_only(format_id)
+    # The newest edition on record, even if the stats manifest lags behind the history file; the game's ranked ladder
+    # has weekly snapshots instead of months
+    latest = months[0] if by_rank else max(m for m in (meta_pulse.current_month(), months[0]) if m)
     fmt = config.format_info(format_id)
     rating = fmt["stats"].rsplit("-", 1)[-1]
+    period = "week" if by_rank else "month"
     # Title on the left; on the right one row of status chips and the month picker (the paper's edition), lined up
     # with the tagline, and one divider under both
     head_col, pick_col = st.columns([4.4, 4], vertical_alignment="bottom")
@@ -893,17 +1066,21 @@ def render(format_id, type_map, team_page=None):
                     '[class*="st-key-mf_month_"] input{font-weight:700 !important;font-size:0.85rem !important;'
                     'color:#dff9ff !important;background:transparent !important}'
                     '[class*="st-key-mf_month_"] svg{color:#00d4ff}</style>', width="content")
-            month = st.selectbox("Edition", months, format_func=meta_pulse.month_label, key=f"mf_month_{format_id}",
-                                 label_visibility="collapsed", width=170)
+            month = st.selectbox("Edition", months, format_func=lambda m: meta_pulse.edition_label(format_id, m),
+                                 key=f"mf_month_{format_id}", label_visibility="collapsed", width=170)
     cards, rows = _section(format_id, month)
     if not cards:
         return
     # How many battles the month rests on (known for the month the stats files are from); a small one is flagged
-    count = meta_pulse.battles(format_id) if month == meta_pulse.current_month() else None
+    count = meta_pulse.battles(format_id) if month == meta_pulse.current_month() and not by_rank else None
     # The month itself is in the picker beside them, so the chips don't repeat it
     chips = ['<span class="mp-chip"><span class="mp-live"></span><b>Live</b></span>'] if month == latest else []
-    chips.append(f'<span class="mp-chip" title="Stats from players rated {rating} and up on the Showdown ladder">'
-                 f'<b>{rating}+</b> Elo</span>')
+    if by_rank:
+        chips.append('<span class="mp-chip" title="From the game&#39;s own ranked Battle Data, which ranks Pokémon '
+                     'without usage shares"><b>In-game</b> ranked</span>')
+    else:
+        chips.append(f'<span class="mp-chip" title="Stats from players rated {rating} and up on the Showdown ladder">'
+                     f'<b>{rating}+</b> Elo</span>')
     if count:
         chips.append(f'<span class="mp-chip"><b>{count:,}</b> battles</span>')
         if count < meta_pulse.SMALL_SAMPLE:
@@ -925,16 +1102,26 @@ def render(format_id, type_map, team_page=None):
     chip_slot.html(CSS + style + f'<div class="mp-chips">{"".join(chips)}</div>', width="content")
     with head_col:
         st.html(CSS + style + f'<div class="mp-head mp-nl" style="margin-bottom:0;padding-bottom:0"><div><div class="mp-kicker">'
-                f'{"This month on the ladder" if month == latest else "Past month"}</div>'
+                f'{f"This {period} on the ladder" if month == latest else f"Past {period}"}</div>'
                 f'<div class="mp-titlerow"><div class="mp-title">MetaFlash</div><span class="mp-fmt">{escape(shown)}</span></div>'
-                f'<div class="mp-tag">The ladder&#39;s biggest stories {"this" if month == latest else "that"} month.</div></div></div>')
+                f'<div class="mp-tag">The ladder&#39;s biggest stories {"this" if month == latest else "that"} {period}.</div></div></div>')
     st.html(style + '<div class="mp-rule"></div>')
     lead = meta_pulse.featured_index(cards)
     stories = [c for i, c in enumerate(cards) if i != lead][:6]
     label = fmt["label"]
-    mag = f'<div class="mp-mag" style="margin-top:16px">{_feature(cards[lead], type_map, label)}{_board(rows, type_map, label)}</div>'
+    mag = (f'<div class="mp-mag" style="margin-top:16px">{_feature(cards[lead], type_map, label, format_id)}'
+           f'{_board(rows, type_map, label)}</div>')
     grid = f'<div class="mp-stories">{"".join(_card(c, type_map, label) for c in stories)}</div>'
-    st.html(CSS + mag + grid + _trend_sections(_trends(format_id, month), format_id, month, type_map, _extras(format_id, month)))
+    credit = ""
+    if config.source(format_id) == "ingame":
+        from metamatch.ingame import ATTRIBUTION, SITE_URL
+        # The source asks for credit; the app and the data are both unofficial
+        credit = (f'<div class="mp-credit">{escape(ATTRIBUTION)} · <a href="{SITE_URL}" target="_blank" rel="noopener">'
+                  'championsbattledata.com</a>. Unofficial, not affiliated with The Pokémon Company.</div>')
+    trio_html = (_trios_section(format_id, type_map) + _brings_section(format_id, type_map)
+                 if by_rank and month == latest else "")
+    st.html(CSS + mag + grid + trio_html
+            + _trend_sections(_trends(format_id, month), format_id, month, type_map, _extras(format_id, month)) + credit)
     from metamatch import storage
     if storage.enabled() and month == latest:
         _teams_section(format_id, month, team_page)

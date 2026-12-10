@@ -7,7 +7,7 @@ already knows (a revealed item, ability or move) overrides the prior.
 """
 from metamatch import config
 from metamatch.auditor import load_all_ratings, load_chaos_data
-from metamatch.engine.dex import dex_for_format, to_id
+from metamatch.engine.dex import BATTLE_ONLY, dex_for_format, to_id
 from metamatch.utils import calculate_speed
 
 STATS = ["hp", "atk", "def", "spa", "spd", "spe"]
@@ -23,7 +23,7 @@ NATURE_EFFECT = {"Lonely": ("atk", "def"), "Brave": ("atk", "spe"), "Adamant": (
                  "Calm": ("spd", "atk"), "Gentle": ("spd", "def"), "Sassy": ("spd", "spe"), "Careful": ("spd", "spa")}
 BOOST_ABILITIES = {"protosynthesis", "quarkdrive"}
 CHOICE_ITEMS = {"choiceband", "choicespecs", "choicescarf"}
-CHOICE_STATUS_OK = {"trick", "switcheroo"}
+CHOICE_STATUS_OK = {"trick", "switcheroo", "transform"}   # Choice Scarf Ditto runs only Transform
 
 
 def speed_is_best_stat(base, nature, evs, game):
@@ -72,8 +72,28 @@ def chaos_entry(name, format_id, rare=True):
         for key, entry in data.items():
             if to_id(key) == target:
                 return key, entry
+    if name in BATTLE_ONLY:
+        return chaos_entry(BATTLE_ONLY[name], format_id, rare)
     twin = _stats_twin(name, format_id)
-    return chaos_entry(twin, format_id, rare) if twin else (None, None)
+    if twin:
+        return chaos_entry(twin, format_id, rare)
+    mega = _listed_mega(name, format_id)
+    return chaos_entry(mega, format_id, rare) if mega else (None, None)
+
+
+def _listed_mega(name, format_id):
+    """The most used Mega of a species the format only lists as a Mega: team preview shows Golisopod, the game's
+    ranked data only has Golisopod-Mega. None when the name is itself a forme or nothing matches."""
+    dex = dex_for_format(format_id)
+    if not dex or "-Mega" in (name or ""):
+        return None
+    species = dex.species(name)
+    if not species:
+        return None
+    base = species.get("baseSpecies") or species["name"]
+    data = load_chaos_data(format_id) or {}
+    megas = [k for k in data if "-Mega" in k and (dex.species(k) or {}).get("baseSpecies") == base]
+    return max(megas, key=lambda k: data[k].get("usage", 0)) if megas else None
 
 
 def _stats_twin(name, format_id):
@@ -166,7 +186,8 @@ def likely_set(name, format_id, known=None):
     move_list = [(m, 1.0) for m in known.get("moves", [])]
     known_ids = {to_id(m) for m in known.get("moves", [])}
     # Items and moves come from separate ladder shares, so the top four moves can include a status move a Choice
-    # item locks out (Choice Specs Dragapult with Will-O-Wisp); a Choice set keeps only attacks, Trick and Switcheroo
+    # item locks out (Choice Specs Dragapult with Will-O-Wisp); a Choice set keeps only attacks, Trick, Switcheroo and
+    # Transform
     item_id = to_id(item or "")
     allowed_status = CHOICE_STATUS_OK if item_id in CHOICE_ITEMS else set() if item_id == "assaultvest" else None
     for slug, share in moves:
@@ -180,6 +201,9 @@ def likely_set(name, format_id, known=None):
                 and to_id(display) not in allowed_status):
             continue
         move_list.append((display, share))
+    if not move_list:
+        # Every move on record is one the item blocks: keep the most used anyway rather than a set with none
+        move_list = [(name, share) for slug, share in moves[:4] if (name := dex.move_name(slug))]
 
     return {
         "name": key,

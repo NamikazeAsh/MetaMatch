@@ -112,10 +112,27 @@ def checks_and_counters(name, format_id, members):
 def top_threats(format_id, exclude=(), n=12, min_usage=0.01):
     """(name, usage share) for the most used Pokemon in the format that have usage data, minus `exclude`."""
     data = load_chaos_data(format_id) or {}
-    skip = {to_id(x) for x in exclude}
+    skip = {to_id(x) for x in exclude if x}
+    if any("rank" in e for e in data.values()):
+        return _top_by_rank(data, skip, n)
     ranked = sorted(data.items(), key=lambda kv: kv[1].get("usage", 0), reverse=True)
     return [(name, e.get("usage", 0)) for name, e in ranked
             if to_id(name) not in skip and e.get("usage", 0) >= min_usage][:n]
+
+
+def _top_by_rank(data, skip, n):
+    """The game's own order for a rank format: one forme per ranked Pokemon (the one most of its sets use), so a
+    species split into a base and a Mega keeps its place. A rank whose forme the team already has is skipped."""
+    best = {}
+    for name, e in data.items():
+        r = e.get("rank")
+        if r is None:
+            continue
+        if to_id(name) in skip:
+            best[r] = None
+        elif r not in best or best[r] is not None and e.get("usage", 0) > best[r][1]:
+            best[r] = (name, e.get("usage", 0))
+    return [best[r] for r in sorted(best) if best[r]][:n]
 
 
 def member_names(team):

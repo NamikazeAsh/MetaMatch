@@ -116,12 +116,15 @@ def similarity(mine, theirs, format_id):
     return got / total if total else 0.0
 
 
-def neighbors(team_names, format_id, k=20, min_shared=MIN_SHARED):
+def neighbors(team_names, format_id, k=20, min_shared=MIN_SHARED, keys=None):
     """The k real ladder teams closest to yours, best first: {team (their six), shared, missing (yours they don't
-    run), extra (theirs you don't), similarity, rating, time, games, replays (newest ids)}."""
+    run), extra (theirs you don't), similarity, rating, time, games, replays (newest ids)}. `keys` limits the search
+    to those corpus teams (team_style uses it to search only rain teams, say)."""
     mine = frozenset(base(n) for n in team_names if n)
     out = []
     for key, t in corpus(format_id).items():
+        if keys is not None and key not in keys:
+            continue
         shared = mine & key
         if len(shared) < min_shared:
             continue
@@ -147,12 +150,12 @@ def substitutions(team_names, near):
     return out
 
 
-def reorder(core, format_id, partners, k=20):
+def reorder(core, format_id, partners, k=20, keys=None):
     """Quick Match's partner cards (completer.core_partners, best first) reordered by fusing their order with what
     the closest real teams run (reciprocal rank fusion, k=10). On held out ladder teams with one member hidden
     (bench/recommender/neighbors.py, 2026 11 27) this put the hidden member in the top 5 more often than the pairing
     order alone: OU 34% to 38%, Champions OU 25% to 27%, National Dex 16% to 17% (paired tests, p 0.05 or less)."""
-    near = neighbors(core, format_id, k=k, min_shared=min(MIN_SHARED, max(1, len(core))))
+    near = neighbors(core, format_id, k=k, min_shared=min(MIN_SHARED, max(1, len(core))), keys=keys)
     if not near:
         return partners
     by_teams = [x for x, _, _ in additions(core, near, limit=30)]

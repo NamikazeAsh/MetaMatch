@@ -13,16 +13,16 @@ Ability: Good as Gold
 
 class TestLooksLikeNames(unittest.TestCase):
     def test_names_and_free_text(self):
-        self.assertTrue(team_fill.looks_like_names("gholdengo, great tusk, kingambit"))
-        self.assertTrue(team_fill.looks_like_names("a team with dragapult and ting lu"))
-        self.assertTrue(team_fill.looks_like_names("Gholdengo"))
+        self.assertTrue(team_fill.looks_like_request("gholdengo, great tusk, kingambit"))
+        self.assertTrue(team_fill.looks_like_request("a team with dragapult and ting lu"))
+        self.assertTrue(team_fill.looks_like_request("Gholdengo"))
 
     def test_pastes_links_and_nothing(self):
-        self.assertFalse(team_fill.looks_like_names(PASTE))
-        self.assertFalse(team_fill.looks_like_names("Gholdengo @ Choice Scarf"))
-        self.assertFalse(team_fill.looks_like_names("https://pokepast.es/abc123"))
-        self.assertFalse(team_fill.looks_like_names("   "))
-        self.assertFalse(team_fill.looks_like_names("hello there"))
+        self.assertFalse(team_fill.looks_like_request(PASTE))
+        self.assertFalse(team_fill.looks_like_request("Gholdengo @ Choice Scarf"))
+        self.assertFalse(team_fill.looks_like_request("https://pokepast.es/abc123"))
+        self.assertFalse(team_fill.looks_like_request("   "))
+        self.assertFalse(team_fill.looks_like_request("hello there"))
 
 
 @unittest.skipUnless(load_chaos_data("gen9ou") and load_chaos_data("gen9natdex"), "needs this month's stats")
@@ -75,3 +75,18 @@ class TestFill(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMegaAndMoves(unittest.TestCase):
+    @unittest.skipUnless(load_chaos_data("championsranked"), "needs ranked data")
+    def test_held_stone_counts_as_the_mega(self):
+        from metamatch.engine import team_fill
+        team, _ = team_fill.fill(["Greninja-Bond"], "championsranked")
+        self.assertEqual(sum(team_fill._mega(n, "championsranked") for n in team), 1)
+
+    @unittest.skipUnless(load_chaos_data("gen9ou"), "needs usage stats")
+    def test_choice_scarf_ditto_keeps_transform(self):
+        from metamatch.engine.sets import likely_set
+        s = likely_set("Ditto", "gen9ou")
+        if s:
+            self.assertIn("Transform", [m for m, _ in s["moves"]])

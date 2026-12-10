@@ -7,6 +7,7 @@ from html import escape
 import streamlit as st
 
 from metamatch import config
+from metamatch.usage_text import pair_phrase, ranked, usage_label
 from metamatch.engine import move_search
 from metamatch.sprites import get_sprite, get_type_icon
 
@@ -134,7 +135,8 @@ def _strip(moves, type_map):
 
 def _bars(r):
     return '<div class="ms-bars">' + "".join(
-        f'<div><div class="ms-bar-row"><span>{escape(m)}</span><b>{v * 100:.0f}%</b></div>'
+        f'<div><div class="ms-bar-row"><span>{escape(m)}</span>'
+        f'<b>{"not in top 10" if not v and r.get("top_only") else f"{v * 100:.0f}%"}</b></div>'
         f'<div class="ms-bar"><i class="{"" if v >= move_search.MIN_SHARE else "off"}" style="width:{min(v * 100, 100):.0f}%"></i></div></div>'
         for m, v in r["shares"].items()) + "</div>"
 
@@ -156,14 +158,14 @@ def _evidence(r, n_moves):
     return _bars(r) + f'<div class="ms-note">Doesn&#39;t run <b>{escape(r["missing"])}</b>.{learn}</div>'
 
 
-def _card(r, n_moves, dex, type_map):
+def _card(r, n_moves, dex, type_map, format_id=None):
     from metamatch.tabs.tab_banner import _type_icon
     types = ((dex.species(r["name"]) if dex else None) or {}).get("types") or []
     icons = "".join(_type_icon(t, type_map, small=True) for t in types)
     return (f'<div class="ms-card" style="{_vars(r["name"], dex, type_map)}"><div class="ms-top">'
             f'<img src="{escape(get_sprite(r["name"]) or "")}" alt=""><div style="min-width:0">'
             f'<div class="ms-name">{escape(r["name"])}</div>'
-            f'<div class="ms-row">{icons}<span class="ms-use">{r["usage"] * 100:.1f}% usage</span></div></div></div>'
+            f'<div class="ms-row">{icons}<span class="ms-use">{escape(usage_label(format_id, r["name"], r["usage"] * 100))}{"" if ranked(format_id) else " usage"}</span></div></div></div>'
             f'{_evidence(r, n_moves)}</div>')
 
 
@@ -172,7 +174,7 @@ def _grid(results, format_id, n_moves, dex, type_map, team):
         cols = st.columns(3)
         for col, r in zip(cols, results[i:i + 3]):
             with col:
-                st.html(_card(r, n_moves, dex, type_map))
+                st.html(_card(r, n_moves, dex, type_map, format_id))
                 on_team = r["name"] in team
                 st.button("On your team" if on_team else "Add to team", key=f"ms_add_{format_id}_{r['name']}",
                           icon=":material/check:" if on_team else ":material/add:", width="stretch",

@@ -32,6 +32,12 @@ HEADERS = {"User-Agent": "MetaMatch ladder team sampler (one request per second)
 # games to filter on rating; the others keep every recent game.
 FORMATS = {"gen9ou": ("gen9ou", 1500), "gen9uu": ("gen9uu", 0), "gen9natdex": ("gen9nationaldex", 0),
            "gen9championsou": ("gen9championsou", 0), "gen9championsuu": ("gen9championsuu", 0)}
+# Champions Ranked (the game's own ladder) has no replays of its own; Showdown's Battle Stadium Singles ladder plays the
+# same rules (bring 3 of 6), named per regulation in config ("replays"), so its games stand in for teams and brought trios
+from metamatch import config  # noqa: E402
+for _fid, _fmt in config.FORMATS.items():
+    if _fmt.get("replays"):
+        FORMATS[_fid] = (_fmt["replays"], 0)
 
 
 def _get(url, delay):
@@ -132,16 +138,18 @@ def records(data):
         if len(team) < 3:
             continue
         lead = next((_name(m.species) for m in battle.mons[side].values() if m.first_turn == 0), None)
+        # Bring 3 of 6: the ones that came in, in the order they first did (all three when every one was sent out)
+        brought = [_name(m.species) for m in sorted(battle.mons[side].values(), key=lambda m: m.first_turn)]
         kos = [[f["turn"], _name(battle.name(f["by"])), _name(f["species"])] for f in battle.faints
                if f.get("by") and f["by"][:2] == side and f["side"] != side and f["cause"] in ("move", "indirect")]
         players = data.get("players") or []
         out.append({"id": data["id"], "side": side, "rating": data.get("rating") or 0,
-                    "time": data.get("uploadtime") or 0, "team": team, "lead": lead, "kos": kos,
+                    "time": data.get("uploadtime") or 0, "team": team, "lead": lead, "kos": kos, "brought": brought,
                     "_player": players[0 if side == "p1" else 1] if len(players) == 2 else None})
     return out
 
 
-def build(formats, cap, per_player):
+def build(formats, cap, per_player, keep_days=90):
     """Write ladder_teams.json from every cached replay, newest first: at most `per_player` records from any one
     player, one per distinct team of theirs, and `cap` records per format. Player names are not written, only a short one way tag per player."""
     corpus = {}
@@ -166,6 +174,22 @@ def build(formats, cap, per_player):
             kept.append(r)
         corpus[format_id] = kept[:cap]
         print(f"  {format_id}: {len(corpus[format_id])} teams from {len(per)} players")
+    # Merge into what's there: a crawl of one format (the weekly Champions Ranked run, with no other replays cached)
+    # must not drop the others
+    try:
+        old = json.loads(OUT.read_text(encoding="utf-8")).get("formats") or {}
+    except (OSError, ValueError):
+        old = {}
+    # A format crawled again keeps its earlier games too (CI has no replay cache, so each weekly run only sees the
+    # last two weeks): newest first, one record per game side, within `keep_days` and `cap`
+    cutoff = time.time() - keep_days * 86400
+    for f, rows in corpus.items():
+        have = {(r["id"], r.get("side")) for r in rows}
+        earlier = [r for r in old.get(f, []) if (r["id"], r.get("side")) not in have and r.get("time", 0) >= cutoff]
+        corpus[f] = sorted(rows + earlier, key=lambda r: -r["time"])[:cap]
+        if earlier:
+            print(f"  {f}: kept {len(corpus[f]) - len(rows)} earlier records, {len(corpus[f])} in all")
+    corpus = {**old, **{f: rows for f, rows in corpus.items() if rows or f not in old}}
     OUT.write_text(json.dumps({"source": "Pokemon Showdown public replays (facts only, linked by id)",
                                "built": time.strftime("%Y-%m-%d"), "formats": corpus}, separators=(",", ":")) + "\n",
                    encoding="utf-8")
@@ -180,6 +204,7 @@ def main():
     ap.add_argument("--days", type=int, default=60, help="stop paging past this many days back")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
     ap.add_argument("--cap", type=int, default=5000, help="team records per format in the JSON")
+    ap.add_argument("--keep-days", type=int, default=90, help="keep earlier records this many days old")
     ap.add_argument("--build-only", action="store_true")
     args = ap.parse_args()
     formats = [f for f in args.formats.split(",") if f in FORMATS]
@@ -187,7 +212,11 @@ def main():
         for format_id in formats:
             print(f"crawling {format_id}")
             crawl(format_id, args.teams, args.days, args.delay, args.per_player)
-    build(formats, args.cap, args.per_player)
+    build(formats, args.cap, args.per_player, args.keep_days)
+    if not args.build_only and not all(any((CACHE / f).glob("*.json")) for f in formats):
+        # Nothing at all for a format usually means its Showdown id changed (a new regulation): fail loudly
+        print("no replays found for: " + ", ".join(f for f in formats if not any((CACHE / f).glob("*.json"))))
+        sys.exit(1)
 
 
 if __name__ == "__main__":

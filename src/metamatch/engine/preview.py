@@ -48,10 +48,12 @@ def preview(team, sets, format_id):
     return [r for r in (row_for_set(team, s, format_id) for s in sets) if r]
 
 
-def bring_three(rows, members, k=3):
+def bring_three(rows, members, k=3, likely=None):
     """
     Trios of `members` ranked by the worst case over every trio the opponent could bring: how many of their
     three have at least one answer among yours. Ties go to the higher average, then to more total wins.
+    `likely`: {their trio (frozenset of names): weight} from trios.likely_brought; ties on the worst case then go to
+    the trio that answers more of what they're likely to bring, before the plain average.
     Returns [(trio, worst, average)] best first.
     """
     if len(members) < k or len(rows) < k:
@@ -62,9 +64,16 @@ def bring_three(rows, members, k=3):
     for trio in combinations(members, k):
         covered = set().union(*(beats[m] for m in trio))
         counts = [sum(t in covered for t in their) for their in theirs]
-        ranked.append((trio, min(counts), sum(counts) / len(counts), sum(len(beats[m]) for m in trio)))
-    ranked.sort(key=lambda x: (x[1], x[2], x[3]), reverse=True)
-    return [(trio, worst, avg) for trio, worst, avg, _ in ranked]
+        expected = (sum(w * sum(t in covered for t in their) for their, w in likely.items()) if likely else 0.0)
+        ranked.append((trio, min(counts), sum(counts) / len(counts), sum(len(beats[m]) for m in trio), expected))
+    ranked.sort(key=lambda x: (x[1], x[4], x[2], x[3]), reverse=True)
+    return [(trio, worst, avg) for trio, worst, avg, _, _ in ranked]
+
+
+def answered(rows, trio, their):
+    """How many of `their` three have at least one answer in `trio`."""
+    covered = {r.name for r in rows for m in trio if r.cells.get(m) and r.cells[m].verdict == "win"}
+    return sum(t in covered for t in their)
 
 
 def is_bring_three(format_id):

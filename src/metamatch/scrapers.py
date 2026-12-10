@@ -120,7 +120,7 @@ def refresh_derived():
     Returns the number of Pokemon written to topPoke.json.
     """
     names_by_game = {}
-    for fmt in config.FORMATS.values():
+    for fmt in config.smogon_formats().values():
         names = parse_smogon_usage(config.STATS_DIR / (fmt["stats"] + ".txt"), top_n=1000)
         ordered = names_by_game.setdefault(fmt["game"], [])
         ordered.extend(n for n in names if n not in ordered)

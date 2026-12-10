@@ -14,6 +14,7 @@ from metamatch.engine.guide import _mult
 from metamatch.engine.packet import Fact, join, mon
 from metamatch.engine.sets import chaos_entry, likely_set
 from metamatch.engine.solvers import ORDINALS, Verdict, _user_name
+from metamatch.usage_text import rank_phrase, ranked
 
 FIELDS = {"item": "Items", "move": "Moves", "ability": "Abilities"}
 SPECIAL_ITEMS = {"choicespecs": "special", "choiceband": "physical", "wiseglasses": "special", "muscleband": "physical"}
@@ -326,7 +327,8 @@ def solve_teammate(plan, dex, game):
             why.append(f"adds a role your team lacks: {join(r.lower() for r in c.roles)}")
         if c.best_pair and c.best_pair[1] and c.best_pair[1] > 1.2:
             why.append(f"is often paired with {c.best_pair[0]} on the ladder")
-        text = f"{c.name}, used on {c.usage:g}% of ladder teams" + (", " + "; ".join(why) if why else "") + "."
+        used = rank_phrase(plan.format_id, c.name) if ranked(plan.format_id) else f"used on {c.usage:g}% of ladder teams"
+        text = f"{c.name}, {used}" + (", " + "; ".join(why) if why else "") + "."
         typed.append(Fact("role", text, {"pick": c.name, "covers": c.covers, "roles": c.roles}, role="why" if i < 2 else "context"))
     slot = f" for the slot your {_user_name(replacing)} would leave" if replacing else ""
     said = f"The best new teammates{slot} are {join(c.name for c in picks)}."

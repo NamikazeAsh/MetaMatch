@@ -29,6 +29,16 @@ BRING_STYLE = """
 .pv-bring .big { font-weight: 800; font-size: 1.3rem; color: #e6edf7; }
 .pv-bring .sub { color: #9fb0cc; margin-top: 4px; }
 .pv-alt { color: #9fb0cc; font-size: .88rem; margin-top: 8px; }
+.pv-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; align-items: stretch; }
+.pv-them { background: rgba(248,113,113,.06); border: 1px solid rgba(248,113,113,.32); border-radius: 14px; padding: 16px 18px; }
+.pv-them .sub { color: #fca5a5; }
+.pv-lk + .pv-lk { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(248,113,113,.22); }
+.pv-lk-k { font: 800 .66rem system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #f87171; margin-top: 6px; }
+.pv-them .pv-trio img { width: 60px; height: 60px; }
+.pv-them .pv-trio { flex-wrap: nowrap; gap: 10px; }
+.pv-them .pv-trio div { min-width: 0; font-size: .82rem; text-align: center; }
+@media (max-width: 760px) { .pv-duo { grid-template-columns: minmax(0, 1fr); }
+  .pv-them .pv-trio img { width: 50px; height: 50px; } .pv-them .pv-trio div { font-size: .74rem; } }
 </style>
 """
 
@@ -124,7 +134,7 @@ def _random_mine(format_id, theirs=()):
     """'Random team' on your side: a real ladder team, each member on its usual set, as a Showdown paste."""
     from metamatch.engine import builder
     names = _random_team(format_id, theirs)
-    paste = builder.team_paste([builder.member_set(n, format_id) for n in names], format_id)
+    paste = builder.team_paste(builder.team_sets([(n, None) for n in names], format_id), format_id)
     if paste:
         st.session_state["pv_mine"] = paste
 
@@ -146,6 +156,41 @@ def _random_both(format_id, has_team, mine_names):
         _random_mine(format_id)
         mine_names = _names_in(st.session_state.get("pv_mine"))
     _random_theirs(format_id, mine_names)
+
+
+def _trio_sprites(trio):
+    return "".join(f'<div><img src="{escape(get_sprite(m) or "")}" alt="">{escape(m)}</div>' for m in trio)
+
+
+def _likely(format_id, names):
+    """[(trio, weight, reason)] for the opponent's most likely three, when the format has trio data (Champions
+    Ranked: cores from the game's teammate lists, and Showdown games under the same rules)."""
+    from metamatch.engine import trios
+    if not trios.ingame_cores(format_id, n=1):
+        return []
+    counts, _ = trios.replay_trios(format_id)
+    _, lists = trios._lists(format_id)
+    ranks = trios._ranks(format_id)
+    out = []
+    for trio, w in trios.likely_brought(names, format_id, n=20):
+        key = frozenset(trios._species(x, format_id) for x in trio)
+        core, _ = trios.core_strength(tuple(key), lists, ranks)
+        games = counts.get(key, 0)
+        bits = (["a core in the game&#39;s teammate data"] if core else []) + (
+            [f"brought together in {games} Showdown game{'s' if games != 1 else ''} under the same rules"] if games else [])
+        out.append((trio, w, ", ".join(bits) or "their most used three"))
+    return out
+
+
+def _likely_panel(likely):
+    """Their two most likely trios, from team preview."""
+    rows = "".join(
+        f'<div class="pv-lk"><div class="pv-lk-k">{"Most likely" if i == 0 else "Or"}</div>'
+        f'<div class="pv-trio">{_trio_sprites(trio)}</div><div class="pv-alt">{reason[0].upper() + reason[1:]}.</div></div>'
+        for i, (trio, _, reason) in enumerate(likely[:2]))
+    return (f'<div class="pv-them"><div class="sub">Their likely three</div>{rows}'
+            '<div class="pv-alt">A guess from their six, so check team preview: on past games it names the three they '
+            'bring in its top three about a third of the time.</div></div>')
 
 
 def _vs_banner(mine, theirs):
@@ -226,16 +271,24 @@ def render(team=None, sample_team=None):
     st.caption("Hover a cell to see how it plays out.")
 
     if pv.is_bring_three(format_id):
-        picks = pv.bring_three(rows, members)
+        likely = _likely(format_id, [r["name"] for r in data])
+        picks = pv.bring_three(rows, members, likely={frozenset(t): w for t, w, _ in likely} if likely else None)
         if picks:
             trio, worst, avg = picks[0]
             alts = ", ".join(" / ".join(t) for t, _, _ in picks[1:3])
-            sprites = "".join(f'<div><img src="{escape(get_sprite(m) or "")}" alt="">{escape(m)}</div>' for m in trio)
-            st.markdown(BRING_STYLE + f'<div class="pv-bring"><div class="sub">Bring these three</div>'
-                        f'<div class="pv-trio">{sprites}</div>'
-                        f'<div class="sub">Whatever three they bring, at least {worst} of them have an answer here '
-                        f'(checked against all {math.comb(len(rows), 3)} trios they could pick).</div>'
-                        + (f'<div class="pv-alt">Close alternatives: {escape(alts)}</div>' if alts else "") + "</div>",
+            against = ""
+            if likely:
+                top = likely[0][0]
+                n = pv.answered(rows, trio, top)
+                against = (f'<div class="sub">Against their likely three ({escape(", ".join(top))}), '
+                           f'{"all 3" if n == 3 else f"{n} of 3"} have an answer here.</div>')
+            bring = (f'<div class="pv-bring"><div class="sub">Bring these three</div>'
+                     f'<div class="pv-trio">{_trio_sprites(trio)}</div>'
+                     f'<div class="sub">Whatever three they bring, at least {worst} of them have an answer here '
+                     f'(checked against all {math.comb(len(rows), 3)} trios they could pick).</div>{against}'
+                     + (f'<div class="pv-alt">Close alternatives: {escape(alts)}</div>' if alts else "") + "</div>")
+            panel = _likely_panel(likely) if likely else ""
+            st.markdown(BRING_STYLE + (f'<div class="pv-duo">{panel}{bring}</div>' if panel else bring),
                         unsafe_allow_html=True)
 
     names = [r["name"] for r in data]

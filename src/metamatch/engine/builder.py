@@ -70,9 +70,33 @@ def _from_smogon(name, format_id, info):
             "moves": ranked[:4], "tera": _first(teras)}
 
 
-def member_set(name, format_id, smogon=None):
+def _free_item(name, format_id, taken):
+    """The most common item on the Pokemon's ladder sets that the team doesn't already hold, or None."""
+    from metamatch.engine.sets import chaos_entry
+    _, entry = chaos_entry(name, format_id)
+    dex = dex_for_format(format_id)
+    for slug, _ in sorted(((entry or {}).get("Items") or {}).items(), key=lambda kv: -kv[1]):
+        display = (dex.item_name(slug) if dex else None) or slug
+        if to_id(display) not in taken and to_id(display) != "nothing":
+            return display
+    return None
+
+
+def member_set(name, format_id, smogon=None, taken_items=()):
     """{species, item, ability, nature, evs, moves, tera} for one member, or None with no data. `smogon` is a
-    Strategy Dex set ({moves, item, ability, nature, teratypes}) to use instead of the ladder's most common set."""
+    Strategy Dex set ({moves, item, ability, nature, teratypes}) to use instead of the ladder's most common set.
+    `taken_items`: items the team already holds; under an item clause (the game's own ranked rules) the member takes
+    its next most common item instead, its moves re-picked for it, and `item_swapped_from` says what it gave up."""
+    taken = {to_id(i) for i in taken_items if i}
+    if config.item_clause(format_id) and taken and not smogon:
+        usual = likely_set(name, format_id)
+        if usual and to_id(usual.get("item") or "") in taken:
+            alt = _free_item(name, format_id, taken)
+            ladder = likely_set(name, format_id, known={"item": alt}) if alt else usual
+            s = member_set(name, format_id)
+            if s and alt:
+                s.update(item=alt, moves=[m for m, _ in ladder["moves"]], item_swapped_from=usual["item"])
+            return s
     ladder = likely_set(name, format_id)
     if smogon:
         s = _from_smogon(name, format_id, smogon)
@@ -88,6 +112,18 @@ def member_set(name, format_id, smogon=None):
     if not config.has_tera(format_id):
         s["tera"] = None
     return {"species": paste_species(name), **s}
+
+
+def team_sets(members, format_id):
+    """Sets for a team in order, [(name, smogon set or None)] in, keeping the item clause where the format has one:
+    a later member whose usual item is taken holds its next most common one."""
+    out, taken = [], []
+    for name, smogon in members:
+        s = member_set(name, format_id, smogon, taken_items=taken)
+        out.append(s)
+        if s and s.get("item"):
+            taken.append(s["item"])
+    return out
 
 
 def team_paste(sets, format_id):

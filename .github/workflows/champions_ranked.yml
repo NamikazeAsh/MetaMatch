@@ -1,0 +1,53 @@
+name: Weekly Champions Ranked Update
+
+on:
+  schedule:
+    # The game's ranked Battle Data is published daily; MetaMatch keeps one snapshot a week
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+jobs:
+  update-ranked:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout Repo
+      uses: actions/checkout@v5
+
+    - name: Set up Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: '3.10'
+
+    - name: Set up Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install Dependencies
+      run: |
+        pip install requests
+        npm ci --prefix src/metamatch/engine
+
+    - name: Run Update Script
+      run: python scripts/update_champions_ranked.py
+
+    - name: Crawl Showdown games under the same rules
+      # Real teams and brought trios for Champions Ranked from Showdown's Battle Stadium Singles replays (one
+      # request a second); merged into ladder_teams.json, earlier weeks kept, other formats untouched
+      run: python scripts/fetch_ladder_teams.py --formats championsranked --days 10 --teams 3000
+
+    - name: Commit and Push if Changed
+      run: |
+        git config user.name "MetaMatch Bot"
+        git config user.email "bot@metamatch.ai"
+        # data/stats/ is gitignored, so force add this format's two snapshots
+        git add -f data/stats/championsranked.json
+        git add -f data/stats/championsranked-prev.json 2>/dev/null || true
+        git add data/json/usage_history.json data/json/ladder_teams.json data/json/dex_champions.json data/json/champions_additions.json data/json/ingame_curves.json
+        git commit -m "Update Champions Ranked data [skip ci]" || exit 0
+        # The monthly Smogon update also writes usage_history.json
+        git pull --rebase
+        git push

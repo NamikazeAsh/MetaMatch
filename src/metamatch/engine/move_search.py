@@ -59,6 +59,7 @@ def search(moves, format_id, strat_data=None):
     ids = [to_id(m) for m in picked]
     label = config.format_info(format_id)["label"]
     out, near = [], []
+    top_only = config.source(format_id) == "ingame"  # the game lists each Pokemon's top 10 moves only
     for name, entry in _pool(format_id).items():
         share = _shares(entry)
         on = {m: share.get(i, 0.0) for m, i in zip(picked, ids)}
@@ -66,7 +67,7 @@ def search(moves, format_id, strat_data=None):
                 if set(ids) <= {to_id(x) for x in
                                 ((strat_data or {}).get(paste_species(name), {}).get("sets", {}).get(s, {}).get("moves") or [])}]
         result = {"name": name, "usage": entry.get("usage", 0), "sets": sets, "shares": on,
-                  "together": together(on.values())}
+                  "together": together(on.values()), "top_only": top_only}
         if sets:
             out.append({**result, "tier": "smogon"})
         elif all(v >= MIN_SHARE for v in on.values()):

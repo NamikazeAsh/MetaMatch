@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 from metamatch import config
+from metamatch.usage_text import share_phrase
 from metamatch.engine import speed_board as sb
 from metamatch.sprites import get_sprite
 from metamatch.ui import section_header
@@ -41,7 +42,7 @@ def _spreads(m, spe):
     return "\n".join(f"{label} ({share * 100:.0f}%)" for label, share in m.get("spreads", {}).get(spe, []))
 
 
-def _chart(mine, meta, colors, test=None):
+def _chart(mine, meta, colors, test=None, format_id=None):
     """Dots per spread (bigger = more common, amber = Choice Scarf), your team in type colours with a speed
     line each, so everything left of a line is a spread that member outspeeds."""
     points = []
@@ -49,12 +50,12 @@ def _chart(mine, meta, colors, test=None):
         for spe, share in m["speeds"]:
             if share >= MIN_SHARE:
                 points.append({"Pokemon": m["name"], "Speed": spe, "Share": round(share * 100, 1), "Kind": "Ladder spread",
-                               "Note": f"{share * 100:.0f}% of {m['name']} sets", "Usage": f"on {m['usage']:g}% of teams",
+                               "Note": f"{share * 100:.0f}% of {m['name']} sets", "Usage": share_phrase(format_id, m["name"], m["usage"]),
                                "Spreads": _spreads(m, spe), "Color": "#7d879b"})
         if m["scarf"] >= 0.05 and m["speeds"]:
             points.append({"Pokemon": m["name"], "Speed": int(m["speeds"][0][0] * 1.5), "Share": round(m["scarf"] * 100, 1),
                            "Kind": "With Choice Scarf", "Note": f"{m['scarf'] * 100:.0f}% hold Choice Scarf",
-                           "Usage": f"on {m['usage']:g}% of teams", "Spreads": _spreads(m, m["speeds"][0][0]),
+                           "Usage": share_phrase(format_id, m["name"], m["usage"]), "Spreads": _spreads(m, m["speeds"][0][0]),
                            "Color": "#f5b13d"})
     for name, spe in mine.items():
         points.append({"Pokemon": f"{name} (yours)", "Speed": spe, "Share": 100.0, "Kind": "Your team",
@@ -123,7 +124,7 @@ def render(team_data, type_map=None):
     test = test if test and test != int(mine[who]) else None
     with st.container(border=True, key="speed_chart_card"):
         st.html(LEGEND + (TEST_KEY if test else ""))
-        st.altair_chart(_chart(mine, meta, colors, test), width="stretch")
+        st.altair_chart(_chart(mine, meta, colors, test, format_id), width="stretch")
 
     st.markdown("**What if?**")
     c1, c2 = st.columns([1, 2], gap="large")

@@ -13,6 +13,7 @@ from metamatch.engine import synergy
 from metamatch.engine.moves import HAZARDS, PIVOTS, REMOVAL, SETUP, is_priority
 from metamatch.engine.dex import dex_for_format
 from metamatch.type_chart import get_multiplier
+from metamatch.usage_text import ranked, teammate_position
 
 TYPES = ["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground",
          "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"]
@@ -522,7 +523,11 @@ def fix_fit(rest, pick, format_id):
     out = {"pairing": None, "cores": [], "clashes": []}
     # The pairing players lean on most: share of that member's teams running it, and how much above its usual rate
     member, share, best = next(iter(pick.get("pairs") or []), (None, 0.0, 0.0))
-    if member and best >= 1.15:
+    if member and ranked(format_id):
+        # The game ranks teammates without shares: say where it sits on that member's list
+        pos = teammate_position(format_id, member, pick["name"])
+        out["pairing"] = f"In ranked it's {member}'s #{pos} teammate" if pos else None
+    elif member and best >= 1.15:
         times = f"{best:.0f}x" if best >= 10 else f"{best:.1f}x"
         out["pairing"] = (f"Players run it on {share * 100:.0f}% of teams with {member}, {times} more often than usual"
                           if best >= 1.5 else f"Players sometimes run it with {member}")

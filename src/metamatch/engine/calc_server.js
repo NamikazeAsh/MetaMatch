@@ -1,14 +1,20 @@
 // Damage calc sidecar: one JSON request per stdin line, one JSON response per stdout line.
 // Request:  {"id": 1, "game": "sv" | "champions", "attacker": {...}, "defender": {...}, "move": "Earthquake", "field": {...}}
 // Pokemon:  {"name", "level", "nature", "evs", "ivs", "item", "ability", "teraType", "boosts", "status", "curHP"}
-//           In Champions "evs" holds stat points (0 to 32 per stat), which is what the calc expects for gen 0.
+//           In Champions "evs" holds stat points (0 to 32 per stat); they become the EVs that give the same stats.
 // Response: {"id", "ok": true, "range": [min, max], "percent": [min, max], "ko": "guaranteed 2HKO", "desc": "...",
 //            "attacker_stats": {...}, "defender_stats": {...}, "defender_cur_hp"} or {"id", "ok": false, "error": "..."}
 const readline = require('readline');
 const calc = require('@smogon/calc');
 const {getFinalSpeed, getQPBoostedStat} = require('@smogon/calc/dist/mechanics/util');
 
-const GENS = {sv: calc.Generations.get(9), champions: calc.Generations.get(0)};
+// Champions falls back to Gen 9 for what the newest regulation added (champions_additions.js). The calc's
+// Champions mechanics (0.12.0) skip Choice Band, Choice Specs, Assault Vest, Transistor and more, so Champions
+// calcs run on Gen 9 mechanics over the Champions data (see champions_additions.asGen9)
+const additions = require('./champions_additions');
+const SV = calc.Generations.get(9);
+const CHAMPIONS = additions.extend(calc.Generations.get(0), SV);
+const GENS = {sv: SV, champions: additions.asGen9(CHAMPIONS, SV)};
 
 // Usage stats name some Pokemon by base species while the dex only has formes ("Aegislash" vs "Aegislash-Shield")
 const formeCache = new Map();
@@ -35,6 +41,7 @@ function resolveSpecies(gen, name) {
 // so 'auto' is the default: the boost then applies exactly when the item, weather or terrain triggers it.
 function makePokemon(gen, spec) {
   const {name, hpPercent, qpActive, ...options} = spec;
+  if (gen.champions) Object.assign(options, additions.statPointOptions(options));
   const resolved = resolveSpecies(gen, name);
   if (!resolved) throw new Error(`Unknown Pokemon: ${name}`);
   if (options.boostedStat === undefined) options.boostedStat = 'auto';

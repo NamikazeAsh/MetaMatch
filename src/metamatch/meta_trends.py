@@ -109,7 +109,7 @@ def fetch_month(month, kinds=("leads", "sets", "wide"), formats=None, session=No
     histories = histories or {k: load(p) for k, p in (("leads", LEADS_PATH), ("sets", SETS_PATH), ("wide", WIDE_PATH))}
     root = f"https://www.smogon.com/stats/{month}/"
     done = {k: 0 for k in kinds}
-    for fid, fmt in (formats or config.FORMATS).items():
+    for fid, fmt in (formats or config.smogon_formats()).items():
         stem = fmt["stats"]
         urls = {"leads": f"{root}leads/{stem}.txt", "sets": f"{root}moveset/{stem}.txt", "wide": f"{root}{wide_stem(stem)}.txt"}
         for kind in kinds:

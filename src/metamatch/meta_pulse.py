@@ -2,7 +2,8 @@
 MetaFlash's usage stories: what is moving in a format's ladder this month.
 
 Usage history lives in data/json/usage_history.json as {format id: {"YYYY-MM": [[name, usage %], ...]}},
-top 100 per month. scripts/backfill_usage_history.py fills past months and scripts/update_meta.py
+top 100 per month. A format that only ranks (Champions Ranked, the game's own ladder) keeps weekly snapshots
+instead, {"YYYY-MM-DD": [[name, rank], ...]}: its editions are weeks, and its movers are measured in places climbed. scripts/backfill_usage_history.py fills past months and scripts/update_meta.py
 appends each new one. Cards are picked by fixed rules from that history plus the current chaos
 file, and every headline is a template, so nothing here needs an LLM.
 """
@@ -20,6 +21,8 @@ SPARK_MONTHS = 6
 FEATURE_MONTHS = 12   # the featured story's chart
 RISER_FLOOR = 3.0      # usage % a riser must have now (a faller had last month), so tiny tiers can't headline
 NEWCOMER_TOP = 30
+RANK_RISE = 10         # places a rank format's riser must climb in a week (or a faller drop), so noise can't headline
+RANK_POOL = 50         # ...and where it must stand now (a faller: stood last week)
 FASTEST_POOL = 20
 SPRITE_ROOT = "https://play.pokemonshowdown.com/sprites/home-centered/"
 
@@ -75,13 +78,37 @@ def record_month(history, format_id, month, rows):
 
 def record_local_stats(history, month):
     """Adds `month` for every format from the usage .txt files currently in data/stats."""
-    for fid, fmt in config.FORMATS.items():
+    for fid, fmt in config.smogon_formats().items():
         path = config.STATS_DIR / (fmt["stats"] + ".txt")
         if path.exists():
             rows = parse_usage_text(path.read_text(encoding="utf-8"))
             if rows:
                 record_month(history, fid, month, rows)
     return history
+
+
+def rank_only(format_id):
+    return config.usage_kind(format_id) == "rank"
+
+
+def current_edition(format_id):
+    """The edition MetaFlash shows by default: this month's Smogon stats, or a rank format's latest weekly snapshot."""
+    if rank_only(format_id):
+        weeks = sorted(load_history().get(format_id, {}))
+        return weeks[-1] if weeks else None
+    return current_month()
+
+
+def edition_label(format_id, edition):
+    """'October 2026' for a month, 'Week of Dec 9' for a rank format's snapshot."""
+    if rank_only(format_id) and edition and len(edition) == 10:
+        names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        try:
+            _, mon, day = edition.split("-")
+            return f"Week of {names[int(mon) - 1]} {int(day)}"
+        except (ValueError, IndexError):
+            return edition
+    return month_label(edition)
 
 
 def current_month():
@@ -150,8 +177,14 @@ def _months(history, format_id, month):
 
 
 def _table(history, format_id, month):
-    """{name: (rank, usage %)} for one month."""
+    """{name: (rank, usage %)} for one month; a rank format's rows are [name, rank] and have no usage (None)."""
     rows = history.get(format_id, {}).get(month, [])
+    if rank_only(format_id):
+        from metamatch.ingame import display_name
+        out = {}
+        for n, r in rows:
+            out.setdefault(display_name(n, format_id), (r, None))
+        return out
     return {n: (i + 1, u) for i, (n, u) in enumerate(rows)}
 
 
@@ -176,7 +209,7 @@ def _past_set(name, format_id, month):
 def _set_summary(name, format_id, month=None):
     """Standard set, teammates and common speed from the current chaos file, or {} without data.
     For an earlier month the set comes from that month's stored moveset history instead."""
-    if month and month != current_month():
+    if month and month != current_edition(format_id):
         return _past_set(name, format_id, month)
     from metamatch.engine.sets import chaos_entry, likely_set
     s = likely_set(name, format_id)
@@ -202,19 +235,24 @@ def _partner(name, format_id, now, month=None):
     from metamatch.engine.sets import likely_set
     dex = dex_for_format(format_id)
     species = dex.species(name) if dex else None
-    s = (_past_set(name, format_id, month) if month and month != current_month() else likely_set(name, format_id)) or {}
+    s = (_past_set(name, format_id, month) if month and month != current_edition(format_id) else likely_set(name, format_id)) or {}
     rank, usage = now.get(name, (None, None))
     return {"name": name, "types": species["types"] if species else [], "rank": rank, "usage": usage,
             "item": s.get("item"), "ability": s.get("ability")}
 
 
-def _headline(card, label):
-    """One line of news under the card's name, so it never repeats the name."""
+def _headline(card, label, period="month"):
+    """One line of news under the card's name, so it never repeats the name. `period`: "month", or "week" for a
+    rank format's weekly snapshots."""
     rank, prev_rank, kind = card["rank"], card["prev_rank"], card["kind"]
+    if period == "week" and kind in ("riser", "faller") and prev_rank and rank:
+        moved = abs(prev_rank - rank)
+        return (f"Climbs {moved} places to #{rank} this week" if kind == "riser"
+                else f"Slides {moved} places to #{rank} this week")
     if kind == "top":
         streak = card.get("streak", 1)
         if streak >= 3:
-            return f"#1 for a {_ordinal(streak)} straight month"
+            return f"#1 for a {_ordinal(streak)} straight {period}"
         if streak == 2:
             return "Holds onto the #1 spot"
         return "Takes the #1 spot" if prev_rank else f"Most used Pokémon in {label}"
@@ -259,11 +297,12 @@ def pulse(format_id, n=8, history=None, month=None, with_sets=True):
     history), series [(month, usage %)] for the sparkline, headline, and the standard set fields.
     """
     history = load_history() if history is None else history
-    month = month or current_month()
+    month = month or current_edition(format_id)
     months = _months(history, format_id, month)
     if not months:
         return []
     now_month = months[-1]
+    by_rank = rank_only(format_id)
     now = _table(history, format_id, now_month)
     prev = _table(history, format_id, months[-2]) if len(months) >= 2 else {}
     ranked = sorted(now, key=lambda x: now[x][0])
@@ -275,7 +314,22 @@ def pulse(format_id, n=8, history=None, month=None, with_sets=True):
 
     if ranked:
         add(ranked[0], "top")
-    if prev:
+    if prev and by_rank:
+        # The game's ladder ranks without shares: movers are measured in places, and only big moves near the top count
+        climbs = {nm: prev[nm][0] - now[nm][0] for nm in now if nm in prev}
+        prev_top = {nm for nm, (r, _) in prev.items() if r <= NEWCOMER_TOP}
+        newcomers = [nm for nm in ranked[:NEWCOMER_TOP] if nm not in prev_top]
+        risers = sorted((nm for nm in climbs if climbs[nm] >= RANK_RISE and now[nm][0] <= RANK_POOL and nm not in newcomers),
+                        key=lambda nm: climbs[nm], reverse=True)
+        for nm in risers[:2]:
+            add(nm, "riser")
+        fallers = sorted((nm for nm in climbs if -climbs[nm] >= RANK_RISE and prev[nm][0] <= RANK_POOL),
+                         key=lambda nm: climbs[nm])
+        for nm in fallers[:1]:
+            add(nm, "faller")
+        for nm in newcomers[:2]:
+            add(nm, "newcomer")
+    elif prev:
         deltas = {nm: now[nm][1] - prev[nm][1] for nm in now if nm in prev}
         # A Pokemon that just entered the top 30 is a newcomer, not a riser, so riser slots go to established names
         prev_top = {nm for nm, (r, _) in prev.items() if r <= NEWCOMER_TOP}
@@ -329,13 +383,14 @@ def pulse(format_id, n=8, history=None, month=None, with_sets=True):
         card = {
             "name": name, "kind": kind, "badge": BADGES[kind], "rank": rank, "usage": usage,
             "prev_rank": prev_rank, "prev_usage": prev_usage,
-            "delta": round(usage - prev_usage, 2) if prev_usage is not None else None,
+            "delta": (round(usage - prev_usage, 2) if usage is not None and prev_usage is not None else
+                      (prev_rank - rank) if by_rank and prev_rank and rank else None),
             "series": series, "long_series": long_series, "rank_series": rank_series, "streak": streak, "peak": best,
         }
         if with_sets:
             card.update(sets.get(name) or _set_summary(name, format_id, now_month))
             card["partners"] = [_partner(m, format_id, now, now_month) for m in card.get("teammates") or []]
-        card["headline"] = _headline(card, label)
+        card["headline"] = _headline(card, label, "week" if by_rank else "month")
         cards.append(card)
     return cards
 
@@ -343,7 +398,7 @@ def pulse(format_id, n=8, history=None, month=None, with_sets=True):
 def leaderboard(format_id, n=10, history=None, month=None):
     """Top `n` by usage this month: [{name, rank, usage, prev_rank, types}] (prev_rank None if new or unknown)."""
     history = load_history() if history is None else history
-    months = _months(history, format_id, month or current_month())
+    months = _months(history, format_id, month or current_edition(format_id))
     if not months:
         return []
     now = _table(history, format_id, months[-1])

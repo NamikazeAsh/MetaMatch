@@ -278,3 +278,13 @@ def find_pokemon_spans(query):
 def find_pokemon(query):
     """Pokemon named in the query, in the order they appear."""
     return list(dict.fromkeys(d for _, _, d in find_pokemon_spans(query)))
+
+
+def picker_label(name):
+    """How a Pokemon reads in a search box: Megas the way players say them, "Mega Raichu Y" for Raichu-Mega-Y, so
+    typing "mega raichu" finds it (Streamlit's search matches letters in order). Other names stay as they are."""
+    if "-Mega" not in (name or ""):
+        return name
+    base, _, rest = name.partition("-Mega")
+    return " ".join(x for x in ("Mega", base, rest.strip("-")) if x)
+

@@ -5,6 +5,7 @@ from html import escape
 import streamlit as st
 
 from metamatch import config
+from metamatch.usage_text import pair_phrase, ranked, share_phrase, usage_label
 from metamatch.engine import completer
 from metamatch.sprites import get_sprite
 from metamatch.ui import section_header
@@ -18,7 +19,7 @@ STYLE = """
 .tc-name { font-weight: 700; font-size: 1.1rem; }
 .tc-sub { font-size: .8rem; color: #8fa1bf; }
 .tc-line { font-size: .88rem; margin-top: 8px; }
-.tc-chip { display: inline-block; font: 600 .72rem monospace; padding: 2px 8px; border-radius: 999px; margin: 6px 4px 0 0; }
+.tc-chip { display: inline-block; font: 600 .74rem Inter, system-ui, sans-serif; letter-spacing: .1px; padding: 2px 8px; border-radius: 999px; margin: 6px 4px 0 0; }
 .tc-chip.pair { background: rgba(52,211,153,.14); color: #34d399; }
 .tc-chip.flat { background: rgba(148,163,184,.14); color: #9aa7bf; }
 .tc-chip.role { background: rgba(250,204,21,.12); color: #facc15; }
@@ -88,8 +89,14 @@ def _coverage_count(covers, holes):
     return f"Covers {len(covers)} of your {len(holes)} weak spots"
 
 
-def _pair_tip(c):
+def _pair_tip(c, format_id=None):
     """Hover card with the ladder numbers behind a pairing chip."""
+    if ranked(format_id):
+        rows = "".join(f'<div class="tc-trow"><span>{escape(pair_phrase(format_id, c["name"], m, share))}</span><b></b><em></em></div>'
+                       for m, share, _ in c["pairs"][:3])
+        return (f'<span class="tc-tip"><span class="tc-tt">How often {escape(c["name"])} shows up</span>{rows}'
+                f'<div class="tc-trow all"><span>On the ladder</span><b>{escape(usage_label(format_id, c["name"], 0))}</b><em></em></div>'
+                '<span class="tc-tfoot">From the game&#39;s ranked Battle Data.</span></span>')
     rows = "".join(
         f'<div class="tc-trow"><span>On teams with {escape(m)}</span><b>{share * 100:.1f}%</b>'
         f'<em class="{"up" if lift_ >= 1.15 else "down" if lift_ <= 0.85 else ""}">{lift_:.1f}x</em></div>'
@@ -99,8 +106,11 @@ def _pair_tip(c):
             '<span class="tc-tfoot">From this month&#39;s ladder teams. 2.0x means twice as often as on an average team.</span></span>')
 
 
-def _pair_chip(c):
+def _pair_chip(c, format_id=None):
     """How often players put it with your Pokemon, in words; the numbers are in a hover card."""
+    if ranked(format_id):
+        from metamatch.tabs.tab_quick_match import _ranked_chip
+        return _ranked_chip(c["name"], [m for m, _, _ in c.get("pairs") or []], format_id)
     if not c["lift"] or not c["pairs"]:
         return ""
     member, best = c["best_pair"]
@@ -112,10 +122,10 @@ def _pair_chip(c):
         cls, text = "flat", "Rarely seen on teams like yours"
     else:
         return ""
-    return f'<span class="tc-chip {cls} tc-pop">{text}{_pair_tip(c)}</span>'
+    return f'<span class="tc-chip {cls} tc-pop">{text}{_pair_tip(c, format_id)}</span>'
 
 
-def _card(c, holes, dim=False, current=None):
+def _card(c, holes, dim=False, current=None, format_id=None):
     sprite = get_sprite(c["name"]) or ""
     mine = '<span class="tc-chip role">Your current pick</span>' if c["name"] == current else ""
     line = _coverage_line(c["covers"], holes)
@@ -126,9 +136,9 @@ def _card(c, holes, dim=False, current=None):
            if holes else "")
     return (f'<div class="tc-card{" dim" if dim else ""}"><div class="tc-head">'
             f'<img src="{escape(sprite)}" alt=""><div><div class="tc-name">{escape(c["name"])}</div>'
-            f'<div class="tc-sub">On {c["usage"]:g}% of teams</div></div></div>'
+            f'<div class="tc-sub">{escape(share_phrase(format_id, c["name"], c["usage"]).capitalize())}</div></div></div>'
             + (f'<div class="tc-line">{escape(line)}</div>' if line else "")
-            + f'<div>{mine}{_pair_chip(c)}{roles}</div>{bar}</div>')
+            + f'<div>{mine}{_pair_chip(c, format_id)}{roles}</div>{bar}</div>')
 
 
 def render(team_data: dict, pokemon_names: list):
@@ -158,13 +168,13 @@ def render(team_data: dict, pokemon_names: list):
     cols = st.columns(3)
     for i, c in enumerate(picks):
         with cols[i % 3]:
-            st.markdown(STYLE + _card(c, holes, current=weakest), unsafe_allow_html=True)
+            st.markdown(STYLE + _card(c, holes, current=weakest, format_id=format_id), unsafe_allow_html=True)
     if redundant:
         st.markdown("**Popular picks that don't fix anything here**")
         cols = st.columns(3)
         for i, c in enumerate(redundant):
             with cols[i % 3]:
-                st.markdown(STYLE + _card(c, holes, dim=True, current=weakest), unsafe_allow_html=True)
+                st.markdown(STYLE + _card(c, holes, dim=True, current=weakest, format_id=format_id), unsafe_allow_html=True)
     st.caption("\"Beats\" means it wins one on one on both Pokémon's most common sets, worked out by the damage calculator. "
                "Pairing comes from this month's ladder teams; hover a chip for the numbers.")
     _teams_like_yours(members, format_id)
@@ -201,7 +211,10 @@ def _teams_like_yours(members, format_id):
     if not near:
         return
     section_header("Real ladder teams", "Teams like yours")
-    st.caption(f"The {len(near)} real ladder teams closest to yours, from public Showdown replays. Members you share "
+    # Champions Ranked has no replays of its own: its teams come from Showdown's ladder for the same rules
+    where = ("public Showdown replays of Battle Stadium Singles, played under the game's ranked rules"
+             if config.source(format_id) == "ingame" else "public Showdown replays")
+    st.caption(f"The {len(near)} real ladder teams closest to yours, from {where}. Members you share "
                "are lit up, theirs you don't run are marked +. Each links to a game it played.")
     rows = []
     for r in near[:5]:

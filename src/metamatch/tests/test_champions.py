@@ -49,7 +49,7 @@ class TestChampionsMechanics(unittest.TestCase):
 
     def test_sp_to_ev(self):
         self.assertEqual(sp_to_ev(0), 0)
-        self.assertEqual(sp_to_ev(2), 16)
+        self.assertEqual(sp_to_ev(2), 12)
         self.assertEqual(sp_to_ev(32), 252)
 
     def test_detect_champions_export(self):
@@ -63,7 +63,7 @@ class TestChampionsMechanics(unittest.TestCase):
         p = team[0]
         self.assertEqual(p['Format'], "gen9championsou")
         self.assertEqual(p['SP'], {'HP': 2, 'Atk': 32, 'Spe': 32})
-        self.assertEqual(p['EVs'], {'HP': 16, 'Atk': 252, 'Spe': 252})
+        self.assertEqual(p['EVs'], {'HP': 12, 'Atk': 252, 'Spe': 252})
         # Garchomp base 102 from the bundled dex: floor((102 + 32 + 20) * 1.1)
         self.assertEqual(p['Speed'], 169)
 

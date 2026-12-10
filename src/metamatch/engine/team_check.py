@@ -1,13 +1,14 @@
 """
 Team Check: legality in plain English (species, abilities, moves, spreads, Tera, clauses) and conversions
-between SV EVs and Champions stat points. Learnsets and full ability lists aren't bundled (the calc's dex
-keeps one ability per species), so moves and abilities are checked to exist, not that the Pokemon gets them.
+between SV EVs and Champions stat points. Champions moves are checked against the game's own movepools
+(learnsets.py); elsewhere, and for abilities (the calc's dex keeps one per species), only that they exist.
 """
 import math
 import re
 
 from metamatch import config
-from metamatch.engine.dex import dex_for_format, to_id
+from metamatch.engine.dex import BATTLE_ONLY, dex_for_format, to_id
+from metamatch.engine.learnsets import learns
 
 TYPES = {"Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground", "Flying", "Psychic",
          "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy", "Stellar"}
@@ -22,7 +23,19 @@ def ev_to_sp(ev):
 
 
 def sp_to_ev(sp):
-    return min(252, sp * 8)
+    """Stat points to the EVs that give the same stat at level 50: the first point is 4 EVs, each after it 8.
+    A 66 point spread can come to more than 510, so whole pastes are capped in convert_paste."""
+    return min(252, 8 * sp - 4) if sp > 0 else 0
+
+
+def _cap_points(points, total=66, step=1):
+    """[(value, stat)] trimmed to `total` (66 stat points, or 508 EVs in steps of 4), taking from the smallest
+    investments first."""
+    points = list(points)
+    while sum(v for v, _ in points) > total:
+        i = min((i for i, (v, _) in enumerate(points) if v > 0), key=lambda i: points[i][0])
+        points[i] = (max(0, points[i][0] - step), points[i][1])
+    return points
 
 
 def _base_name(name):
@@ -38,7 +51,9 @@ def check(team, format_id):
     if not dex:
         return [("note", "The bundled dex for this format is missing, so legality can't be checked.")]
     members = list(team.values())
-    if len(members) < 6:
+    if game == "champions" and len(members) < 3:
+        out.append(("fix", f"The team has {len(members)} Pokémon. Champions needs at least 3 to bring 3."))
+    elif game != "champions" and len(members) < 6:
         out.append(("note", f"The team has {len(members)} Pokémon. Most formats expect 6."))
     for p in members:
         name = p["Pokemon"]
@@ -46,6 +61,10 @@ def check(team, format_id):
         if not species:
             out.append(("fix", f"{name} isn't in the {label} dex."))
             continue
+        forme = p.get("Forme") or name
+        if forme in BATTLE_ONLY or name in BATTLE_ONLY:
+            out.append(("fix", f"{forme if forme in BATTLE_ONLY else name} only appears mid battle. "
+                               f"Register it as {BATTLE_ONLY.get(forme) or BATTLE_ONLY[name]}."))
         # The bundled dex only lists each species' first ability, so this checks the ability exists, not who can have it
         ability = p.get("Ability")
         if ability and not dex.ability_name(ability):
@@ -54,6 +73,11 @@ def check(team, format_id):
         unknown = [m for m in moves if not dex.move_name(m)]
         if unknown:
             out.append(("fix", f"{name}: {', '.join(unknown)} isn't a move in {label}."))
+        if game == "champions":
+            movepool = learns(BATTLE_ONLY.get(forme, forme), format_id) or learns(name, format_id)
+            cant = [m for m in moves if m not in unknown and movepool and to_id(m) not in movepool]
+            if cant:
+                out.append(("fix", f"{name} can't learn {', '.join(cant)} in Pokémon Champions."))
         if not moves:
             out.append(("fix", f"{name} has no moves."))
         elif len(moves) > 4:
@@ -98,7 +122,10 @@ def check(team, format_id):
         items = [p.get("Item") for p in members if p.get("Item")]
         repeated = sorted({i for i in items if items.count(i) > 1})
         if repeated:
-            out.append(("note", f"{', '.join(repeated)} is held more than once. Bring 3 play uses Item Clause (each item once)."))
+            level = "fix" if config.item_clause(format_id) else "note"
+            out.append((level, f"{', '.join(repeated)} is held more than once. "
+                               + ("Ranked allows one of each item." if level == "fix"
+                                  else "Bring 3 play uses Item Clause (each item once).")))
 
     fixes = [x for x in out if x[0] == "fix"]
     if not fixes:
@@ -109,14 +136,14 @@ def check(team, format_id):
 def convert_paste(text, to_champions):
     """A Showdown paste with every 'EVs:' line converted between SV EVs and Champions stat points."""
     def convert(m):
-        parts = []
+        values = []
         for chunk in m.group(1).split("/"):
             bits = chunk.strip().split(" ")
             if len(bits) >= 2 and bits[0].isdigit():
                 v = int(bits[0])
-                v = ev_to_sp(v) if to_champions else sp_to_ev(v)
-                if v:
-                    parts.append(f"{v} {bits[1]}")
+                values.append((ev_to_sp(v) if to_champions else sp_to_ev(v), bits[1]))
+        values = _cap_points(values) if to_champions else _cap_points(values, total=508, step=4)
+        parts = [f"{v} {stat}" for v, stat in values if v]
         return "EVs: " + " / ".join(parts) if parts else ""
     lines = [re.sub(r"^EVs:\s*(.*)$", convert, line) for line in text.splitlines()]
     if to_champions:
@@ -131,8 +158,10 @@ def report_markdown(team, format_id, paste, checks, board_rows=None):
     mark = {"ok": "OK", "fix": "Fix", "note": "Note"}
     lines += [f"- **{mark[level]}:** {msg}" for level, msg in checks]
     if board_rows:
-        lines += ["", "## Threat Board", "", "| Threat | Usage | Answers |", "| --- | --- | --- |"]
-        lines += [f"| {r['name']} | {r['usage']:g}% | {', '.join(r['answers']) or 'none'} |" for r in board_rows]
+        from metamatch.usage_text import ranked, usage_heading, usage_label
+        lines += ["", "## Threat Board", "", f"| Threat | {usage_heading(format_id)} | Answers |", "| --- | --- | --- |"]
+        lines += [f"| {r['name']} | {usage_label(format_id, r['name'], r['usage']) if ranked(format_id) else str(r['usage']) + '%'} "
+                  f"| {', '.join(r['answers']) or 'none'} |" for r in board_rows]
     lines += ["", "Made with MetaMatch. Every matchup is worked out by the Smogon damage calculator."]
     return "\n".join(lines)
 
@@ -290,12 +319,13 @@ def report_pdf(team, format_id, checks, board_rows=None, month_label=""):
                        headings_style=heads, cell_fill_color=(248, 249, 252), cell_fill_mode="ROWS",
                        text_align=("LEFT", "RIGHT", "LEFT")) as table:
             head = table.row()
-            for title in ("Threat", "On teams", "Answered by"):
+            from metamatch.usage_text import ranked, usage_label
+            for title in ("Threat", "Ranked" if ranked(format_id) else "On teams", "Answered by"):
                 head.cell(title)
             for r in board_rows:
                 row = table.row()
                 row.cell(_latin(r["name"]))
-                row.cell(f"{r['usage']:g}%")
+                row.cell(usage_label(format_id, r["name"], r["usage"]) if ranked(format_id) else f"{r['usage']:g}%")
                 answers = ", ".join(r["answers"])
                 row.cell(_latin(answers)) if answers else row.cell("Nobody on the team", style=unanswered)
         pdf.ln(1.5)

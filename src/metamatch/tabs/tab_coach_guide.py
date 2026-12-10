@@ -7,6 +7,7 @@ from html import escape
 import streamlit as st
 
 from metamatch import config
+from metamatch.usage_text import share_phrase
 from metamatch.engine import guide as engine_guide
 from metamatch.sprites import get_sprite
 from metamatch.ui import section_header
@@ -565,7 +566,7 @@ def _watch(watch, names=(), format_id=None):
         return ""
     cards = "".join(
         f'<div class="cg-threat">{_img(w["name"])}<div><div class="nm">{escape(w["name"])}</div>'
-        f'<small>{escape(w["text"])} · on {w["usage"]:g}% of teams</small>'
+        f'<small>{escape(w["text"])} · {escape(share_phrase(format_id, w["name"], w["usage"]))}</small>'
         + _answer_line(w.get("switch"), "" if (w.get("switch") or {}).get("safe") else "warn")
         + _answer_line(w.get("revenge")) + _precedent(names, w["name"], format_id) + '</div></div>' for w in watch)
     return f'<div class="cg-head">Watch out for</div><div class="cg-watch">{cards}</div>'
@@ -727,7 +728,7 @@ def _engines(engines, type_map):
             + "".join(_engine(e, type_map) for e in engines) + "</div>")
 
 
-def _fix_card(target, pick, fit=None):
+def _fix_card(target, pick, fit=None, format_id=None):
     """One fix that helps most: the biggest hole, and the swap the Team Completer finds for it."""
     hole, swap = target["hole"], target["swap"]
     why = ("nothing on your team beats it" if not hole["answers"] else f"only {hole['answers'][0]} beats it")
@@ -742,7 +743,7 @@ def _fix_card(target, pick, fit=None):
             f'<div class="cg-fix-swap"><img class="gone" src="{escape(get_sprite(swap) or "")}" alt="">'
             f'<span class="cg-fix-arrow">&rarr;</span>{_img(pick["name"])}</div>'
             f'<div><div class="cg-fix-hole"><img src="{escape(get_sprite(hole["name"]) or "")}" alt="">'
-            f'Biggest hole: {escape(hole["name"])}, {why} (on {hole["usage"]:g}% of teams)</div>'
+            f'Biggest hole: {escape(hole["name"])}, {why} ({escape(share_phrase(format_id, hole["name"], hole["usage"]))})</div>'
             f'<div class="cg-fix-say">Swap <b>{escape(swap)}</b> for <b>{escape(pick["name"])}</b>: {gain}.</div>'
             f'{_fit_lines(fit)}</div></div>')
 
@@ -787,7 +788,7 @@ def _fix(team, format_id, g, month):
     if not pick:
         return
     fit = _fit(json.dumps(rest, sort_keys=True, default=str), json.dumps(pick, sort_keys=True, default=str), format_id, month)
-    st.markdown(STYLE + _fix_card(target, pick, fit), unsafe_allow_html=True)
+    st.markdown(STYLE + _fix_card(target, pick, fit, format_id), unsafe_allow_html=True)
     st.button("See all options", key="cg_fix_more", on_click=_open_recommendations, args=(target["swap"],))
 
 

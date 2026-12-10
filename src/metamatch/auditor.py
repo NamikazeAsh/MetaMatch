@@ -50,7 +50,9 @@ def format_roster(format_id, min_usage=0.001):
     """Every Pokemon a player can pick in the format, most used first: the main stats above min_usage, then the
     rarely used ones from the all ratings stats (Sceptile in National Dex), so an unusual pick is never missing."""
     data = load_chaos_data(format_id) or {}
-    main = [n for n, e in sorted(data.items(), key=lambda kv: -kv[1].get("usage", 0)) if e.get("usage", 0) > min_usage]
+    # A format that only ranks (the game's own ladder) lists every Pokemon it ranks: its shares are estimates
+    floor = -1 if config.usage_kind(format_id) == "rank" else min_usage
+    main = [n for n, e in sorted(data.items(), key=lambda kv: -kv[1].get("usage", 0)) if e.get("usage", 0) > floor]
     seen = set(main)
     rare = [n for n, _ in sorted(load_all_ratings(format_id).items(), key=lambda kv: -kv[1].get("usage", 0))
             if n not in seen]

@@ -90,10 +90,12 @@ def build_chunks(games=("champions",)):
             spreads = _top(p.get("Spreads", {}), 3)
             moves = _top(p.get("Moves", {}), 6, total=weight, names=names)
             teammates = sorted(p.get("Teammates", {}).items(), key=lambda x: x[1], reverse=True)[:5]
+            ranked = config.usage_kind(fmt_id) == "rank"
+            # The game's own ladder ranks Pokemon without usage shares, so its cards give the rank
             text = (
-                header(name, "Ladder usage stats", f"{fmt['label']} Smogon stats")
-                + f"Used on {usage:.1f}% of teams. "
-                f"Spreads: " + ", ".join(f"{_fmt_spread(s)} ({pct:.0f}%)" for s, pct in spreads) + ". "
+                header(name, "Ladder usage stats", f"{fmt['label']} " + ("ranked Battle Data" if ranked else "Smogon stats"))
+                + (f"#{p.get('rank')} on the game's ranked ladder. " if ranked else f"Used on {usage:.1f}% of teams. ")
+                + f"Spreads: " + ", ".join(f"{_fmt_spread(s)} ({pct:.0f}%)" for s, pct in spreads) + ". "
                 f"Items: " + ", ".join(f"{i} ({pct:.0f}%)" for i, pct in _top(p.get("Items", {}), names=names)) + ". "
                 f"Abilities: " + ", ".join(f"{a} ({pct:.0f}%)" for a, pct in _top(p.get("Abilities", {}), 2, names=names)) + ". "
                 f"Moves: " + ", ".join(f"{m} ({pct:.0f}%)" for m, pct in moves) + ". "

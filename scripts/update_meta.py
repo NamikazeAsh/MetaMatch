@@ -55,7 +55,7 @@ def month_published(url):
 
 def planned_downloads(month_url):
     """(index url, remote file, local file) for every file each format needs."""
-    for fmt in config.FORMATS.values():
+    for fmt in config.smogon_formats().values():
         yield month_url, fmt["stats"] + ".txt", fmt["stats"] + ".txt"
         yield month_url + "chaos/", fmt["stats"] + ".json", fmt["stats"] + ".json"
         if fmt["game"] == "champions":
@@ -68,7 +68,7 @@ def all_ratings(month_url, src_dir, dest_dir):
     stats (metamatch.auditor.trim_all_ratings), so a pick the top ladder never brings still gets a real set. A format
     whose file fails is skipped with a warning: the main stats are what the month needs."""
     from metamatch.auditor import all_ratings_path, trim_all_ratings
-    for fid, fmt in config.FORMATS.items():
+    for fid, fmt in config.smogon_formats().items():
         base = fmt["stats"].rsplit("-", 1)[0]
         raw = f"{base}-0.json"
         if not scrapers.download_stat_file(month_url + "chaos/", raw, raw, dest_dir=dest_dir):
@@ -140,7 +140,7 @@ def main():
         json.dump({
             "month": args.month,
             "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "formats": {fid: fmt["stats"] for fid, fmt in config.FORMATS.items()},
+            "formats": {fid: fmt["stats"] for fid, fmt in config.smogon_formats().items()},
             "pokemon": count,
         }, f, indent=2)
     logging.info(f"Stats updated to {args.month}.")
@@ -163,6 +163,13 @@ def main():
         logging.info(f"Archetype rosters rebuilt for {args.month}.")
     except Exception as e:
         logging.warning(f"Archetype rosters not rebuilt: {e}")
+
+    # Champions Ranked estimates usage from the game's ranks along the curve of Smogon's same ruleset stats
+    try:
+        import update_champions_ranked
+        update_champions_ranked.refit(args.month)
+    except Exception as e:
+        logging.warning(f"Champions Ranked rank curves not refit: {e}")
 
     if args.rebuild_index:
         from metamatch.rag import build_index

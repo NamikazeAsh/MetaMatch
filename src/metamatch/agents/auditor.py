@@ -17,6 +17,7 @@ from metamatch.engine import rules
 from metamatch.engine.dex import dex_for_format
 from metamatch.engine.names import find_pokemon
 from metamatch.engine.sets import chaos_entry, spread_label
+from metamatch.usage_text import rank_phrase, ranked
 
 TEAMMATE_RE = re.compile(r"\b(?:teammates?|partners?|add|addition|slot|wallbreaker|breaker|sweeper|pivot|core|synergy|"
                          r"replace\w*|swap\w*|instead of|fill|missing|need|recommend\w* (?:a|an|another|some)\b|"
@@ -112,7 +113,8 @@ def _teammate_lines(team, format_id, dex, replacing=None):
             why.append(f"it adds a role your team lacks: {', '.join(r.lower() for r in c.roles)}")
         if c.best_pair and c.best_pair[1] and c.best_pair[1] > 1.2:
             why.append(f"ladder players often pair it with {c.best_pair[0]}")
-        lines.append(f"Suggested new teammate (not on your team): {c.name} ({_types(c.name, dex)}), used on {c.usage:g}% of teams"
+        used = rank_phrase(format_id, c.name) if ranked(format_id) else f"used on {c.usage:g}% of teams"
+        lines.append(f"Suggested new teammate (not on your team): {c.name} ({_types(c.name, dex)}), {used}"
                      + (f"; {'; '.join(why)}" if why else "") + ".")
     if replacing:
         lines.insert(0, f"These picks are for the slot your {replacing['Pokemon']} would leave.")

@@ -9,7 +9,9 @@ const OUT_DIR = path.resolve(__dirname, '..', '..', '..', 'data', 'json');
 const GAMES = {sv: 9, champions: 0};
 
 for (const [game, num] of Object.entries(GAMES)) {
-  const gen = calc.Generations.get(num);
+  // Champions also gets what the newest regulation added, borrowed from Gen 9 (champions_additions.js)
+  const gen = num === 0 ? require('./champions_additions').extend(calc.Generations.get(0), calc.Generations.get(9))
+    : calc.Generations.get(num);
   const dex = {species: {}, moves: {}, items: {}, abilities: [...gen.abilities].map(a => a.name), typeChart: {}};
   for (const t of gen.types) {
     if (t.name === '???' || t.name === 'Stellar') continue;

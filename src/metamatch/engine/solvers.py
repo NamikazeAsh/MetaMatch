@@ -6,7 +6,7 @@ the supporting facts. The LLM only ever explains a Verdict, it never produces on
 import re
 from dataclasses import dataclass, field, replace
 
-from metamatch import config
+from metamatch import config, usage_text
 from metamatch.engine import calc, constraints, mechanics
 from metamatch.engine.dex import dex_for_format, to_id
 from metamatch.engine.packet import Fact, cap, hits as hits_text, mon, pct as pct_text
@@ -687,23 +687,45 @@ def _usage_rank(target, plan):
         data = load_chaos_data(plan.format_id) or {}
         order = sorted(data, key=lambda k: -data[k].get("usage", 0))
         key = next((k for k in order if to_id(k) == to_id(target)), None)
-        if key:
+        if key and data[key].get("rank"):
+            # The game's ranked ladder: its own rank, no usage share
+            said = f"{key} is #{data[key]['rank']} on the game's ranked ladder this week."
+        elif key:
             said = (f"{key} is #{order.index(key) + 1} on the {label} ladder this month, on "
                     f"{data[key]['usage'] * 100:.2f}% of teams, outside the top {len(board)}.")
         else:
             said = f"{target} doesn't show up in this month's {label} usage stats."
         typed = [Fact("usage", said, {"rank": None}, role="why")]
     else:
-        said = f"{row['name']} is #{row['rank']} on the {label} ladder this month, on {row['usage']:.1f}% of teams."
+        by_rank = row.get("usage") is None
+        period = "week" if by_rank else "month"
+        said = (f"{row['name']} is #{row['rank']} on the game's ranked ladder this week." if by_rank else
+                f"{row['name']} is #{row['rank']} on the {label} ladder this month, on {row['usage']:.1f}% of teams.")
         prev = row.get("prev_rank")
         if prev:
             move = ("up from" if prev > row["rank"] else "down from" if prev < row["rank"] else "the same as")
-            said += f" That's {move} #{prev} last month."
+            said += f" That's {move} #{prev} last {period}."
         elif row.get("has_prev"):
-            said += " It wasn't in last month's top 100."
+            said += f" It wasn't in last {period}'s top 100."
         typed = [Fact("usage", said, {"rank": row["rank"], "usage": row["usage"], "prev_rank": prev}, role="why")]
     return Verdict("usage", str(row["rank"]) if row else "unranked", said, [said], persona="builder", plain=said,
                    typed=typed)
+
+
+def _ranked_teammates(key, mates, plan, label):
+    """Teammates on a format whose data orders them without shares (the game's ranked lists): positions, no %."""
+    listed = ", ".join(f"#{i + 1} {m}" for i, m in enumerate(mates[:10]))
+    facts = [f"{key}'s top teammates in the game's ranked data, in order: {listed}."]
+    typed = [Fact("usage", facts[0], {"field": "teammates", "ranked": mates[:10]}, role="why")]
+    if plan.usage_option:
+        want = to_id(plan.usage_option)
+        spot = next((i + 1 for i, m in enumerate(mates) if to_id(m) == want), None)
+        said = (f"{plan.usage_option} is {key}'s #{spot} teammate in {label}." if spot else
+                f"{plan.usage_option} isn't among {key}'s top 10 teammates in {label}.")
+        return Verdict("usage", f"#{spot}" if spot else "not listed", said, facts, persona="builder", plain=said,
+                       typed=typed)
+    said = f"{mates[0]} is {key}'s most common teammate in {label}, then {', '.join(mates[1:3])}."
+    return Verdict("usage", mates[0], said, facts, persona="builder", plain=said, typed=typed)
 
 
 def solve_usage(plan, dex, game):
@@ -760,6 +782,8 @@ def solve_usage(plan, dex, game):
         top_facts = [Fact("usage", f"Top {noun}s, as a share {unit}: " + "; ".join(f"{words(k)} {_pct(v)}" for k, v in ranked)
                           + ".", {"field": plan.usage_field, "ranked": [(display(k), round(v, 3)) for k, v in ranked]},
                           role="why", detail=facts[0])]
+    if plan.usage_field == "teammates" and usage_text.ranked(plan.format_id):
+        return _ranked_teammates(key, [display(k) for k, _ in everything], plan, label)
     if plan.usage_option:
         # One named option: its own share and rank, with the top options for scale
         want = to_id(plan.usage_option)

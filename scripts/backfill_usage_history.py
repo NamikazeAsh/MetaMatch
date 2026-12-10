@@ -54,7 +54,7 @@ def main():
     # The month on disk comes from the local files, no download needed
     meta_pulse.record_local_stats(history, last)
     for month in months_back(last, args.months)[:-1]:
-        for fid, fmt in config.FORMATS.items():
+        for fid, fmt in config.smogon_formats().items():
             if month in history.get(fid, {}):
                 continue
             url = f"https://www.smogon.com/stats/{month}/{fmt['stats']}.txt"

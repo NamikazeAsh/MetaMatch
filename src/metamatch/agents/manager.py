@@ -271,8 +271,10 @@ def meta_trends(format_id):
     fallers = [c for c in cards if c["kind"] == "faller"][:2]
     top = [r["name"] for r in meta_pulse.leaderboard(format_id, n=3)]
     lines = [f"Here's what's moving on the {label} ladder this month:"]
-    lines += [f"* **{c['name']}**: {c['headline'].lower()} ({c['usage']:.1f}% of teams)." for c in risers]
-    lines += [f"* **{c['name']}**: {c['headline'].lower()} ({c['usage']:.1f}%)." for c in fallers]
+    # The game's ranked ladder has ranks only, and its headlines already say the places moved
+    share = lambda c, tail: f" ({c['usage']:.1f}%{tail})" if c.get("usage") is not None else ""
+    lines += [f"* **{c['name']}**: {c['headline'].lower()}{share(c, ' of teams')}." for c in risers]
+    lines += [f"* **{c['name']}**: {c['headline'].lower()}{share(c, '')}." for c in fallers]
     if top:
         lines.append(f"\nThe most used are {', '.join(top[:-1])} and {top[-1]}. MetaFlash on Home has the full picture.")
     return "\n".join(lines)
