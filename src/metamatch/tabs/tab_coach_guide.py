@@ -83,16 +83,15 @@ STYLE = """
   color: color-mix(in srgb, var(--c) 70%, #fff); margin-bottom: 8px; }
 .cg-play { max-width: 72ch; padding: 2px 0 2px 14px; border-left: 2px solid color-mix(in srgb, var(--c) 55%, transparent); }
 .cg-play-lead { margin: 0; font-size: .95rem; line-height: 1.6; color: #eef2f8; }
-.cg-play-more summary { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 4px 12px;
-  border-radius: 999px; cursor: pointer; list-style: none; font-size: .74rem; font-weight: 700; color: #d6deeb;
-  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: background .15s, border-color .15s; }
-.cg-play-more summary:hover { background: color-mix(in srgb, var(--c) 16%, transparent); border-color: color-mix(in srgb, var(--c) 50%, transparent); }
+.cg-play-more summary { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 2px 0;
+  cursor: pointer; list-style: none; font-size: .8rem; font-weight: 700; letter-spacing: .1px;
+  color: color-mix(in srgb, var(--c) 55%, #fff); transition: color .15s; }
+.cg-play-more summary:hover { color: #fff; }
 .cg-play-more summary::-webkit-details-marker { display: none; }
 .cg-play-more summary::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
 .cg-play-more[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
 .cg-play-more .shut { display: none; } .cg-play-more[open] .shut { display: inline; } .cg-play-more[open] .open { display: none; }
-.cg-play-more summary small { color: #8fa1bf; font-weight: 600; }
 .cg-play-rest p { margin: 12px 0 0; font-size: .86rem; line-height: 1.65; color: #aab3c5; }
 .cg-pk, .cg-mv { white-space: nowrap; font-weight: 600; }
 .cg-pk { color: #dfe5ee; }
@@ -329,6 +328,7 @@ THREE_STYLE = """<style>
 .y3-c .bar { width: 80%; height: 4px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
 .y3-c .bar i { display: block; height: 100%; border-radius: 999px; background: #22d3ee; }
 .y3-c small { font-size: .7rem; color: #8fa1bf; }
+.y3-c small b { color: #e6edf7; font-weight: 800; }
 .y3-c.rare { border-color: rgba(255,193,7,.35); }
 .y3-c.rare img { filter: grayscale(.8); opacity: .55; }
 .y3-c.rare .bar i { background: #ffd27a; }
@@ -396,8 +396,8 @@ def _your_three(team, format_id, month):
     cells = "".join(
         f'<div class="y3-c{" rare" if v < RARE_CUT else ""}" title="{escape(n)} makes the three against {v * 100:.0f}% of teams">'
         f'{_img(n)}<b>{escape(n)}</b><span class="bar"><i style="width:{v * 100:.0f}%"></i></span>'
-        f'<small>in {v * 100:.0f}%</small></div>' for n, v in cut.items())
-    st.html(THREE_STYLE + '<div class="cg-head">Who makes the cut</div>' + f'<div class="y3-cut">{cells}</div>')
+        f'<small><b>{v * 100:.0f}%</b> of teams</small></div>' for n, v in cut.items())
+    st.html(THREE_STYLE + '<div class="cg-head">How often each one makes your three</div>' + f'<div class="y3-cut">{cells}</div>')
     rare = [n for n, v in cut.items() if v < RARE_CUT]
     if rare:
         with st.container(horizontal=True):
@@ -641,8 +641,8 @@ def _mega_card(x, type_map):
         for p in rest:
             sentences = re.split(r"(?<=[.!?])\s+", p)
             chunks += [" ".join(sentences[i:i + 3]) for i in range(0, len(sentences), 3)]
-        more = (f'<details class="cg-play-more"><summary><span class="open">Full write up <small>&middot; {len(rest)} more '
-                f'paragraph{"s" if len(rest) != 1 else ""}</small></span><span class="shut">Show less</span></summary>'
+        more = (f'<details class="cg-play-more"><summary><span class="open">See more</span>'
+                f'<span class="shut">See less</span></summary>'
                 f'<div class="cg-play-rest">' + "".join(f"<p>{_rich(c, type_map, seen, x['name'])}</p>" for c in chunks)
                 + "</div></details>") if chunks else ""
         smogon = (f'<div class="cg-smogon"><div class="cg-smogon-k">{escape(label)}</div>'

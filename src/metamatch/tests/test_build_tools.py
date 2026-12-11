@@ -558,6 +558,16 @@ class TestOneFix(unittest.TestCase):
             r["answers"] = ["Pelipper", "Clefable"]
         self.assertIsNone(fix_target(team, rows, g))
 
+    def test_a_cores_only_abuser_stays(self):
+        from types import SimpleNamespace as NS
+        from metamatch.engine.guide import fix_target
+        team, rows, g = self._setup()
+        # Rain: Pelipper sets it and Clefable is the only thing it powers up; swapping Clefable would leave
+        # Pelipper setting rain for nothing (the Torkoal and Venusaur case)
+        g.engines = [NS(complete=True, setters=[{"name": "Pelipper"}], users=[NS(name="Clefable", major=True)])]
+        t = fix_target(team, rows, g)
+        self.assertTrue(t is None or t["swap"] not in {"Clefable", "Pelipper"})
+
     def test_pick_prefers_one_that_beats_the_hole(self):
         from metamatch.engine.guide import fix_pick
         picks = [{"name": "Ogerpon", "covers": ["Kyurem"]}, {"name": "Iron Valiant", "covers": ["Great Tusk"]}]

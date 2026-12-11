@@ -12,15 +12,32 @@ Across the ladder (meta_threes), the same pick runs against every opposing six i
 most often is the main bring, the next ones are counterpicks for the teams they're picked against, and a member that
 rarely makes the cut is a slot worth rethinking. bench/recommender/bring.py checks the picks against real games.
 """
+import json
+import math
 from collections import Counter, namedtuple
 from dataclasses import dataclass, field
+from functools import lru_cache
 from itertools import combinations
 
 from metamatch import config
 
 ANSWER, SECOND, THREAT = 1.0, 0.25, 0.5
+# Weights below were judged on the newer half of 1,500 high rated Reg M-C games after tuning on the older half
+# (bench/recommender/bring.py --rebuild; docs/research/bring_2026_12_10). Only the lead prior held up:
+SWITCH = 0.0             # a member that switches into one of theirs safely: no gain in matching strong players' threes
 SETTER_ALONE = 0.25      # penalty for a setter brought without anything that uses it
 USER_ALONE = 1.0         # a sweeper brought without the setter it depends on (Chlorophyll without sun): as bad as losing an answer
+# The three's own jobs (hazards, removal, a pivot): +1 to 2 points matching strong players' threes, but sides that
+# followed the pick won 43% against 47% without it (198 games, within noise), so off until more games settle it
+UTIL = {"hazards": 0.0, "removal": 0.0, "pivot": 0.0}
+# How often strong players bring each member (trios.strong_bring_rates), against the average of the six: what
+# one on one matchups miss, like a Hippowdon or Corviknight brought for its jobs rather than its matchups
+PRIOR_W = 0.0            # same story as the jobs: +1 point top 1, 44% against 47% followed the pick, so off
+# How often strong players lead with a member when they bring it: lead accuracy 37% to about 42% on unseen games
+LEAD_PRIOR_W = 2.0
+# A three playing under its weather or terrain leads with the setter: strong players do 46% of the time, and this
+# took lead accuracy on those threes from 33% to 42% (the rest is threes with two setters)
+SETTER_LEAD = 3.0
 
 # A team engine: its label, setters, the members it powers up most, and its key in synergy.CONDITIONS (weather or
 # terrain, whose field the matchups are worked out under when a setter is brought)
@@ -37,20 +54,34 @@ class Board:
     lose: dict                # member -> {their names that beat it}
     megas: set = field(default_factory=set)
     engines: list = field(default_factory=list)   # [Eng]
-    modes: dict = field(default_factory=dict)     # engine key -> (win, lose) with its weather or terrain up
-    base: dict = field(default_factory=dict)      # engine key or None -> (win, lose) for stone holders in base form
-    roles: dict = field(default_factory=dict)     # member -> {"hazards", "pivot"}
+    ins: dict = field(default_factory=dict)       # member -> {their names it switches into safely}
+    modes: dict = field(default_factory=dict)     # engine key -> (win, lose, ins) with its weather or terrain up
+    base: dict = field(default_factory=dict)      # engine key or None -> (win, lose, ins) for stone holders in base form
+    roles: dict = field(default_factory=dict)     # member -> {"hazards", "removal", "pivot"}
+    prior: dict = field(default_factory=dict)     # member -> {"brought", "lead"} from strong players' games
+    fmt: str = "championsranked"
     team: dict = field(default_factory=dict)
     memo: dict = field(default_factory=dict)      # (trio, evolved, their name) -> value, shared across opponents
+
+
+def _safe(cell):
+    """Takes the opponent's strongest hit for under half its HP (the Threat Board's switch in rule)."""
+    from metamatch.engine.threat_board import cell_numbers, safe_switch
+    ex = getattr(cell, "exchange", None)
+    try:
+        return bool(ex) and safe_switch(cell_numbers(ex))
+    except Exception:
+        return False
 
 
 def _win_lose(rows, members):
     win = {m: {r.name for r in rows if r.cells.get(m) and r.cells[m].verdict == "win"} for m in members}
     lose = {m: {r.name for r in rows if r.cells.get(m) and r.cells[m].verdict == "lose"} for m in members}
-    return win, lose
+    ins = {m: {r.name for r in rows if r.cells.get(m) and _safe(r.cells[m])} for m in members}
+    return win, lose, ins
 
 
-def board(team, rows, fmt, engines=None, field_rows=None, base_rows=None):
+def board(team, rows, fmt, engines=None, field_rows=None, base_rows=None, prior=None):
     """A Board from the team (readTeam output) and matchup rows (threat_board / preview rows). `field_rows`:
     {engine key: rows worked out with that weather or terrain up} (field_rows_for). `base_rows`: {engine key or
     None: rows for the stone holders in base form} (base_rows_for), so a three with two of them can play one as its
@@ -58,7 +89,7 @@ def board(team, rows, fmt, engines=None, field_rows=None, base_rows=None):
     from metamatch.engine import moves as mv
     from metamatch.recommender import holds_mega_stone, is_mega
     members = [p["Pokemon"] for p in team.values()]
-    win, lose = _win_lose(rows, members)
+    win, lose, ins = _win_lose(rows, members)
     megas = {p["Pokemon"] for p in team.values() if is_mega(p["Pokemon"]) or holds_mega_stone(p.get("Item") or "")}
     if engines is None:
         engines = _engines(team, fmt)
@@ -66,11 +97,25 @@ def board(team, rows, fmt, engines=None, field_rows=None, base_rows=None):
     roles = {}
     for p in team.values():
         names = {m["name"] for m in p.get("Moves", [])}
-        roles[p["Pokemon"]] = {"hazards": bool(names & set(mv.HAZARDS)), "pivot": bool(names & set(mv.PIVOTS))}
+        roles[p["Pokemon"]] = {"hazards": bool(names & set(mv.HAZARDS)), "removal": bool(names & set(mv.REMOVAL)),
+                               "pivot": bool(names & set(mv.PIVOTS))}
     modes = {k: _win_lose(r, members) for k, r in (field_rows or {}).items() if r}
     held = sorted(megas)
     base = {k: _win_lose(r, held) for k, r in (base_rows or {}).items() if r}
-    return Board(members, win, lose, megas=megas, engines=engines, modes=modes, base=base, roles=roles, team=team)
+    if prior is None:
+        prior = _prior(members, fmt)
+    return Board(members, win, lose, ins=ins, megas=megas, engines=engines, modes=modes, base=base, roles=roles,
+                 team=team, prior=prior, fmt=fmt)
+
+
+def _prior(members, fmt):
+    """{member: {"brought", "lead"}} from strong players' games under the same rules, {} without them."""
+    from metamatch.engine import trios
+    try:
+        rates = trios.strong_bring_rates(fmt)
+    except Exception:
+        return {}
+    return {m: rates[sp] for m in members if (sp := trios._species(m, fmt)) in rates}
 
 
 def base_team(team):
@@ -131,16 +176,16 @@ def _wl(b, trio, evolved=None):
     """(win, lose) sets for a three: under its field when it brings a setter, else in clear conditions; a stone
     holder other than `evolved` plays in base form when its base results are known."""
     mode = _mode(b, trio)
-    win, lose = b.modes[mode] if mode else (b.win, b.lose)
+    win, lose, ins = b.modes[mode] if mode else (b.win, b.lose, b.ins)
     held = [m for m in trio if m in b.megas and m != evolved]
     base = b.base.get(mode) or b.base.get(None)
     if not held or not base:
-        return win, lose
-    win, lose = dict(win), dict(lose)
+        return win, lose, ins
+    win, lose, ins = dict(win), dict(lose), dict(ins)
     for m in held:
         if m in base[0]:
-            win[m], lose[m] = base[0][m], base[1][m]
-    return win, lose
+            win[m], lose[m], ins[m] = base[0][m], base[1][m], base[2][m]
+    return win, lose, ins
 
 
 def _mode(b, trio):
@@ -162,10 +207,11 @@ def _unit(b, mine, evolved, t):
     key = (mine, evolved, t)
     v = b.memo.get(key)
     if v is None:
-        win, lose = _wl(b, mine, evolved)
+        win, lose, ins = _wl(b, mine, evolved)
         answers = sum(t in win[m] for m in mine)
         beaten = sum(t in lose[m] for m in mine)
-        v = ((ANSWER if answers else 0) + (SECOND if answers >= 2 else 0)
+        safe = any(t in ins.get(m, ()) for m in mine)
+        v = ((ANSWER if answers else 0) + (SECOND if answers >= 2 else 0) + (SWITCH if safe else 0)
              - THREAT * (beaten >= 2) - THREAT * (beaten >= 3))
         b.memo[key] = v
     return v
@@ -195,6 +241,17 @@ def _penalty(b, trio):
     return pen
 
 
+def _extras(b, trio):
+    """What a three brings whoever it faces: its jobs (hazards, removal, a pivot), and how much more often strong
+    players bring its members than the rest of the six."""
+    s = set(trio)
+    util = sum(w for job, w in UTIL.items() if any(b.roles.get(m, {}).get(job) for m in s))
+    rates = [b.prior[m]["brought"] for m in b.members if m in b.prior]
+    mean = sum(rates) / len(rates) if rates else 0.0
+    prior = sum(b.prior[m]["brought"] - mean for m in s if m in b.prior)
+    return util + PRIOR_W * prior
+
+
 def _trios(b):
     """Your 20 trios. With base form results a three can carry two stone holders (one Mega Evolves); without them,
     threes with two are left out unless nothing else is possible."""
@@ -205,9 +262,90 @@ def _trios(b):
     return legal or every
 
 
-def best_three(b, theirs, likely=None):
-    """[{trio, worst, expected, wins}] best first, against the names in `theirs`. `likely`: {frozenset(their trio):
-    weight}; without it every trio of theirs counts the same."""
+MODEL_PATH = config.JSON_DIR / "bring_model.json"
+
+
+@lru_cache(maxsize=1)
+def model():
+    """The learned ranking (scripts/train_bring.py): {features, trees, habits, ...}, or None without the file."""
+    try:
+        return json.loads(MODEL_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _tree(node, x):
+    """One LightGBM tree, as dumped by Booster.dump_model: numerical splits, value <= threshold goes left."""
+    while "leaf_value" not in node:
+        v = x[node["split_feature"]]
+        if v is None or (isinstance(v, float) and math.isnan(v)):
+            left = node.get("default_left", True)
+        else:
+            left = v <= node["threshold"]
+        node = node["left_child"] if left else node["right_child"]
+    return node["leaf_value"]
+
+
+def model_score(m, x):
+    """The learned score of one feature row: the sum of its trees."""
+    return sum(_tree(t["tree_structure"], x) for t in m["trees"])
+
+
+_FLAT = {}
+
+
+def _flat(m):
+    """A model's trees as numpy arrays (split feature, threshold, children, leaf value), for scoring many rows at
+    once: [(feature, threshold, left, right, value, depth)]. Leaves have feature -1. Built once per model."""
+    import numpy as np
+    hit = _FLAT.get(id(m))
+    if hit and hit[0] is m:
+        return hit[1]
+    out = []
+    for t in (m or {}).get("trees", []):
+        feat, thr, left, right, val = [], [], [], [], []
+
+        def add(node, depth=0):
+            i = len(feat)
+            feat.append(-1), thr.append(0.0), left.append(i), right.append(i), val.append(0.0)
+            if "leaf_value" in node:
+                val[i] = node["leaf_value"]
+                return i, depth
+            feat[i], thr[i] = node["split_feature"], node["threshold"]
+            left[i], dl = add(node["left_child"], depth + 1)
+            right[i], dr = add(node["right_child"], depth + 1)
+            return i, max(dl, dr)
+        _, depth = add(t["tree_structure"])
+        out.append((np.array(feat), np.array(thr), np.array(left), np.array(right), np.array(val), depth))
+    _FLAT[id(m)] = (m, out)
+    return out
+
+
+def model_scores(rows, m=None):
+    """Learned scores for many feature rows at once (numpy), the same as model_score row by row."""
+    import numpy as np
+    m = m or model()
+    X = np.asarray(rows, float)
+    total = np.zeros(len(X))
+    if not len(X):
+        return total
+    idx = np.arange(len(X))
+    for feat, thr, left, right, val, depth in _flat(m):
+        node = np.zeros(len(X), int)
+        for _ in range(depth):
+            f = feat[node]
+            leaf = f < 0
+            go_left = X[idx, np.where(leaf, 0, f)] <= thr[node]
+            node = np.where(leaf, node, np.where(go_left, left[node], right[node]))
+        total += val[node]
+    return total
+
+
+def best_three(b, theirs, likely=None, hand=False):
+    """[{trio, worst, expected, wins, score}] best first, against the names in `theirs`. `likely`: {frozenset(their
+    trio): weight}; without it every trio of theirs counts the same. With a learned model (bring_model.json) the
+    threes are ranked by it, trained on what strong players bring (bench/recommender, scripts/train_bring.py);
+    `hand` or no model ranks them by the hand score, worst case plus expected value."""
     theirs = [t for t in theirs if t]
     if len(b.members) < 3 or len(theirs) < 3:
         return []
@@ -215,7 +353,7 @@ def best_three(b, theirs, likely=None):
     weights = likely or {frozenset(t): 1 / len(their_trios) for t in their_trios}
     out = []
     for trio in _trios(b):
-        pen = _penalty(b, trio)
+        pen = _penalty(b, trio) - _extras(b, trio)
         values = {frozenset(t): payoff(b, trio, t) for t in their_trios}
         worst = min(values.values()) - pen
         expected = sum(w * values.get(k, 0.0) for k, w in weights.items()) - pen
@@ -230,6 +368,15 @@ def best_three(b, theirs, likely=None):
     # Worst case and expected value count together: ranking by the worst case alone let one rare matchup (the only
     # answer to their Primarina) outweigh a three twice as strong on average
     out.sort(key=lambda x: (round(x["worst"] + x["expected"], 6), round(x["worst"], 6), x["wins"]), reverse=True)
+    for x in out:
+        x["score"] = x["worst"] + x["expected"]
+    m = None if hand else model()
+    if m and out:
+        from metamatch.engine.bring_features import trio_features
+        threes, rows = trio_features(b, theirs, likely, m["habits"], b.fmt, ranked=out)
+        for x, score in zip(out, model_scores(rows, m)):
+            x["score"] = float(score)
+        out.sort(key=lambda x: (x["score"], x["worst"] + x["expected"]), reverse=True)
     return out
 
 
@@ -248,14 +395,15 @@ def lead_chances(theirs, fmt):
 def lead_for(b, trio, leads, mega=None):
     """The member to lead with: beats what they're likely to lead with, sets the three's weather or terrain, then
     sets hazards or pivots."""
-    win, lose = _wl(b, trio, mega)
+    win, lose, _ = _wl(b, trio, mega)
     # A three playing under its weather or terrain leads with the setter, so the field is up from turn 1
     mode = _mode(b, trio)
     setters = set().union(*(e.setters for e in b.engines if e.key == mode)) if mode else set()
 
     def score(m):
         hit = sum(p * ((t in win[m]) - 0.5 * (t in lose[m])) for t, p in leads.items())
-        return hit + 0.15 * b.roles[m]["hazards"] + 0.1 * b.roles[m]["pivot"] + 0.3 * (m in setters)
+        return (hit + 0.15 * b.roles[m]["hazards"] + 0.1 * b.roles[m]["pivot"] + SETTER_LEAD * (m in setters)
+                + LEAD_PRIOR_W * (b.prior.get(m) or {}).get("lead", 0.0))
     return max(trio, key=score)
 
 
@@ -348,15 +496,31 @@ def meta_threes(team, fmt, rows=None, corpus=None, prev=None, min_known=5):
     picks, leads_by, versus, megas_by = Counter(), {}, {}, {}
     seen = Counter()
     used, teams = 0.0, 0
+    batch = []
     for six in sixes:
         w = pool[six]
         theirs = [n for n in six if n in have]
         if len(theirs) < min_known:
             continue
         likely = {frozenset(t): w for t, w in trios.likely_brought(theirs, fmt, n=20)}
-        ranked = best_three(b, theirs, likely)
+        ranked = best_three(b, theirs, likely, hand=True)
         if not ranked:
             continue
+        batch.append((six, w, theirs, likely, ranked))
+    # The learned ranking scores every three against every opponent in one go
+    m = model()
+    if m and batch:
+        from metamatch.engine.bring_features import trio_features
+        feats = [trio_features(b, theirs, likely, m["habits"], fmt, ranked=ranked)[1]
+                 for _, _, theirs, likely, ranked in batch]
+        scores = model_scores([row for f in feats for row in f], m)
+        at = 0
+        for (_, _, _, _, ranked), f in zip(batch, feats):
+            for x, sc in zip(ranked, scores[at:at + len(f)]):
+                x["score"] = float(sc)
+            at += len(f)
+            ranked.sort(key=lambda x: (x["score"], x["worst"] + x["expected"]), reverse=True)
+    for six, w, theirs, likely, ranked in batch:
         trio = frozenset(ranked[0]["trio"])
         picks[trio] += w
         lead = lead_for(b, ranked[0]["trio"], lead_chances(theirs, fmt), ranked[0]["mega"])

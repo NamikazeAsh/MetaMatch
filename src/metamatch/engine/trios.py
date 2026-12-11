@@ -187,6 +187,31 @@ def bring_rates(fmt, min_teams=20):
             for name in on if sides[name] >= min_teams}
 
 
+STRONG_RATING = 1200   # strong players' habits come from games rated this high
+
+
+@lru_cache(maxsize=8)
+def strong_bring_rates(fmt, min_rating=STRONG_RATING, min_teams=15):
+    """{species: {"brought", "lead"}} from games rated `min_rating` or more (previous regulation at PREV_WEIGHT): the
+    share of sides with it in their six that brought it, and the share of the sides that brought it that led with
+    it. Only Pokemon on at least `min_teams` such sides."""
+    on, brought, led, sides = Counter(), Counter(), Counter(), Counter()
+    for r, w in weighted_rows(fmt):
+        picked = r.get("brought") or []
+        if len(picked) != 3 or (r.get("rating") or 0) < min_rating:
+            continue
+        picked = {_species(n, fmt) for n in picked}
+        lead = _species(r["lead"], fmt) if r.get("lead") else None
+        for name in {_species(n, fmt) for n in r.get("team") or []}:
+            on[name] += w
+            sides[name] += 1
+            if name in picked:
+                brought[name] += w
+                led[name] += w * (name == lead)
+    return {name: {"brought": brought[name] / on[name], "lead": led[name] / brought[name] if brought[name] else 0.0}
+            for name in on if sides[name] >= min_teams}
+
+
 def popular_trios(fmt, n=12):
     """[{trio, core_rank, evidence, games, lead}], the game's cores and the replay counts fused by reciprocal rank;
     the in-game cores alone when there are no replays."""
@@ -238,5 +263,6 @@ def likely_brought(six, fmt, n=3):
 
 
 def clear_caches():
-    for f in (_lists, _ranks, ingame_cores, replay_trios, replay_games, bring_rates, _prev_rows, _species, _usage):
+    for f in (_lists, _ranks, ingame_cores, replay_trios, replay_games, bring_rates, strong_bring_rates, _prev_rows,
+              _species, _usage):
         f.cache_clear()

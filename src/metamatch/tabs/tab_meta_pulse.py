@@ -84,8 +84,20 @@ CSS = """
 .mp-sp-track { height:8px; border-radius:999px; background:rgba(255,255,255,0.06); overflow:hidden; }
 .mp-sp-track i { display:block; height:100%; border-radius:999px;
   background:linear-gradient(90deg, var(--tc88), var(--tc)); box-shadow:0 0 10px var(--tc55); }
-.mp-credit { margin:22px 2px 4px; font-size:0.78rem; color:#7f8aa0; }
-.mp-credit a { color:#9cf1ff; text-decoration:none; } .mp-credit a:hover { text-decoration:underline; }
+.mp-credit { display:flex; justify-content:center; margin:26px 0 6px; }
+.mp-credit > span { display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:center; padding:5px 14px;
+  border-radius:999px; font-size:0.72rem; color:#6f7b91; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.06); }
+.mp-credit .k { font-weight:800; letter-spacing:0.12em; text-transform:uppercase; font-size:0.6rem; color:#8a93a6; }
+.mp-credit a { color:#9cc7d6; text-decoration:none; font-weight:600; transition:color .15s ease; }
+.mp-credit a:hover { color:#dff9ff; }
+.mp-credit .dot { width:3px; height:3px; border-radius:50%; background:#4a5366; }
+@media (max-width: 640px) { .mp-credit .dot { display:none; } .mp-credit > span { border-radius:16px; } }
+.mp-trio-foot { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.mp-tf { display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:0.72rem;
+  color:#aab3c5; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); cursor:help; white-space:nowrap; }
+.mp-tf b { color:#fff; font-weight:800; }
+.mp-tf.lead { padding-left:4px; }
+.mp-tf i { width:20px; height:20px; background-size:contain; background-repeat:no-repeat; background-position:center; }
 .mp-row-move { font-size:0.72rem; font-weight:700; text-align:right; }
 
 /* Story cards */
@@ -789,9 +801,12 @@ def _trio_card(t, types, type_map):
                      f'{links}<span class="mp-tip-line">From the game&#39;s ranked teammate lists.</span></span></span></span>')
     foot = ""
     if t["games"]:
-        lead = f" · usually leads {escape(t['lead'])}" if t.get("lead") else ""
-        foot = (f'<div class="mp-core-stat"><b>{t["games"]}</b><small>Showdown games together under the same '
-                f'rules{lead}</small></div>')
+        stats = [f'<span class="mp-tf" title="Brought together in {t["games"]} Showdown games under the same rules">'
+                 f'<b>{t["games"]}</b> games</span>']
+        if t.get("lead"):
+            stats.append(f'<span class="mp-tf lead" title="Leads most often when the three come together">'
+                         f'<i style="{_sprite_bg(t["lead"])}"></i>{escape(t["lead"])} leads</span>')
+        foot = f'<div class="mp-trio-foot">{"".join(stats)}</div>'
     return (f'<div class="mp-trend mp-trio" style="{_vars(colors[0])}"><div class="mp-trio-sprites">{sprites}</div>'
             f'<div class="mp-core-names"><div>{escape(names[0])}</div><div><span>+</span>{escape(names[1])}</div>'
             f'<div><span>+</span>{escape(names[2])}</div></div><div class="mp-trio-chips">{"".join(chips)}</div>{foot}</div>')
@@ -1116,8 +1131,10 @@ def render(format_id, type_map, team_page=None):
     if config.source(format_id) == "ingame":
         from metamatch.ingame import ATTRIBUTION, SITE_URL
         # The source asks for credit; the app and the data are both unofficial
-        credit = (f'<div class="mp-credit">{escape(ATTRIBUTION)} · <a href="{SITE_URL}" target="_blank" rel="noopener">'
-                  'championsbattledata.com</a>. Unofficial, not affiliated with The Pokémon Company.</div>')
+        credit = (f'<div class="mp-credit"><span><span class="k">Data</span>'
+                  f'<a href="{SITE_URL}" target="_blank" rel="noopener" title="{escape(ATTRIBUTION)}">'
+                  'Pokémon Champions Battle Data ↗</a><i class="dot"></i>'
+                  '<span>Unofficial, not affiliated with The Pokémon Company</span></span></div>')
     trio_html = (_trios_section(format_id, type_map) + _brings_section(format_id, type_map)
                  if by_rank and month == latest else "")
     st.html(CSS + mag + grid + trio_html

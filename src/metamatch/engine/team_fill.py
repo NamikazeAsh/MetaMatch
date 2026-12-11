@@ -12,6 +12,7 @@ Every method keeps Species Clause and one Mega, and refills after each pick, so 
 import re
 from functools import lru_cache
 
+from metamatch import config
 from metamatch.auditor import load_all_ratings, load_chaos_data
 from metamatch.engine import team_neighbors as tn
 from metamatch.engine.completer import core_partners
@@ -55,11 +56,36 @@ def species(name, format_id):
     return (s.get("baseSpecies") or s["name"]) if s else name.split("-")[0]
 
 
+def _stats_stamp(format_id):
+    """When the format's stats files last changed, so the caches below refresh after a monthly update."""
+    from metamatch.auditor import all_ratings_path
+    paths = [config.STATS_DIR / (config.format_info(format_id)["stats"] + ".json"), all_ratings_path(format_id)]
+    return tuple(p.stat().st_mtime if p.exists() else 0 for p in paths)
+
+
 def _known(format_id):
-    """{name: usage} for every Pokemon with a set on record in the format, rare picks included."""
+    """{name: usage} for every Pokemon with a set on record in the format, rare picks included. Cached per stats
+    file version; callers read it, never change it."""
+    return _known_cached(format_id, _stats_stamp(format_id))
+
+
+@lru_cache(maxsize=16)
+def _known_cached(format_id, stamp):
     data = load_chaos_data(format_id) or {}
     rare = load_all_ratings(format_id)
     return {n: e.get("usage", 0) for n, e in {**rare, **data}.items()}
+
+
+@lru_cache(maxsize=16)
+def _forme_index(format_id, stamp):
+    """{species: its most used listed forme} for _as_listed, built once per stats version."""
+    known = _known_cached(format_id, stamp)
+    index = {}
+    for n, u in known.items():
+        sp = species(n, format_id)
+        if sp not in index or u > known[index[sp]]:
+            index[sp] = n
+    return index
 
 
 def _as_listed(name, format_id, known):
@@ -67,6 +93,9 @@ def _as_listed(name, format_id, known):
     (Charizard in National Dex is Charizard-Mega-Y). None when the format has no record of it."""
     if name in known:
         return name
+    stamp = _stats_stamp(format_id)
+    if known is _known_cached(format_id, stamp):
+        return _forme_index(format_id, stamp).get(species(name, format_id))
     base = species(name, format_id)
     formes = [n for n in known if species(n, format_id) == base]
     return max(formes, key=known.get) if formes else None

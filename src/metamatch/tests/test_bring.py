@@ -24,12 +24,23 @@ def _rows(wins, losses, theirs):
 
 THEIRS = ["t1", "t2", "t3", "t4", "t5", "t6"]
 
+# These tests check the rules and the hand score; the learned ranking has its own (test_bring_model.py)
+_no_model = mock.patch.object(bring, "model", return_value=None)
+
+
+def setUpModule():
+    _no_model.start()
+
+
+def tearDownModule():
+    _no_model.stop()
+
 
 class TestPayoff(unittest.TestCase):
     def setUp(self):
         self.team = _team(["a", "b", "c", "d"])
         rows = _rows({"a": {"t1"}, "b": {"t1", "t2"}}, {"c": {"t3"}, "d": {"t3"}}, THEIRS)
-        self.b = bring.board(self.team, rows, "championsranked", engines=[])
+        self.b = bring.board(self.team, rows, "championsranked", engines=[], prior={})
 
     def test_answers_and_second_answers(self):
         self.assertEqual(bring.payoff(self.b, ("a", "b", "c"), ("t1", "t4", "t5")), 1.25)
@@ -43,27 +54,27 @@ class TestPick(unittest.TestCase):
     def test_trio_that_answers_everything_wins(self):
         wins = {"a": {"t1", "t2"}, "b": {"t3", "t4"}, "c": {"t5", "t6"}, "d": {"t1"}, "e": set(), "f": set()}
         rows = _rows(wins, {}, THEIRS)
-        b = bring.board(_team(list(wins)), rows, "championsranked", engines=[])
+        b = bring.board(_team(list(wins)), rows, "championsranked", engines=[], prior={})
         best = bring.best_three(b, THEIRS)[0]
         self.assertEqual(set(best["trio"]), {"a", "b", "c"})
 
     def test_two_megas_are_kept_apart(self):
         wins = {"Charizard-Mega-Y": set(THEIRS[:3]), "Garchomp-Mega": set(THEIRS[3:]), "c": {"t1"}, "d": {"t4"}}
         rows = _rows(wins, {}, THEIRS)
-        b = bring.board(_team(list(wins)), rows, "championsranked", engines=[])
+        b = bring.board(_team(list(wins)), rows, "championsranked", engines=[], prior={})
         for r in bring.best_three(b, THEIRS):
             self.assertLessEqual(len(set(r["trio"]) & b.megas), 1)
 
     def test_held_stone_counts_as_a_mega(self):
         b = bring.board(_team(["Golisopod", "x", "y"], {"Golisopod": "Golisopite"}), _rows({}, {}, THEIRS),
-                        "championsranked", engines=[])
+                        "championsranked", engines=[], prior={})
         self.assertIn("Golisopod", b.megas)
 
     def test_setter_without_its_user_is_flagged(self):
         wins = {"Pelipper": set(THEIRS), "Barraskewda": set(), "c": set(THEIRS), "d": set(THEIRS)}
         rows = _rows(wins, {}, THEIRS)
         b = bring.board(_team(list(wins)), rows, "championsranked",
-                        engines=[("Rain", {"Pelipper"}, {"Barraskewda"})])
+                        engines=[("Rain", {"Pelipper"}, {"Barraskewda"})], prior={})
         notes = bring.warnings(b, ("Pelipper", "c", "d"), THEIRS, {}, "championsranked")
         self.assertTrue(any("Pelipper sets rain" in n for n in notes))
         best = bring.best_three(b, THEIRS)[0]["trio"]
@@ -78,7 +89,7 @@ class TestTwoMegaOptions(unittest.TestCase):
         mega = {"Raichu": {"t1", "t2", "t3"}, "Staraptor": {"t4", "t5", "t6"}, "c": set(), "d": set()}
         base = {"Raichu": {"t1"}, "Staraptor": {"t4", "t5"}}
         b = bring.board(team, _rows(mega, {}, THEIRS), "championsranked", engines=[],
-                        base_rows={None: _rows(base, {}, THEIRS)})
+                        base_rows={None: _rows(base, {}, THEIRS)}, prior={})
         self.assertEqual(bring.payoff_by(b, ("Raichu", "Staraptor", "c"), ("t1", "t2", "t3"))[1], "Raichu")
         self.assertEqual(bring.payoff_by(b, ("Raichu", "Staraptor", "c"), ("t4", "t5", "t6"))[1], "Staraptor")
         # Raichu evolving still leaves base Staraptor beating t4 and t5: worth more than either holder alone
@@ -97,7 +108,7 @@ class TestWeather(unittest.TestCase):
         sun = dict(wins, Venusaur={"t1", "t2", "t3", "t4", "t5", "t6"})
         self.b = bring.board(_team(list(wins)), _rows(wins, {}, THEIRS), "championsranked",
                              engines=[bring.Eng("Sun", {"Torkoal"}, {"Venusaur"}, "sun")],
-                             field_rows={"sun": _rows(sun, {}, THEIRS)})
+                             field_rows={"sun": _rows(sun, {}, THEIRS)}, prior={})
 
     def test_user_without_its_setter_is_marked_down_and_flagged(self):
         for r in bring.best_three(self.b, THEIRS)[:3]:
@@ -110,6 +121,14 @@ class TestWeather(unittest.TestCase):
         self.assertIn("Torkoal", best)
         self.assertIn("Venusaur", best)
         self.assertEqual(bring.lead_for(self.b, best, {}), "Torkoal")
+
+
+class TestLeadPrior(unittest.TestCase):
+    def test_strong_players_lead_breaks_an_even_matchup(self):
+        wins = {"a": {"t1"}, "b": {"t1"}, "c": set(), "d": set()}
+        b = bring.board(_team(list(wins)), _rows(wins, {}, THEIRS), "championsranked", engines=[],
+                        prior={"b": {"brought": 0.5, "lead": 0.6}, "a": {"brought": 0.5, "lead": 0.05}})
+        self.assertEqual(bring.lead_for(b, ("a", "b", "c"), {"t1": 1.0}), "b")
 
 
 class TestBringCount(unittest.TestCase):

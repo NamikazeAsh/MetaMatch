@@ -477,7 +477,8 @@ def _revenge(numbers):
 def fix_target(team, rows, guide):
     """{hole, swap} for the one fix that helps most, or None: the biggest hole is the most used threat nothing beats
     (else one that only one member beats); the member to swap is the one doing least against the top threats (beats,
-    plus half credit for safe switch ins), never the win condition, a setter of a core the team runs, the only hazard
+    plus half credit for safe switch ins), never the win condition, a setter of a core the team runs or its only
+    abuser, the only hazard
     setter or remover, Magic Bounce on a team with no removal, the Mega holder, or the hole's one answer. The pick
     itself comes from the Team Completer (fix_pick)."""
     hole = next((r for r in rows if not r["answers"]), None) or next((r for r in rows if len(r["answers"]) == 1), None)
@@ -485,6 +486,11 @@ def fix_target(team, rows, guide):
         return None
     keep = {guide.win["name"]} if guide.win else set()
     keep |= {st["name"] for e in guide.engines if e.complete for st in e.setters}
+    # A core's only abuser too: swapping out Venusaur leaves Torkoal setting sun for nothing
+    for e in guide.engines:
+        major = [u.name for u in e.users if u.major]
+        if e.complete and len(major) == 1:
+            keep.add(major[0])
     keep |= set(hole["answers"])
     h = guide.hazards or {}
     for side in ("setters", "removers"):
