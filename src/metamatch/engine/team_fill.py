@@ -32,11 +32,13 @@ MIN_STYLE_TEAMS = 15   # fewer real teams of a style than this, and its neighbou
 
 
 def looks_like_request(text):
-    """True for a few names or a style ("rain team with pelipper") rather than a Showdown paste or a pokepast.es link."""
+    """True for a few names or a style ("rain team with pelipper") rather than a Showdown paste, a pokepast.es link or
+    a MetaMatch share link."""
+    from metamatch import share
     from metamatch.engine.team_style import style_of
     from metamatch.utils import is_pokepaste_url
     text = (text or "").strip()
-    if not text or is_pokepaste_url(text) or PASTE_RE.search(text):
+    if not text or is_pokepaste_url(text) or share.code_in(text) or PASTE_RE.search(text):
         return False
     return bool(find_pokemon(text)) or style_of(text) is not None
 

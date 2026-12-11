@@ -326,6 +326,14 @@ Sassy Nature
 
 def load_team(pokemon_data, fmt_id):
     """Analyses a paste into session state. Returns the team id, or None after showing an error."""
+    from metamatch import share
+    code = share.code_in(pokemon_data)
+    if code:
+        got = share.decode(code)
+        if not got:
+            st.error("That share link is broken or cut off. Ask for the link again.")
+            return None
+        pokemon_data, fmt_id = got
     if is_pokepaste_url(pokemon_data):
         with st.spinner("Fetching team from pokepast.es..."):
             fetched = fetch_pokepaste(pokemon_data)
@@ -768,6 +776,22 @@ def _sample_toast():
 def team_page():
     """The dashboard for the team in session, or the one named by ?t=<id> (refresh, bookmark, second tab)."""
     _sample_toast()
+    shared = st.query_params.get("s")
+    if shared:
+        # A share link carries the team itself: open it as this visitor's own team, at its own /team?t= link. On the
+        # live site, wait the moment it takes for this browser's saved teams to arrive, so it joins their recent list
+        if config.BROWSER_SAVE and not storage.enabled():
+            from metamatch import browser_store
+            browser_store.mount()
+            st.caption("Loading the shared team...")
+            st.stop()
+        from metamatch import share
+        got = share.decode(shared)
+        if not got:
+            team_empty_state("This share link is broken or cut off. Ask for the link again, or paste the team on Home.")
+            return
+        open_team(*got)
+        return
     linked = st.query_params.get("t")
     if linked and st.session_state.get("team_id") != linked and config.BROWSER_SAVE and not storage.enabled():
         # A team link in a new visit: wait the moment it takes for this browser's saved teams to arrive

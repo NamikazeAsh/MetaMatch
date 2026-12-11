@@ -158,6 +158,7 @@ The home page: what the ladder is doing this month, for any format.
 
 * **Every tool in the top bar,** each with a "How it works" guide.
 * **Every team has its own link** that survives refresh, bookmarks and Back.
+* **Share a team:** one link opens your team and its full analysis for anyone.
 * **Recent teams in the sidebar,** each with its own coach chat.
 * **A sample team for every format** to try things out.
 * **A one minute guided tour** for first time visitors.

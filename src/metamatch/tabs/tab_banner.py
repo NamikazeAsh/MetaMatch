@@ -79,6 +79,15 @@ STYLE = """
 .bn-chip { font-size:0.74rem; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid; }
 .bn-chip.ok { color:#5fd38d; background:rgba(95,211,141,0.12); border-color:rgba(95,211,141,0.28); }
 .bn-chip.no { color:#ffd866; background:rgba(255,216,102,0.10); border-color:rgba(255,216,102,0.28); }
+/* Share: a cyan pill at the end of the chips row; clicking copies the team's share link */
+.bn-share { display:inline-flex; align-items:center; gap:6px; font:inherit; font-size:0.74rem; font-weight:800; cursor:pointer;
+  padding:3px 12px 3px 9px; border-radius:999px; color:#7fe6ff; background:rgba(0,212,255,0.10); border:1px solid rgba(0,212,255,0.35);
+  transition:background .15s ease, border-color .15s ease, color .15s ease; }
+.bn-share:hover, .bn-share:focus-visible { color:#fff; background:rgba(0,212,255,0.2); border-color:rgba(0,212,255,0.7); outline:none; }
+.bn-share i { width:13px; height:13px; background:currentColor; flex-shrink:0;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2013a5%205%200%200%200%207.54.54l3-3a5%205%200%200%200-7.07-7.07l-1.72%201.71%22/%3E%3Cpath%20d%3D%22M14%2011a5%205%200%200%200-7.54-.54l-3%203a5%205%200%200%200%207.07%207.07l1.71-1.71%22/%3E%3C/svg%3E") center / contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2013a5%205%200%200%200%207.54.54l3-3a5%205%200%200%200-7.07-7.07l-1.72%201.71%22/%3E%3Cpath%20d%3D%22M14%2011a5%205%200%200%200-7.54-.54l-3%203a5%205%200%200%200%207.07%207.07l1.71-1.71%22/%3E%3C/svg%3E") center / contain no-repeat; }
+.bn-share.done { color:#5fd38d; background:rgba(95,211,141,0.12); border-color:rgba(95,211,141,0.45); }
 .bn-team { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; padding:4px 22px 16px; }
 .bn-tile { position:relative; display:grid; grid-template-columns:88px minmax(0, 1fr); gap:14px; align-items:stretch; border-radius:18px;
   padding:14px 14px 12px; min-width:0; outline:none;
@@ -198,7 +207,7 @@ div[class*="st-key-bn_add"] button { width:100% !important; height:100% !importa
   font-weight:700 !important; box-shadow:none !important; }
 div[class*="st-key-bn_add"] button:hover { background:rgba(0,212,255,0.08) !important; border-color:rgba(0,212,255,0.6) !important; color:#fff !important; }
 /* The Back and Forward listener (team_edit.follow_history) draws nothing; keep it out of the page flow */
-.st-key-mm_team_history { position:absolute !important; width:0 !important; height:0 !important; overflow:hidden; }
+.st-key-mm_team_history, .st-key-bn_share_copy { position:absolute !important; width:0 !important; height:0 !important; overflow:hidden; }
 @media (max-width: 1100px) { .st-key-bn_grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .st-key-bn_grid { grid-template-columns:minmax(0, 1fr); padding:4px 14px 14px; } }
 </style>
@@ -398,6 +407,47 @@ def _stats(team, rows, facts, coverage, weakness, type_map):
             f'<div style="min-width:0"><div class="bn-lbl">Speed</div><div class="bn-txt">{speed_txt}</div></div></div></div>')
 
 
+# Copies the share link in the browser, with no rerun: "Link copied" for two seconds, or a prompt to copy by hand
+# where the clipboard is blocked. Streamlit strips onclick from st.html, so one listener on the page handles the pill
+_COPY_JS = """
+export default function () {
+  const g = window.__mmShare || (window.__mmShare = {})
+  if (g.on) return
+  g.on = true
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest && ev.target.closest(".bn-share")
+    if (!b) return
+    const link = b.dataset.link, label = b.querySelector("span")
+    const done = () => {
+      b.classList.add("done"); label.textContent = "Link copied"
+      setTimeout(() => { b.classList.remove("done"); label.textContent = "Share" }, 2000)
+    }
+    const copy = navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()
+    copy.then(done).catch(() => window.prompt("Copy this link", link))
+  })
+}
+"""
+_COPY = None
+
+
+def _share_pill(format_id):
+    """The Share pill: a link that opens this team and its analysis for anyone (share.py)."""
+    from metamatch import share
+    paste = st.session_state.get("pokemon_data")
+    if not paste:
+        return ""
+    return (f'<button type="button" class="bn-share" data-link="{escape(share.link(paste, format_id))}">'
+            f'<i></i><span>Share</span></button>')
+
+
+def _mount_copy():
+    """The page's listener for the Share pill (draws nothing)."""
+    global _COPY
+    if _COPY is None:
+        _COPY = st.components.v2.component("mm_share_copy", html="<span></span>", js=_COPY_JS)
+    _COPY(key="bn_share_copy", height=0)
+
+
 EDIT = "bn_editing"   # the member whose pencil was clicked ("" for Add a Pokémon)
 
 
@@ -433,7 +483,9 @@ def render(team, coverage, weakness, type_map, team_name=None):
     editing = st.session_state.pop(EDIT, None)
     with st.container(key="bn_wrap"):
         st.html(STYLE + f'<div class="bn-top"><div><div class="bn-k">{escape(kicker)}</div>'
-                        f'<div class="bn-t">{escape(archetype(team))}</div><div class="bn-chips">{chips}</div></div>{_score_ring(score)}</div>')
+                        f'<div class="bn-t">{escape(archetype(team))}</div><div class="bn-chips">{chips}{_share_pill(format_id)}</div></div>'
+                        f'{_score_ring(score)}</div>')
+        _mount_copy()
         with st.container(key="bn_grid"):
             for i, p in enumerate(team.values()):
                 with st.container(key=f"bn_cell_{i}"):

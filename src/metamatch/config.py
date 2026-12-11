@@ -48,6 +48,8 @@ BROWSER_SAVE = not LOCAL_MODE and os.environ.get("METAMATCH_BROWSER_SAVE", "1") 
 CHAT_ENABLED = os.environ.get("METAMATCH_CHAT", "1" if LOCAL_MODE else "0") != "0"
 # Each team keeps its last this many chat messages (user and coach together), on disk or in the browser
 CHAT_KEEP_MESSAGES = 10
+# Where share links point (share.py): the live site, so a link made on a local copy still opens for anyone
+PUBLIC_URL = os.environ.get("METAMATCH_PUBLIC_URL", "https://metamatch.streamlit.app").rstrip("/")
 
 # Champions replaces EVs with stat points: 66 total, 32 max per stat, level 50, IVs fixed at 31
 CHAMPIONS_SP_TOTAL = 66
