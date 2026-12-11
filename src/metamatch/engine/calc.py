@@ -16,6 +16,10 @@ from pathlib import Path
 ENGINE_DIR = Path(__file__).resolve().parent
 SERVER = ENGINE_DIR / "calc_server.js"
 CHUNK = 32  # requests in flight per round trip
+# A batch normally answers in about 10 ms. If Node stops answering, this watchdog kills it so the read returns: the
+# batch comes back empty and the next call starts a fresh process, instead of every session waiting forever behind
+# the lock
+READ_TIMEOUT = 20.0
 
 
 class CalcClient:
@@ -74,6 +78,9 @@ class CalcClient:
 
             writer = threading.Thread(target=write, daemon=True)
             writer.start()
+            watchdog = threading.Timer(READ_TIMEOUT, _kill, args=(proc,))
+            watchdog.daemon = True
+            watchdog.start()
             by_id = {}
             try:
                 for _ in ids:
@@ -83,8 +90,11 @@ class CalcClient:
                     resp = json.loads(line)
                     by_id[resp.get("id")] = resp
             except (OSError, ValueError):
+                watchdog.cancel()
+                print("Damage calc stopped answering; restarting it on the next call")
                 self.close()
                 return [None] * len(requests)
+            watchdog.cancel()
             writer.join()
             if failed:
                 self.close()
@@ -98,6 +108,12 @@ class CalcClient:
         if self._proc and self._proc.poll() is None:
             self._proc.kill()
         self._proc = None
+
+
+def _kill(proc):
+    """The watchdog: a calc process that hasn't answered in READ_TIMEOUT seconds is stopped."""
+    if proc.poll() is None:
+        proc.kill()
 
 
 def _install_package():

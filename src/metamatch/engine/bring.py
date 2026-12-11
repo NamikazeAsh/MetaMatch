@@ -175,7 +175,17 @@ def field_rows_for(team, sets, fmt, engines=None):
 
 def _wl(b, trio, evolved=None):
     """(win, lose) sets for a three: under its field when it brings a setter, else in clear conditions; a stone
-    holder other than `evolved` plays in base form when its base results are known."""
+    holder other than `evolved` plays in base form when its base results are known. Worked out once per three and
+    Mega choice (the same for every opponent); callers only read the sets."""
+    memo = b.__dict__.setdefault("_wl_memo", {})
+    key = (tuple(trio), evolved)
+    hit = memo.get(key)
+    if hit is None:
+        hit = memo[key] = _wl_uncached(b, trio, evolved)
+    return hit
+
+
+def _wl_uncached(b, trio, evolved=None):
     mode = _mode(b, trio)
     win, lose, ins = b.modes[mode] if mode else (b.win, b.lose, b.ins)
     held = [m for m in trio if m in b.megas and m != evolved]
@@ -342,6 +352,14 @@ def model_scores(rows, m=None):
     return total
 
 
+def _trio_cost(b, trio):
+    """The penalty minus the extras for a three: the same against every opponent, so worked out once."""
+    memo = b.__dict__.setdefault("_cost_memo", {})
+    if trio not in memo:
+        memo[trio] = _penalty(b, trio) - _extras(b, trio)
+    return memo[trio]
+
+
 def best_three(b, theirs, likely=None, hand=False):
     """[{trio, worst, expected, wins, score}] best first, against the names in `theirs`. `likely`: {frozenset(their
     trio): weight}; without it every trio of theirs counts the same. With a learned model (bring_model.json) the
@@ -350,22 +368,44 @@ def best_three(b, theirs, likely=None, hand=False):
     theirs = [t for t in theirs if t]
     if len(b.members) < 3 or len(theirs) < 3:
         return []
+    import numpy as np
     their_trios = list(combinations(theirs, 3))
     weights = likely or {frozenset(t): 1 / len(their_trios) for t in their_trios}
+    # Their threes as rows over their six (1 where the Pokemon is in it), and each one's weight; a weighted three of
+    # Pokemon outside their six (never the case for likely_brought) still counts in the Mega choice below
+    col = {t: i for i, t in enumerate(dict.fromkeys(theirs))}
+    their_keys = [frozenset(t) for t in their_trios]
+    inc = np.zeros((len(their_trios), len(col)))
+    for i, t in enumerate(their_trios):
+        for x in t:
+            inc[i, col[x]] += 1
+    w_of = np.array([weights.get(k, 0.0) for k in their_keys])
+    others = [(k, w) for k, w in weights.items() if k not in set(their_keys)]
+    seen = set(their_keys)
+    if len(seen) < len(their_keys):   # a name twice in their six: count each distinct three's weight once
+        w_of = np.array([weights.get(k, 0.0) if their_keys.index(k) == i else 0.0 for i, k in enumerate(their_keys)])
     out = []
+    names = list(col)
     for trio in _trios(b):
-        pen = _penalty(b, trio) - _extras(b, trio)
-        values = {frozenset(t): payoff(b, trio, t) for t in their_trios}
-        worst = min(values.values()) - pen
-        expected = sum(w * values.get(k, 0.0) for k, w in weights.items()) - pen
-        # The Mega to evolve: the choice worth most against what they're likely to bring
+        pen = _trio_cost(b, trio)
+        mine = tuple(trio)
         evos = _evolutions(b, trio)
-        mega = max(evos, key=lambda e: sum(w * sum(_unit(b, tuple(trio), e, x) for x in k)
-                                           for k, w in weights.items())) if evos != [None] else None
-        if mega is None:
+        # Value of each Mega choice against each of their six, then against each of their threes
+        unit = np.array([[_unit(b, mine, e, x) for x in names] for e in evos])
+        per_three = unit @ inc.T                      # (Mega choice, their three)
+        best = per_three.max(axis=0)                  # the better Mega choice against each three
+        worst = float(best.min()) - pen
+        expected = float(best @ w_of) - pen
+        # The Mega to evolve: the choice worth most against what they're likely to bring
+        if evos != [None]:
+            pull = per_three @ w_of + np.array([sum(w * sum(_unit(b, mine, e, x) for x in k) for k, w in others)
+                                                for e in evos])
+            mega = evos[int(np.argmax(pull))]
+        else:
             mega = next((m for m in trio if m in b.megas), None)
+        win = _wl(b, trio, mega)[0]
         out.append({"trio": trio, "worst": worst, "expected": expected, "mega": mega,
-                    "wins": sum(len(_wl(b, trio, mega)[0][m] & set(theirs)) for m in trio)})
+                    "wins": sum(len(win[m] & set(theirs)) for m in trio)})
     # Worst case and expected value count together: ranking by the worst case alone let one rare matchup (the only
     # answer to their Primarina) outweigh a three twice as strong on average
     out.sort(key=lambda x: (round(x["worst"] + x["expected"], 6), round(x["worst"], 6), x["wins"]), reverse=True)

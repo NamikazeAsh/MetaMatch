@@ -151,6 +151,17 @@ def pokeSlugify(name):
         
     return name
 
+# PokeAPI lookups that failed aren't tried again for a while, so an unknown name or an outage doesn't block every
+# rerun for the request's timeout
+API_RETRY_AFTER = 300
+_api_failed = {}
+
+
+def _api_recently_failed(key):
+    t = _api_failed.get(key)
+    return t is not None and time.monotonic() - t < API_RETRY_AFTER
+
+
 def fetch_pokemon_data(name):
     """
     Fetches full Pokemon data (types, stats, sprites) with caching.
@@ -163,6 +174,8 @@ def fetch_pokemon_data(name):
         if isinstance(cached, dict) and 'stats' in cached:
             return cached
 
+    if _api_recently_failed(slug):
+        return None
     url = f"https://pokeapi.co/api/v2/pokemon/{slug}"
     try:
         res = requests.get(url, timeout=5)
@@ -181,7 +194,7 @@ def fetch_pokemon_data(name):
             return processed_data
     except Exception as e:
         print(f"Error fetching {name}: {e}")
-
+    _api_failed[slug] = time.monotonic()
     return None
 
 def sp_to_ev(sp):
@@ -225,10 +238,13 @@ def fetch_move_data(move_name):
         if isinstance(cached, dict) and 'type' in cached:
             return cached
 
+    if _api_recently_failed(cache_key):
+        return default
     url = f"https://pokeapi.co/api/v2/move/{slug}"
     try:
         res = requests.get(url, timeout=3)
         if res.status_code != 200:
+            _api_failed[cache_key] = time.monotonic()
             return default
 
         data = res.json()
@@ -242,6 +258,7 @@ def fetch_move_data(move_name):
         save_cache(API_CACHE)
         return processed
     except Exception:
+        _api_failed[cache_key] = time.monotonic()
         return default
 
 

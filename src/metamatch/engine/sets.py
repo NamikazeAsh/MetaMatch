@@ -6,7 +6,7 @@ tera), not whole sets, so each field is picked independently. Anything the user
 already knows (a revealed item, ability or move) overrides the prior.
 """
 from metamatch import config
-from metamatch.auditor import load_all_ratings, load_chaos_data
+from metamatch.auditor import data_version, load_all_ratings, load_chaos_data
 from metamatch.engine.dex import BATTLE_ONLY, dex_for_format, to_id
 from metamatch.utils import calculate_speed
 
@@ -113,10 +113,40 @@ def _stats_twin(name, format_id):
     return base["name"]
 
 
+# Parsed Speed spreads per (name, format), for the stats files' current version: every usual set, Speed Tiers and the
+# guide's Speed lines parse the same few hundred spreads, many times per page
+_speed_memo = {}
+
+
+def _memo(format_id):
+    """This format's memo for the stats files as they are now; a new version starts an empty one."""
+    version = data_version(format_id)
+    hit = _speed_memo.get(format_id)
+    if not hit or hit[0] != version:
+        hit = _speed_memo[format_id] = (version, {})
+    return hit[1]
+
+
 def speed_spreads(name, format_id, entry=None):
-    """{speed stat: [(raw spread, share of sets)]}: the ladder spreads behind each final Speed (ignores Scarf)."""
+    """{speed stat: [(raw spread, share of sets)]}: the ladder spreads behind each final Speed (ignores Scarf).
+    Treat the result as read only."""
     if entry is None:
-        _, entry = chaos_entry(name, format_id)
+        entry = chaos_entry(name, format_id)[1]
+        return _memoized(format_id, ("spreads", name), entry, lambda: _speed_spreads(name, format_id, entry))
+    return _speed_spreads(name, format_id, entry)
+
+
+def _memoized(format_id, key, entry, work):
+    """work() for this usage entry, worked out once: kept with the entry it came from and reused only for that same
+    entry object, so a reloaded or substituted stats file (a test's fake data) is never answered from the old one."""
+    memo = _memo(format_id)
+    hit = memo.get(key)
+    if hit is None or hit[0] is not entry:
+        hit = memo[key] = (entry, work())
+    return hit[1]
+
+
+def _speed_spreads(name, format_id, entry):
     dex = dex_for_format(format_id)
     species = dex.species(name) if dex else None
     if not entry or not species:
@@ -168,6 +198,10 @@ def likely_set(name, format_id, known=None):
     teras = _ranked(entry.get("Tera Types", {}), total)
 
     nature, evs = _parse_spread(spreads[0][0]) if spreads else ("Serious", {s: 0 for s in STATS})
+    # Speed shares and Booster Energy's Speed share parse every spread: worked out once per Pokemon and stats version
+    speeds, booster = _memoized(format_id, ("speed", key), entry, lambda: (
+        speed_distribution(key, format_id, entry),
+        booster_speed_share(entry, dex.species(key), config.format_game(format_id), total)))
 
     if known.get("item"):
         item, item_share = known["item"], 1.0
@@ -221,10 +255,9 @@ def likely_set(name, format_id, known=None):
         "tera": (teras[0][0].capitalize(), teras[0][1]) if teras else None,
         "scarf_share": 1.0 if to_id(item or "") == "choicescarf" and known.get("item") else
                        0.0 if known.get("item") else dict(items).get("choicescarf", 0.0),
-        "speeds": speed_distribution(key, format_id, entry),
+        "speeds": list(speeds),
         # Booster Energy that lands on Speed (x1.5), mixed in like Choice Scarf; a revealed item settles it
-        "booster_share": (0.0 if known.get("item") and to_id(known["item"]) != "boosterenergy" else
-                          booster_speed_share(entry, dex.species(key), config.format_game(format_id), total)),
+        "booster_share": 0.0 if known.get("item") and to_id(known["item"]) != "boosterenergy" else booster,
     }
 
 

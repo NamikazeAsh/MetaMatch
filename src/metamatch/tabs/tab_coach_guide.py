@@ -344,14 +344,60 @@ div[class*="st-key-y3_fix_"] button p { font-size: .78rem !important; font-weigh
 div[class*="st-key-y3_fix_"] button:hover { background: #ffd27a !important; color: #1a1404 !important; border-color: #ffd27a !important; }
 @media (max-width: 900px) { .y3 { grid-template-columns: minmax(0, 1fr); } .y3-cut { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .y3-mon { min-width: 72px; } .y3-mon img { width: 68px; height: 68px; } }
+/* While Your three works in the background: a calm placeholder in the same panel */
+.y3-wait { display:flex; align-items:center; gap:16px; padding:18px 20px; border-radius:18px; margin:4px 0 6px;
+  background:linear-gradient(145deg, #1b2130, #141924); border:1px solid rgba(34,211,238,.14);
+  box-shadow:10px 10px 24px rgba(0,0,0,.4), inset 1px 1px 0 rgba(255,255,255,.04); }
+.y3-wait-orb { width:46px; height:46px; border-radius:50%; flex-shrink:0;
+  background:conic-gradient(from 0deg, #22d3ee, rgba(34,211,238,.08) 70%, #22d3ee);
+  -webkit-mask:radial-gradient(circle, transparent 15px, #000 16px); mask:radial-gradient(circle, transparent 15px, #000 16px);
+  animation:y3spin 1.1s linear infinite; }
+.y3-wait-t { font-weight:700; color:#e6eaf2; font-size:.92rem; }
+.y3-wait-bar { width:min(320px, 60vw); height:5px; border-radius:999px; background:rgba(255,255,255,.07); overflow:hidden; margin-top:9px; }
+.y3-wait-bar i { display:block; height:100%; width:38%; border-radius:999px;
+  background:linear-gradient(90deg, transparent, #22d3ee, transparent); animation:y3slide 1.4s ease-in-out infinite; }
+@keyframes y3spin { to { transform:rotate(360deg); } }
+@keyframes y3slide { 0% { transform:translateX(-110%); } 100% { transform:translateX(280%); } }
+@media (prefers-reduced-motion: reduce) { .y3-wait-orb, .y3-wait-bar i { animation:none; } }
 </style>"""
 
 
-@st.cache_data(show_spinner=False, max_entries=16)
-def _threes(team_json, format_id, stats_month):
-    """Your pick of three against every ladder team, cached per team (engine/bring.meta_threes)."""
+def _three_job(team_json, format_id, month):
+    """Your pick of three against every ladder team (engine/bring.meta_threes), as a background job (metamatch.jobs):
+    it takes 10 to 30 seconds, and a job keeps going when the user clicks around instead of restarting from zero.
+    Keyed by the team and the stats files' version, so a data update works it out again."""
+    from metamatch import jobs
+    from metamatch.auditor import data_version
+    key = ("your_three", team_json, format_id, month, data_version(format_id))
+    return key, jobs.submit(key, _run_threes, team_json, format_id)
+
+
+def _run_threes(team_json, format_id):
     from metamatch.engine import bring
-    return bring.meta_threes(json.loads(team_json), format_id)
+    try:
+        return bring.meta_threes(json.loads(team_json), format_id)
+    except Exception as e:   # a section of the guide: a failure draws nothing rather than an error
+        print(f"Your three failed: {e}")
+        return None
+
+
+def start_your_three(team, format_id, month):
+    """Starts Your three in the background as soon as a Champions Ranked team opens, before the guide draws."""
+    from metamatch.engine import bring
+    if bring.applies(format_id):
+        _three_job(json.dumps(team, sort_keys=True, default=str), format_id, month)
+
+
+@st.fragment(run_every=1.0)
+def _three_wait(key):
+    """The placeholder while Your three works: checks the job every second and redraws the page once it's done."""
+    from metamatch import jobs
+    fut = jobs.get(key)
+    if fut is None or fut.done():
+        st.rerun()
+    st.html(STYLE + THREE_STYLE + '<div class="cg-head y3-h">Your three</div>'
+            '<div class="y3-wait"><div class="y3-wait-orb"></div><div><div class="y3-wait-t">Testing your threes against '
+            'the ladder</div><div class="y3-wait-bar"><i></i></div></div></div>')
 
 
 def _trio_html(trio, lead, mega=None):
@@ -370,13 +416,14 @@ def _minis(names, cls=""):
 def _your_three(team, format_id, month):
     """Champions Ranked: the three to bring most often, the counterpick threes and what they're for, and which
     members rarely make the cut."""
+    from metamatch import jobs
     team_json = json.dumps(team, sort_keys=True, default=str)
-    with st.spinner("Testing your threes against the ladder..."):
-        try:
-            m = _threes(team_json, format_id, month)
-        except Exception as e:   # a section of the guide: never let it break the rest
-            print(f"Your three failed: {e}")
-            m = None
+    key, fut = _three_job(team_json, format_id, month)
+    if not fut.done():
+        with st.container(key="y3_group"):
+            _three_wait(key)
+        return
+    m = jobs.result(fut)
     if not m:
         return
     main, ans = m["main"], m["answers"]

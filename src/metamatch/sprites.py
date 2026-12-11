@@ -5,6 +5,7 @@ Each sprite is downloaded once into static/sprites and then served by Streamlit'
 stop calling PokeAPI for every image. Formes without a HOME render yet (the new Champions Megas) fall back to
 Showdown's dex art, then its pixel sprite, and only then to the base species.
 """
+import time
 from pathlib import Path
 
 import requests
@@ -20,6 +21,19 @@ TIMEOUT = 5
 
 _saved: set[str] = set()
 _missing: set[str] = set()   # ids with no sprite anywhere, remembered for this run only
+# Downloads that failed (server down, timeout, an error page) aren't tried again for a while: a page draws the same
+# missing sprite on every rerun, and each try blocked the page for up to TIMEOUT seconds
+RETRY_AFTER = 300
+_failed: dict[str, float] = {}
+
+
+def _recently_failed(key):
+    t = _failed.get(key)
+    return t is not None and time.monotonic() - t < RETRY_AFTER
+
+
+def _fail(key):
+    _failed[key] = time.monotonic()
 
 
 def sprite_ids(name: str) -> tuple[str, str]:
@@ -31,17 +45,21 @@ def sprite_ids(name: str) -> tuple[str, str]:
 
 
 def _download(sprite_id: str) -> bool:
+    if _recently_failed(sprite_id):
+        return False
     for source in SOURCES:
         try:
             r = requests.get(f"{REMOTE}{source}/{sprite_id}.png", timeout=TIMEOUT)
         except requests.RequestException:
+            _fail(sprite_id)
             return False
         if r.status_code == 200 and r.headers.get("content-type", "").startswith("image/"):
             SPRITE_DIR.mkdir(parents=True, exist_ok=True)
             (SPRITE_DIR / f"{sprite_id}.png").write_bytes(r.content)
             return True
         if r.status_code != 404:
-            return False   # the server is down: try again on a later run rather than remember it as missing
+            _fail(sprite_id)   # the server is down: try again in a few minutes rather than remember it as missing
+            return False
     _missing.add(sprite_id)
     return False
 
@@ -90,11 +108,17 @@ _icon_cache: dict = {}
 
 
 def _fetch(url):
+    """The file at `url`, or None; a failed URL isn't tried again for RETRY_AFTER seconds."""
+    if _recently_failed(url):
+        return None
     try:
         r = requests.get(url, timeout=TIMEOUT)
-        return r.content if r.status_code == 200 else None
+        if r.status_code == 200:
+            return r.content
     except requests.RequestException:
-        return None
+        pass
+    _fail(url)
+    return None
 
 
 def _spritenums():

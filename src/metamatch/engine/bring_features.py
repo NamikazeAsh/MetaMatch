@@ -34,6 +34,34 @@ def habit(name, table, fmt):
     return table.get(trios._species(name, fmt), 1 / 3)
 
 
+def _per_three(b, t, mega, member_habit):
+    """What a three's features need, worked out once per three and Mega choice (the same for every opponent): how
+    many of its members beat, lose to and switch into each name, and its fixed features (Megas, weather pair, jobs,
+    habits)."""
+    from metamatch.engine import bring
+    memo = b.__dict__.setdefault("_feat_memo", {})
+    key = (t, mega, id(member_habit))
+    hit = memo.get(key)
+    if hit is None:
+        win, lose, ins = bring._wl(b, t, mega)
+        wins, loses, safe = Counter(), Counter(), set()
+        for m in t:
+            wins.update(win[m])
+            loses.update(lose[m])
+            safe |= set(ins.get(m, ()))
+        st = set(t)
+        megas = len(st & b.megas)
+        pr = [member_habit[m] for m in t]
+        fixed = [float(megas == 1), float(megas == 0), float(megas >= 2),
+                 float(any(st & e.setters and st & e.users for e in b.engines)),
+                 float(any(m in e.users and not st & e.setters for e in b.engines for m in st)),
+                 float(any(st & e.setters and not st & e.users for e in b.engines)),
+                 *[float(any(b.roles.get(m, {}).get(j) for m in t)) for j in ("hazards", "removal", "pivot")],
+                 sum(pr), min(pr), max(pr)]
+        hit = memo[key] = (wins, loses, safe, fixed)
+    return hit
+
+
 def trio_features(b, theirs, likely, table, fmt, ranked=None):
     """(threes, rows): the threes best_three ranks (two Mega threes left out when it does) and one feature row each,
     in NAMES order. `ranked`: best_three's output when it's already worked out."""
@@ -41,26 +69,21 @@ def trio_features(b, theirs, likely, table, fmt, ranked=None):
     theirs = [t for t in theirs if t]
     ranked = bring.best_three(b, theirs, likely, hand=True) if ranked is None else ranked
     threes, rows = [], []
-    member_habit = {m: habit(m, table, fmt) for m in b.members}
+    habit_key = ("_habits", id(table), fmt)
+    member_habit = b.__dict__.get(habit_key)
+    if member_habit is None:
+        member_habit = b.__dict__[habit_key] = {m: habit(m, table, fmt) for m in b.members}
+    n = len(theirs) or 1
     for x in ranked:
         t = tuple(x["trio"])
-        win, lose, ins = bring._wl(b, t, x.get("mega"))
-        st = set(t)
-        megas = len(st & b.megas)
-        pr = [member_habit[m] for m in t]
-        n = len(theirs) or 1
+        wins, loses, safe, fixed = _per_three(b, t, x.get("mega"), member_habit)
         rows.append([
             x["worst"], x["expected"],
-            sum(any(o in win[m] for m in t) for o in theirs) / n,
-            sum(sum(o in win[m] for m in t) >= 2 for o in theirs) / n,
-            sum(sum(o in lose[m] for m in t) >= 2 for o in theirs) / n,
-            sum(any(o in ins.get(m, ()) for m in t) for o in theirs) / n,
-            float(megas == 1), float(megas == 0), float(megas >= 2),
-            float(any(st & e.setters and st & e.users for e in b.engines)),
-            float(any(m in e.users and not st & e.setters for e in b.engines for m in st)),
-            float(any(st & e.setters and not st & e.users for e in b.engines)),
-            *[float(any(b.roles.get(m, {}).get(j) for m in t)) for j in ("hazards", "removal", "pivot")],
-            sum(pr), min(pr), max(pr)])
+            sum(wins[o] >= 1 for o in theirs) / n,
+            sum(wins[o] >= 2 for o in theirs) / n,
+            sum(loses[o] >= 2 for o in theirs) / n,
+            sum(o in safe for o in theirs) / n,
+            *fixed])
         threes.append(t)
     return threes, rows
 

@@ -425,6 +425,9 @@ def render(team, coverage, weakness, type_map, team_name=None):
     label = config.format_info(format_id)["label"]
     kicker = f"{label} team" + (f" · saved as {team_name}" if team_name else "")
     from metamatch.tabs import edit_member
+    from metamatch.tabs.tab_coach_guide import start_your_three
+    # Your three (Champions Ranked) takes a while: it starts in the background now, before any tab draws
+    start_your_three(team, format_id, _stats_month())
     # The pencil's callback names the member before the page draws, so the editor opens on that member even when a
     # click lands while an earlier run is still drawing
     editing = st.session_state.pop(EDIT, None)

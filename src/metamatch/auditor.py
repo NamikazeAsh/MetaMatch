@@ -1,16 +1,44 @@
 import json
+import time
 from functools import lru_cache
 from metamatch import config
 from metamatch.engine.dex import dex_for_format
+
+# A stats file's version (its modified time) is looked up at most this often. The usual set lookups ask for the
+# usage data thousands of times per page (Your three: about 12,000 times), and each look used to stat the file
+VERSION_TTL = 2.0
+_versions = {}
+
+
+def _version(path):
+    """The file's modified time, or None when it doesn't exist, re-read at most every VERSION_TTL seconds."""
+    now = time.monotonic()
+    hit = _versions.get(path)
+    if hit and now - hit[0] < VERSION_TTL:
+        return hit[1]
+    try:
+        v = path.stat().st_mtime
+    except OSError:
+        v = None
+    _versions[path] = (now, v)
+    return v
+
+
+def data_version(format_id):
+    """(main stats version, all ratings version): changes whenever either file does."""
+    return (_version(config.STATS_DIR / (config.format_info(format_id)["stats"] + ".json")),
+            _version(all_ratings_path(format_id)))
+
 
 def load_chaos_data(format_id=config.DEFAULT_FORMAT):
     """
     Loads the Chaos JSON data for a format. Cached per file version; treat the result as read only.
     """
     chaos_path = config.STATS_DIR / (config.format_info(format_id)["stats"] + ".json")
-    if not chaos_path.exists():
+    version = _version(chaos_path)
+    if version is None:
         return None
-    return _load_chaos_file(str(chaos_path), chaos_path.stat().st_mtime)
+    return _load_chaos_file(str(chaos_path), version)
 
 
 # Pokemon the top ladder rarely brings (Sceptile in National Dex) still have real sets in Smogon's all ratings stats.
@@ -41,9 +69,10 @@ def trim_all_ratings(low, high):
 def load_all_ratings(format_id=config.DEFAULT_FORMAT):
     """{name: entry} for the format's rarely used Pokemon (see trim_all_ratings), or {} without the file."""
     path = all_ratings_path(format_id)
-    if not path.exists():
+    version = _version(path)
+    if version is None:
         return {}
-    return _load_chaos_file(str(path), path.stat().st_mtime) or {}
+    return _load_chaos_file(str(path), version) or {}
 
 
 def format_roster(format_id, min_usage=0.001):
