@@ -78,3 +78,38 @@ class TestBringThreeWeights(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPreviousRegulation(unittest.TestCase):
+    """Games from the previous regulation count half, and only teams still legal now count at all."""
+
+    def setUp(self):
+        trios.clear_caches()
+        self.now = [{"team": ["A", "B", "C", "D", "E", "F"], "brought": ["A", "B", "C"], "lead": "A"}]
+        self.prev = [{"team": ["A", "B", "C", "D", "E", "F"], "brought": ["A", "B", "C"], "lead": "B"},
+                     {"team": ["A", "B", "C", "D", "E", "Gone"], "brought": ["A", "B", "Gone"], "lead": "Gone"}]
+        rows = {"fmt": self.now, "fmt_prev": self.prev}
+        self.patches = [
+            mock.patch.object(trios, "_corpus_rows", side_effect=lambda f: rows.get(f, [])),
+            mock.patch.object(trios, "_species", side_effect=lambda n, f: n),
+            mock.patch("metamatch.engine.team_fill._known", return_value={}),
+            mock.patch("metamatch.engine.team_fill._as_listed", side_effect=lambda n, f, k: None if n == "Gone" else n),
+        ]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        trios.clear_caches()
+
+    def test_half_weight_and_legal_only(self):
+        counts, leads = trios.replay_trios("fmt")
+        self.assertEqual(counts[frozenset("ABC")], 1 + trios.PREV_WEIGHT)
+        self.assertNotIn(frozenset(["A", "B", "Gone"]), counts)
+        self.assertEqual(trios.replay_games("fmt")[frozenset("ABC")], 2)
+
+    def test_lead_rates_weighted(self):
+        rates = trios.bring_rates("fmt", min_teams=1)
+        self.assertEqual(rates["A"]["teams"], 2)
+        self.assertAlmostEqual(rates["A"]["lead"], 1 / (1 + trios.PREV_WEIGHT))

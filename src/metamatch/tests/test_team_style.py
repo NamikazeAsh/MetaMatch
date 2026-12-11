@@ -95,15 +95,15 @@ if __name__ == "__main__":
     unittest.main()
 
 
-@unittest.skipUnless(HAS_STATS and load_chaos_data("championsuu"), "needs usage stats")
+@unittest.skipUnless(HAS_STATS and load_chaos_data("gen9championsou"), "needs usage stats")
 class TestClashes(unittest.TestCase):
     """Fill the rest never adds what works against the style, and the checklist names what does."""
 
     def test_rival_weather_setter_flagged_and_skipped(self):
         team, _ = team_fill.fill(["Torkoal"], FMT, style="rain")
         self.assertEqual([n for n, _ in ts.clashes(team, "rain", FMT)], ["Torkoal"])
-        team, _ = team_fill.fill(["Greninja"], "championsuu", style="rain")
-        self.assertEqual(ts.clashes(team, "rain", "championsuu"), [])
+        team, _ = team_fill.fill(["Greninja"], "gen9championsou", style="rain")
+        self.assertEqual(ts.clashes(team, "rain", "gen9championsou"), [])
 
     def test_trick_room_fill_stays_slow(self):
         team, filled = team_fill.fill(["Reuniclus"], FMT, style="trick_room")
@@ -112,7 +112,7 @@ class TestClashes(unittest.TestCase):
         self.assertTrue(ts.clash("Dragapult", "trick_room", FMT))
 
     def test_rare_setter_starts_a_style(self):
-        cards = ts.starters("snow", "championsuu")
+        cards = ts.starters("snow", "gen9championsou")
         self.assertTrue(cards and cards[0]["setter"])
 
     def test_roster_order_is_stable(self):

@@ -25,6 +25,7 @@ class Step:
     title: str
     text: str
     tab: str | None = None     # dashboard tab the step opens
+    tool: str | None = None    # Oak's Lab tool the step opens ("move-search" or "spread-lab")
     top: bool = False          # card at the top right, for targets low on the screen
 
 
@@ -52,12 +53,12 @@ STEPS = (
          "The tools live in the top bar (in the menu on a phone). No team yet? Build one from scratch here: start "
          "with a Pokémon you love, add the partners players really build with it, then analyze the team or take it "
          "to Showdown."),
-    Step("move-search", '[class*="st-key-move_search_select_"]', "Move Search",
+    Step("oaks-lab", '[class*="st-key-move_search_select_"]', "Oak's Lab: Move Search",
          "Pick a few moves and find every Pokémon that runs all of them, from Smogon sets and the ladder down to "
-         "hidden picks that learn them. Add any of them to your team in one click."),
-    Step("spread-lab", '[class*="st-key-slrow_"]', "Spread Lab",
+         "hidden picks that learn them. Add any of them to your team in one click.", tool="move-search"),
+    Step("oaks-lab", '[class*="st-key-slrow_"]', "Oak's Lab: Spread Lab",
          "Say what a Pokémon has to do: outspeed a threat, OHKO or 2HKO a target, survive a hit. It finds the smallest "
-         "spread that does all of it and checks it with the calculator."),
+         "spread that does all of it and checks it with the calculator.", tool="spread-lab"),
     Step("matchup-preview", '[class*="st-key-pv_theirs_"]', "Matchup Preview",
          "Paste the team you're about to face, even just the six names from team preview, to see every matchup. In "
          "Champions it also picks your three to bring."),
@@ -65,7 +66,7 @@ STEPS = (
          "Paste a Showdown replay link for a review of the game: team health turn by turn, what made each Pokémon "
          "faint, and the mistakes worth knowing."),
 )
-PAGES = ("home", "team", "quick-match", "move-search", "spread-lab", "matchup-preview", "replay-auditor")
+PAGES = ("home", "team", "quick-match", "oaks-lab", "matchup-preview", "replay-auditor")
 
 
 # --- State -------------------------------------------------------------------------------------

@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 WEIGHTS = {"hazards": 3.0, "setter": 2.5, "pivots": 1.5, "beats": 1.0, "outspeeds": 1.0, "rate": 0.0}
 RATE_GRID = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16]
-LOWER = {"gen9ou": "gen9uu", "gen9championsou": "gen9championsuu"}
+LOWER = {"gen9ou": "gen9uu"}
 
 
 def wilson(k, n, z=1.96):

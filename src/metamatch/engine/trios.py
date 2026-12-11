@@ -16,6 +16,7 @@ from itertools import combinations
 TOP_TEAMMATES = 10
 
 
+@lru_cache(maxsize=8192)
 def _species(name, fmt):
     from metamatch.engine.team_fill import species
     return species(name, fmt)
@@ -104,9 +105,13 @@ def ingame_cores(fmt, n=30):
     return out[:n]
 
 
+@lru_cache(maxsize=8192)
 def _usage(name, fmt):
     from metamatch.auditor import load_chaos_data
     return ((load_chaos_data(fmt) or {}).get(name) or {}).get("usage", 0)
+
+
+PREV_WEIGHT = 0.5   # a game from the previous regulation counts half as much as one from the current
 
 
 def _corpus_rows(fmt):
@@ -116,42 +121,70 @@ def _corpus_rows(fmt):
 
 
 @lru_cache(maxsize=8)
+def _prev_rows(fmt):
+    """The previous regulation's sides whose six are all in the current ranked data (so still legal now)."""
+    from metamatch.engine import team_fill
+    known = team_fill._known(fmt)
+    return tuple(r for r in _corpus_rows(fmt + "_prev")
+                 if all(team_fill._as_listed(n, fmt, known) for n in r.get("team") or []))
+
+
+def weighted_rows(fmt):
+    """[(side, weight)]: the current regulation's at 1, the previous regulation's still legal ones at PREV_WEIGHT."""
+    return [(r, 1.0) for r in _corpus_rows(fmt)] + [(r, PREV_WEIGHT) for r in _prev_rows(fmt)]
+
+
+@lru_cache(maxsize=8)
 def replay_trios(fmt):
-    """(Counter {species trio: games}, {species trio: Counter of leads}) from Showdown replays under the same rules,
-    counting only games where all three came in. Empty without replays."""
-    rows = _corpus_rows(fmt)
+    """(Counter {species trio: weighted games}, {species trio: Counter of leads}) from Showdown replays under the same
+    rules, counting only games where all three came in; previous regulation games count PREV_WEIGHT. Empty without
+    replays."""
     trios, leads = Counter(), {}
-    for r in rows:
+    for r, w in weighted_rows(fmt):
         brought = r.get("brought") or []
         if len(brought) != 3:
             continue
         key = frozenset(_species(n, fmt) for n in brought)
         if len(key) != 3:
             continue
-        trios[key] += 1
+        trios[key] += w
         if r.get("lead"):
-            leads.setdefault(key, Counter())[_species(r["lead"], fmt)] += 1
+            leads.setdefault(key, Counter())[_species(r["lead"], fmt)] += w
     return trios, leads
 
 
+@lru_cache(maxsize=8)
+def replay_games(fmt):
+    """Counter {species trio: games brought together}, whole games from both regulations, for display."""
+    games = Counter()
+    for r, _ in weighted_rows(fmt):
+        brought = r.get("brought") or []
+        key = frozenset(_species(n, fmt) for n in brought)
+        if len(brought) == 3 and len(key) == 3:
+            games[key] += 1
+    return games
+
+
+@lru_cache(maxsize=8)
 def bring_rates(fmt, min_teams=20):
     """{species: {"teams", "brought", "lead"}} from Showdown replays under the same rules: of the games where a side
-    brought three and had this Pokemon in its six, the share that brought it and the share that led with it. Only
-    Pokemon on at least `min_teams` such sides; no public source gives these for the game's own ladder."""
-    rows = _corpus_rows(fmt)
-    on, brought, led = Counter(), Counter(), Counter()
-    for r in rows:
+    brought three and had this Pokemon in its six, the share that brought it and the share that led with it
+    (previous regulation games weigh PREV_WEIGHT). "teams" counts whole sides. Only Pokemon on at least `min_teams`
+    such sides; no public source gives these for the game's own ladder."""
+    on, brought, led, sides = Counter(), Counter(), Counter(), Counter()
+    for r, w in weighted_rows(fmt):
         picked = r.get("brought") or []
         if len(picked) != 3:
             continue
         picked = {_species(n, fmt) for n in picked}
         for name in {_species(n, fmt) for n in r.get("team") or []}:
-            on[name] += 1
-            brought[name] += name in picked
+            on[name] += w
+            sides[name] += 1
+            brought[name] += w * (name in picked)
         if r.get("lead"):
-            led[_species(r["lead"], fmt)] += 1
-    return {name: {"teams": c, "brought": brought[name] / c, "lead": led[name] / c}
-            for name, c in on.items() if c >= min_teams}
+            led[_species(r["lead"], fmt)] += w
+    return {name: {"teams": sides[name], "brought": brought[name] / on[name], "lead": led[name] / on[name]}
+            for name in on if sides[name] >= min_teams}
 
 
 def popular_trios(fmt, n=12):
@@ -177,7 +210,7 @@ def popular_trios(fmt, n=12):
             "trio": tuple(sorted((shown.get(s, s) for s in key), key=lambda x: -_usage(x, fmt))),
             "core_rank": by_core[key] + 1 if key in by_core else None,
             "evidence": [(shown.get(m, m), shown.get(of, of), pos) for m, of, pos in (core["evidence"] if core else [])],
-            "games": counts.get(key) or None,
+            "games": replay_games(fmt).get(key) or None,
             "lead": shown.get(lead[0][0], lead[0][0]) if lead else None,
         })
     return out
@@ -205,5 +238,5 @@ def likely_brought(six, fmt, n=3):
 
 
 def clear_caches():
-    for f in (_lists, _ranks, ingame_cores, replay_trios):
+    for f in (_lists, _ranks, ingame_cores, replay_trios, replay_games, bring_rates, _prev_rows, _species, _usage):
         f.cache_clear()

@@ -277,6 +277,135 @@ def _guide(team_json, format_id, stats_month):
     return engine_guide.team_guide(team, format_id, _board(team_json, format_id, stats_month))
 
 
+THREE_STYLE = """<style>
+.y3 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; margin: 4px 0 10px; }
+.y3-hero { position: relative; padding: 18px 20px; border-radius: 18px; outline: none; cursor: help;
+  display: flex; flex-direction: column; justify-content: center;
+  background: radial-gradient(circle at 12% 0%, rgba(34,211,238,.18), transparent 55%), linear-gradient(145deg, #1c2232, #141924);
+  border: 1px solid rgba(34,211,238,.32); box-shadow: 0 12px 28px rgba(0,0,0,.42), inset 1px 1px 0 rgba(255,255,255,.05); }
+.y3-hero:hover, .y3-hero:focus { border-color: rgba(34,211,238,.6); }
+.y3-k { font: 800 .68rem system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #22d3ee; }
+.y3-trio { display: flex; gap: 22px; margin: 12px 0 8px; flex-wrap: wrap; }
+.y3-mon { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 108px; }
+.y3-mon img { width: 108px; height: 108px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.y3-mon b { font-size: .9rem; color: #fff; font-weight: 800; }
+.y3-lead { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); font: 800 .58rem system-ui, sans-serif;
+  letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: #04141a; background: #22d3ee;
+  box-shadow: 0 0 10px rgba(34,211,238,.5); }
+.y3-mega { position: absolute; bottom: 22px; right: 0; font: 800 .56rem system-ui, sans-serif; letter-spacing: .08em;
+  text-transform: uppercase; padding: 2px 7px; border-radius: 999px; color: #fff;
+  background: linear-gradient(90deg, #a855f7, #ec4899); box-shadow: 0 0 10px rgba(236,72,153,.45); }
+.y3-mode .y3-mega { bottom: 16px; font-size: .5rem; padding: 1px 5px; }
+.y3-sub { font-size: .9rem; color: #c9d1de; }
+.y3-sub b { color: #fff; font-size: 1.05rem; }
+.y3-hint { font-size: .72rem; font-weight: 700; color: #7fb8c9; margin-top: 4px; }
+.y3-pop { position: absolute; left: 14px; right: 14px; top: calc(100% + 10px); z-index: 40; padding: 12px 14px; border-radius: 14px;
+  background: #121722; border: 1px solid rgba(34,211,238,.38); box-shadow: 0 18px 40px rgba(0,0,0,.65);
+  opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .14s ease, transform .14s ease, visibility .14s; }
+.y3-hero:hover .y3-pop, .y3-hero:focus .y3-pop { opacity: 1; visibility: visible; transform: translateY(0); }
+.y3-pk { font: 800 .62rem system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #8fa1bf; margin: 2px 0 6px; }
+.y3-minis { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.y3-minis img { width: 36px; height: 36px; object-fit: contain; }
+.y3-minis.bad img { filter: grayscale(.2); opacity: .9; }
+.y3-minis.bad span { border-radius: 50%; background: rgba(248,113,113,.12); }
+.y3-modes { display: grid; gap: 12px; align-content: start; }
+.y3-mode { padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); }
+.y3-mh { display: flex; align-items: center; gap: 8px; }
+.y3-mk { font: 800 .6rem system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #9a8cff; }
+.y3-share { margin-left: auto; font-size: .74rem; font-weight: 800; color: #c9c2ff; padding: 1px 9px; border-radius: 999px;
+  background: rgba(154,140,255,.14); border: 1px solid rgba(154,140,255,.35); }
+.y3-vs { display: flex; align-items: center; gap: 4px; font-size: .82rem; color: #d6dbe6; margin: 4px 0 2px; flex-wrap: wrap; }
+.y3-vs img { width: 28px; height: 28px; object-fit: contain; }
+.y3-mode .y3-trio { gap: 10px; margin: 6px 0 0; }
+.y3-mode .y3-mon { min-width: 64px; }
+.y3-mode .y3-mon img { width: 56px; height: 56px; }
+.y3-mode .y3-mon b { font-size: .78rem; font-weight: 700; color: #d6dbe6; }
+.y3-mode .y3-lead { top: -6px; font-size: .52rem; padding: 1px 6px; }
+.y3-cut { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 4px 0 6px; }
+.y3-c { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; border-radius: 12px;
+  background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.06); }
+.y3-c img { width: 48px; height: 48px; object-fit: contain; }
+.y3-c b { font-size: .78rem; color: #e6edf7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.y3-c .bar { width: 80%; height: 4px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; }
+.y3-c .bar i { display: block; height: 100%; border-radius: 999px; background: #22d3ee; }
+.y3-c small { font-size: .7rem; color: #8fa1bf; }
+.y3-c.rare { border-color: rgba(255,193,7,.35); }
+.y3-c.rare img { filter: grayscale(.8); opacity: .55; }
+.y3-c.rare .bar i { background: #ffd27a; }
+.y3-c.rare small { color: #ffd27a; }
+div[class*="st-key-y3_fix_"] button { min-height: 30px !important; padding: 0 12px 0 10px !important; border-radius: 999px !important; color: #ffd27a !important; background: rgba(255,193,7,.07) !important; border: 1px solid rgba(255,193,7,.35) !important; }
+div[class*="st-key-y3_fix_"] button p { font-size: .78rem !important; font-weight: 700 !important; }
+div[class*="st-key-y3_fix_"] button:hover { background: #ffd27a !important; color: #1a1404 !important; border-color: #ffd27a !important; }
+@media (max-width: 900px) { .y3 { grid-template-columns: minmax(0, 1fr); } .y3-cut { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .y3-mon { min-width: 72px; } .y3-mon img { width: 68px; height: 68px; } }
+</style>"""
+
+
+@st.cache_data(show_spinner=False, max_entries=16)
+def _threes(team_json, format_id, stats_month):
+    """Your pick of three against every ladder team, cached per team (engine/bring.meta_threes)."""
+    from metamatch.engine import bring
+    return bring.meta_threes(json.loads(team_json), format_id)
+
+
+def _trio_html(trio, lead, mega=None):
+    """The three as sprites: the lead first with a Lead badge, a Mega badge on the one to Mega Evolve."""
+    order = ([lead] if lead in trio else []) + [m for m in trio if m != lead]
+    return '<div class="y3-trio">' + "".join(
+        f'<div class="y3-mon">{_img(m)}' + ('<span class="y3-lead">Lead</span>' if m == lead else "")
+        + ('<span class="y3-mega">Mega</span>' if m == mega else "")
+        + f'<b>{escape(m)}</b></div>' for m in order) + "</div>"
+
+
+def _minis(names, cls=""):
+    return f'<div class="y3-minis {cls}">' + "".join(f'<span title="{escape(n)}">{_img(n)}</span>' for n in names) + "</div>"
+
+
+def _your_three(team, format_id, month):
+    """Champions Ranked: the three to bring most often, the counterpick threes and what they're for, and which
+    members rarely make the cut."""
+    team_json = json.dumps(team, sort_keys=True, default=str)
+    with st.spinner("Testing your threes against the ladder..."):
+        try:
+            m = _threes(team_json, format_id, month)
+        except Exception as e:   # a section of the guide: never let it break the rest
+            print(f"Your three failed: {e}")
+            m = None
+    if not m:
+        return
+    main, ans = m["main"], m["answers"]
+    pop = ""
+    if ans["beats"]:
+        pop += f'<div class="y3-pk">Answers {len(ans["beats"])} of the 12 most used</div>{_minis(ans["beats"])}'
+    if ans["struggles"]:
+        pop += f'<div class="y3-pk">Needs help against</div>{_minis(ans["struggles"], "bad")}'
+    hero = (f'<div class="y3-hero" tabindex="0"><div class="y3-k">Your three</div>{_trio_html(main["trio"], main["lead"], main.get("mega"))}'
+            f'<div class="y3-sub">Best three against <b>{main["share"] * 100:.0f}%</b> of {m["n"]} ladder teams</div>'
+            f'<div class="y3-hint">Hover or tap for what it answers</div><div class="y3-pop">{pop}</div></div>')
+    modes = ""
+    for x in m["modes"]:
+        vs = (f'<div class="y3-vs">Against teams with {_minis(x["versus"])}'
+              f'{escape(" and ".join(x["versus"]))}</div>' if x["versus"] else
+              '<div class="y3-vs">Another three you bring often</div>')
+        modes += (f'<div class="y3-mode"><div class="y3-mh"><span class="y3-mk">Counterpick</span>'
+                  f'<span class="y3-share">{x["share"] * 100:.0f}%</span></div>{vs}{_trio_html(x["trio"], x["lead"], x.get("mega"))}</div>')
+    st.html(STYLE + THREE_STYLE + '<div class="cg-head">Your three</div>'
+            + f'<div class="y3">{hero}<div class="y3-modes">{modes}</div></div>')
+    from metamatch.engine.bring import RARE_CUT
+    cut = m["cut"]
+    cells = "".join(
+        f'<div class="y3-c{" rare" if v < RARE_CUT else ""}" title="{escape(n)} makes the three against {v * 100:.0f}% of teams">'
+        f'{_img(n)}<b>{escape(n)}</b><span class="bar"><i style="width:{v * 100:.0f}%"></i></span>'
+        f'<small>in {v * 100:.0f}%</small></div>' for n, v in cut.items())
+    st.html(THREE_STYLE + '<div class="cg-head">Who makes the cut</div>' + f'<div class="y3-cut">{cells}</div>')
+    rare = [n for n, v in cut.items() if v < RARE_CUT]
+    if rare:
+        with st.container(horizontal=True):
+            for i, n in enumerate(rare):
+                st.button(f"Find a replacement for {n}", key=f"y3_fix_{i}", icon=":material/person_search:",
+                          on_click=_open_recommendations, args=(n,))
+
+
 def _img(name):
     return f'<img src="{escape(get_sprite(name) or "")}" alt="">'
 
@@ -812,6 +941,10 @@ def render(type_map=None):
     st.markdown(STYLE + _win(g.win), unsafe_allow_html=True)
     if g.engines:
         st.markdown(STYLE + _engines(g.engines, type_map), unsafe_allow_html=True)
+    from metamatch.engine import bring
+    # Your three tests the team against every ladder team, the slowest part of the guide: its slot sits here, but
+    # it's filled after the rest has drawn, so the guide never waits on it
+    three_slot = st.container() if bring.applies(format_id) else None
     left, right = st.columns(2)
     with left:
         names = [p.get("Pokemon") for p in team.values()]
@@ -827,5 +960,8 @@ def render(type_map=None):
     st.markdown(STYLE + _combos(g.combos), unsafe_allow_html=True)
     with st.spinner("Looking for the swap that helps most..."):
         _fix(team, format_id, g, _stats_month())
+    if three_slot is not None:
+        with three_slot:
+            _your_three(team, format_id, _stats_month())
     st.caption(f"Matchups are one on one from full HP against each threat's most common set (top {g.n_threats} by "
                "usage). Hazards are shown above but not counted in matchups, and setup turns aren't simulated.")

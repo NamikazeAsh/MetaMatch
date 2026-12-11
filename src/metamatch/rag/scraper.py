@@ -11,7 +11,7 @@ import re
 from metamatch import config
 from metamatch.rag.chunking import header, html_paragraphs, join_dangling, split_paragraphs
 
-# Formats with their own analyses, by the mirror's file name (rag/cards.FORMAT_SOURCE); Champions UU reads OU's
+# Formats with their own analyses, by the mirror's file name (rag/cards.FORMAT_SOURCE)
 INDEXED = {"gen9ou": "gen9ou", "gen9uu": "gen9uu", "gen9natdex": "gen9nationaldex", "gen9championsou": "championsou"}
 
 

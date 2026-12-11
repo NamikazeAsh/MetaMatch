@@ -60,7 +60,7 @@ graph TD
         FLASH["MetaFlash"]
         DASH["Team banner, Threat Board, Team Completer, Speed Tiers, matrices, audit"]
         GUIDE["Coach Guide"]
-        TOOLS["Spread Lab, Matchup Preview, Quick Match, Move Search, Replay Auditor"]
+        TOOLS["Oak's Lab (Move Search, Spread Lab), Matchup Preview, Quick Match, Replay Auditor"]
     end
     APP --> FLASH
     APP --> DASH
@@ -193,13 +193,13 @@ Picks your next teammate by what it adds, not by popularity: threats it beats th
 
 Every spread the top 25 Pokémon run this month, your true Speed with your item, and what it costs to outspeed more of them.
 
-### Spread Lab
+### Oak's Lab: Spread Lab
 
 Pick benchmarks (outspeed a threat, OHKO or 2HKO a target, survive a hit) and get the smallest spread that meets them all, compared with the ladder's spreads and ready to paste. A benchmark no spread can reach is named with the reason. Works with Champions stat points.
 
 ### Matchup Preview
 
-Paste the team you're facing, even just the six names from team preview, for every matchup. In Champions it picks your best three to bring.
+Paste the team you're facing, even just the six names from team preview, for every matchup. In Champions Ranked it picks your best three to bring, with the lead, which Pokémon to Mega Evolve, and warnings like a weather sweeper brought without its setter.
 
 ### Coach Guide
 
@@ -209,8 +209,9 @@ A game plan built from your matchups, so it only names moves your team actually 
 * **Cores and abilities, measured:** Chlorophyll Venusaur going from 284 to 568 Speed behind Torkoal's sun, or Multiscale Dragonite surviving any hit from 11 of the top 12 instead of 7.
 * **Your six and your walls:** each member's job, what it can switch into, and what each defender walls or must avoid.
 * **Hazards and one fix:** what Stealth Rock and Spikes cost each member, and the single swap that closes your biggest hole.
+* **Your three (Champions Ranked):** the three to bring most often against the ladder, the counterpick threes and the teams they're for, and which members rarely make the cut.
 
-### Move Search
+### Oak's Lab: Move Search
 
 Pick up to four moves to see every Pokémon that runs them together, how often they come as a combo, and who can learn them but rarely does. Add any result to Quick Match in one click.
 

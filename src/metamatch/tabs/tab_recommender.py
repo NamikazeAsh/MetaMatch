@@ -146,16 +146,13 @@ SWAP_STYLE = """<style>
 [class*="st-key-tc_cell_"] { min-height: 274px; }
 [class*="st-key-tc_cell_"] .tc-card { background: none; border: none; padding: 0; min-height: 0; }
 /* The button sits at the foot of the card, so a row's buttons line up */
-[class*="st-key-tc_cell_"] > div:last-child { margin-top: auto; }
+[class*="st-key-tc_cell_"] > div:last-child { margin-top: auto !important; }
 @media (max-width: 640px) { [class*="st-key-tc_cell_"] { min-height: 0; } }
 [class*="st-key-tc_cell_"] > div:last-child { align-self: flex-end; }
-[class*="st-key-tc_swap_"] button, [class*="st-key-tl_swap_"] button { min-height: 30px; padding: 0 12px 0 10px; gap: 4px;
-  border-radius: 999px; color: #9cf1ff; background: rgba(34,211,238,.07); border: 1px solid rgba(34,211,238,.32);
-  transition: background .15s ease, color .15s ease, box-shadow .15s ease, border-color .15s ease; }
-[class*="st-key-tc_swap_"] button p, [class*="st-key-tl_swap_"] button p { font-size: .78rem; font-weight: 700; letter-spacing: .1px; }
-[class*="st-key-tc_swap_"] button [data-testid="stIconMaterial"], [class*="st-key-tl_swap_"] button [data-testid="stIconMaterial"] { font-size: 1rem; }
-[class*="st-key-tc_swap_"] button:hover, [class*="st-key-tl_swap_"] button:hover { background: #22d3ee; color: #04141a;
-  border-color: #22d3ee; box-shadow: 0 0 16px rgba(34,211,238,.4); }
+div[class*="st-key-tc_swap_"] button, div[class*="st-key-tl_swap_"] button { min-height: 30px !important; padding: 0 12px 0 10px !important; gap: 4px !important; border-radius: 999px !important; color: #9cf1ff !important; background: rgba(34,211,238,.07) !important; border: 1px solid rgba(34,211,238,.32) !important; transition: background .15s ease, color .15s ease, box-shadow .15s ease, border-color .15s ease !important; }
+div[class*="st-key-tc_swap_"] button p, div[class*="st-key-tl_swap_"] button p { font-size: .78rem !important; font-weight: 700 !important; letter-spacing: .1px !important; }
+div[class*="st-key-tc_swap_"] button [data-testid="stIconMaterial"], div[class*="st-key-tl_swap_"] button [data-testid="stIconMaterial"] { font-size: 1rem !important; }
+div[class*="st-key-tc_swap_"] button:hover, div[class*="st-key-tl_swap_"] button:hover { background: #22d3ee !important; color: #04141a !important; border-color: #22d3ee !important; box-shadow: 0 0 16px rgba(34,211,238,.4) !important; }
 [class*="st-key-tl_card_"] { gap: 6px; padding: 14px 14px 8px; border-radius: 14px; background: rgba(255,255,255,.03);
   border: 1px solid rgba(255,255,255,.08); }
 [class*="st-key-tl_opt_"] { gap: 8px; padding: 4px 0; flex-wrap: nowrap; }

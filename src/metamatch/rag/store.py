@@ -166,9 +166,8 @@ def _formats_for(format_id, metadatas):
     formats = {format_id, "any"}
     if format_id not in have and config.format_game(format_id) == "sv":
         formats.add(config.DEFAULT_FORMAT)
-    # Champions UU and the game's own ranked ladder have no analyses of their own; Champions OU's cover the same
-    # Pokemon and mechanics
-    if format_id in ("gen9championsuu", "championsranked"):
+    # The game's own ranked ladder has no analyses of its own; Champions OU's cover the same Pokemon and mechanics
+    if format_id == "championsranked":
         formats.add("gen9championsou")
     return formats
 

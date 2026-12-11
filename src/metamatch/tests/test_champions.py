@@ -91,7 +91,8 @@ class TestChampionsMechanics(unittest.TestCase):
     def test_team_format_defaults_to_ou(self):
         # Teams saved before Champions support have no Format key
         self.assertEqual(config.team_format({0: {'Pokemon': 'Garchomp'}}), "gen9ou")
-        self.assertEqual(config.team_format({0: {'Format': 'gen9championsuu'}}), "gen9championsuu")
+        # A team saved in Champions UU (retired) opens in Champions OU
+        self.assertEqual(config.team_format({0: {'Format': 'gen9championsuu'}}), "gen9championsou")
 
     def test_recommender_champions_format(self):
         from metamatch import recommender

@@ -106,8 +106,8 @@ class TestCorpusFixes(unittest.TestCase):
         chunks = [{"text": "same"}, {"text": "same "}, {"text": "other"}]
         self.assertEqual([c["text"] for c in dedupe(chunks)], ["same", "other"])
 
-    def test_champions_uu_reads_champions_ou_analyses(self):
-        formats = store._formats_for("gen9championsuu", [{"format": "gen9championsuu"}])
+    def test_champions_ranked_reads_champions_ou_analyses(self):
+        formats = store._formats_for("championsranked", [{"format": "championsranked"}])
         self.assertIn("gen9championsou", formats)
 
 

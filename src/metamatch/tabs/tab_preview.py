@@ -36,6 +36,16 @@ BRING_STYLE = """
 .pv-lead b { display: block; color: #fff; font-size: 1rem; margin-bottom: 3px; }
 .pv-lead span { display: block; color: #c8d1e0; font-size: .84rem; line-height: 1.45; }
 @media (max-width: 700px) { .pv-leads { grid-template-columns: minmax(0, 1fr); } }
+.pv-trio div { position: relative; }
+.pv-lead-b { position: absolute; top: -4px; left: 50%; transform: translateX(-50%); font: 800 .58rem system-ui, sans-serif;
+  letter-spacing: .1em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; color: #04141a; background: #22d3ee;
+  box-shadow: 0 0 10px rgba(34,211,238,.5); }
+.pv-mega-b { position: absolute; bottom: 18px; right: -4px; font: 800 .56rem system-ui, sans-serif; letter-spacing: .08em;
+  text-transform: uppercase; padding: 1px 6px; border-radius: 999px; color: #fff;
+  background: linear-gradient(90deg, #a855f7, #ec4899); box-shadow: 0 0 10px rgba(236,72,153,.45); }
+.pv-warns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pv-warn { font-size: .76rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; color: #ffd27a;
+  background: rgba(255,193,7,.08); border: 1px solid rgba(255,193,7,.35); }
 .pv-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px; align-items: stretch; }
 .pv-them { background: rgba(248,113,113,.06); border: 1px solid rgba(248,113,113,.32); border-radius: 14px; padding: 16px 18px; }
 .pv-them .sub { color: #fca5a5; }
@@ -172,8 +182,12 @@ def _random_both(format_id, has_team, mine_names):
     _random_theirs(format_id, mine_names)
 
 
-def _trio_sprites(trio):
-    return "".join(f'<div><img src="{escape(get_sprite(m) or "")}" alt="">{escape(m)}</div>' for m in trio)
+def _trio_sprites(trio, lead=None, mega=None):
+    """The three as sprites with names; the lead first, with a Lead badge, and a Mega badge on the one to evolve."""
+    order = ([lead] if lead in trio else []) + [m for m in trio if m != lead]
+    return "".join(f'<div class="{"lead" if m == lead else ""}"><img src="{escape(get_sprite(m) or "")}" alt="">'
+                   + ('<span class="pv-lead-b">Lead</span>' if m == lead else "")
+                   + ('<span class="pv-mega-b">Mega</span>' if m == mega else "") + f'{escape(m)}</div>' for m in order)
 
 
 def _likely(format_id, names):
@@ -182,7 +196,7 @@ def _likely(format_id, names):
     from metamatch.engine import trios
     if not trios.ingame_cores(format_id, n=1):
         return []
-    counts, _ = trios.replay_trios(format_id)
+    counts = trios.replay_games(format_id)
     _, lists = trios._lists(format_id)
     ranks = trios._ranks(format_id)
     out = []
@@ -310,24 +324,34 @@ def render(team=None, sample_team=None):
     st.caption("Hover a cell to see how it plays out.")
 
     if pv.is_bring_three(format_id):
+        from itertools import combinations
+        from metamatch.engine import bring
         likely = _likely(format_id, [r["name"] for r in data])
-        picks = pv.bring_three(rows, members, likely={frozenset(t): w for t, w, _ in likely} if likely else None)
-        if picks:
-            trio, worst, avg = picks[0]
-            alts = ", ".join(" / ".join(t) for t, _, _ in picks[1:3])
+        theirs = [r.name for r in rows]
+        engines = bring._engines(team, format_id)
+        board = bring.board(team, rows, format_id, engines=engines,
+                            field_rows=bring.field_rows_for(team, sets, format_id, engines),
+                            base_rows=bring.base_rows_for(team, sets, format_id, engines))
+        res = bring.pick(board, theirs, format_id,
+                         likely={frozenset(t): w for t, w, _ in likely} if likely else None)
+        if res:
+            trio = res["trio"]
+            worst = min(pv.answered(rows, trio, t) for t in combinations(theirs, 3))
             against = ""
             if likely:
                 top = likely[0][0]
                 n = pv.answered(rows, trio, top)
                 against = (f'<div class="sub">Against their likely three ({escape(", ".join(top))}), '
                            f'{"all 3" if n == 3 else f"{n} of 3"} have an answer here.</div>')
-            bring = (f'<div class="pv-bring"><div class="sub">Bring these three</div>'
-                     f'<div class="pv-trio">{_trio_sprites(trio)}</div>'
-                     f'<div class="sub">Whatever three they bring, at least {worst} of them have an answer here '
-                     f'(checked against all {math.comb(len(rows), 3)} trios they could pick).</div>{against}'
-                     + (f'<div class="pv-alt">Close alternatives: {escape(alts)}</div>' if alts else "") + "</div>")
+            alts = ", ".join(" / ".join(t) for t in res["alternatives"])
+            notes = "".join(f'<span class="pv-warn">{escape(w)}</span>' for w in res["warnings"])
+            bring_html = (f'<div class="pv-bring"><div class="sub">Bring these three</div>'
+                          f'<div class="pv-trio">{_trio_sprites(trio, lead=res["lead"], mega=res.get("mega"))}</div>'
+                          f'<div class="sub">Whatever three they bring, at least {worst} of them have an answer here.</div>'
+                          f'{against}' + (f'<div class="pv-warns">{notes}</div>' if notes else "")
+                          + (f'<div class="pv-alt">Close alternatives: {escape(alts)}</div>' if alts else "") + "</div>")
             panel = _likely_panel(likely) if likely else ""
-            st.markdown(BRING_STYLE + (f'<div class="pv-duo">{panel}{bring}</div>' if panel else bring),
+            st.markdown(BRING_STYLE + (f'<div class="pv-duo">{panel}{bring_html}</div>' if panel else bring_html),
                         unsafe_allow_html=True)
     else:
         leads = _six_leads(team, data, format_id)

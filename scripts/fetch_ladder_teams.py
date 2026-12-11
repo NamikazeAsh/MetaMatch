@@ -31,13 +31,16 @@ HEADERS = {"User-Agent": "MetaMatch ladder team sampler (one request per second)
 # Showdown's replay format id for each MetaMatch format, and the lowest rating kept. Only OU uploads enough rated
 # games to filter on rating; the others keep every recent game.
 FORMATS = {"gen9ou": ("gen9ou", 1500), "gen9uu": ("gen9uu", 0), "gen9natdex": ("gen9nationaldex", 0),
-           "gen9championsou": ("gen9championsou", 0), "gen9championsuu": ("gen9championsuu", 0)}
+           "gen9championsou": ("gen9championsou", 0)}
 # Champions Ranked (the game's own ladder) has no replays of its own; Showdown's Battle Stadium Singles ladder plays the
 # same rules (bring 3 of 6), named per regulation in config ("replays"), so its games stand in for teams and brought trios
 from metamatch import config  # noqa: E402
 for _fid, _fmt in config.FORMATS.items():
     if _fmt.get("replays"):
         FORMATS[_fid] = (_fmt["replays"], 0)
+    # The previous regulation's games, kept apart under "<format>_prev" (crawl it with --formats championsranked_prev)
+    if _fmt.get("replays_prev"):
+        FORMATS[_fid + "_prev"] = (_fmt["replays_prev"], 0)
 
 
 def _get(url, delay):
@@ -126,13 +129,25 @@ def _team(battle, side):
     return team
 
 
+def winner(data):
+    """'p1' or 'p2' for the side that won, from the log's |win| line, or None (a tie or an unfinished log)."""
+    names, won = {}, None
+    for line in (data.get("log") or "").split("\n"):
+        parts = line.split("|")
+        if line.startswith("|player|") and len(parts) > 3 and parts[3]:
+            names[parts[3]] = parts[2]
+        elif line.startswith("|win|") and len(parts) > 2:
+            won = parts[2]
+    return names.get(won)
+
+
 def records(data):
     """Two team records (one per side) for a replay, or none for a game that can't be parsed."""
     try:
         battle = parse_battle(data.get("log", ""), data.get("players"), data.get("formatid", ""), data.get("format", ""))
     except (UnsupportedReplay, Exception):   # noqa: BLE001 (a bad log never stops a build)
         return []
-    out = []
+    out, won = [], winner(data)
     for side in ("p1", "p2"):
         team = _team(battle, side)
         if len(team) < 3:
@@ -145,6 +160,7 @@ def records(data):
         players = data.get("players") or []
         out.append({"id": data["id"], "side": side, "rating": data.get("rating") or 0,
                     "time": data.get("uploadtime") or 0, "team": team, "lead": lead, "kos": kos, "brought": brought,
+                    "won": (won == side) if won else None,
                     "_player": players[0 if side == "p1" else 1] if len(players) == 2 else None})
     return out
 
@@ -198,7 +214,7 @@ def build(formats, cap, per_player, keep_days=90):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--formats", default=",".join(FORMATS))
+    ap.add_argument("--formats", default=",".join(f for f in FORMATS if not f.endswith("_prev")))
     ap.add_argument("--teams", type=int, default=3000, help="usable team records to collect per format")
     ap.add_argument("--per-player", type=int, default=3, help="most games kept from any one player")
     ap.add_argument("--days", type=int, default=60, help="stop paging past this many days back")

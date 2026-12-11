@@ -29,7 +29,7 @@ SOURCES = {
 # The current format's own analyses, then the rest of its game, then older games
 # Keyed by the app's format ids (config.FORMATS): National Dex is "gen9natdex", its Smogon source "gen9nationaldex"
 FORMAT_SOURCE = {"gen9ou": "gen9ou", "gen9uu": "gen9uu", "gen9natdex": "gen9nationaldex",
-                 "gen9championsou": "championsou", "gen9championsuu": "championsou", "championsranked": "championsou"}
+                 "gen9championsou": "championsou", "championsranked": "championsou"}
 OLD_MECHANICS = re.compile(r"\b(?:Dynamax\w*|Max (?:Airstream|Quake|Knuckle|Steelspike|Overgrowth|Flare|Geyser)|"
                            r"Z-?Moves?|Z-Crystal|\w+ium Z|Mega Evolution|Mega Evolve\w*)\b", re.I)
 MAX_CHARS = 900
@@ -73,7 +73,7 @@ def mega_analysis(base, forme, moves, format_id):
 
 # Smogon dex pages per format, for "read the full analysis" links
 DEX_PATHS = {"gen9ou": "sv/pokemon/{}/ou", "gen9uu": "sv/pokemon/{}/uu", "gen9natdex": "sv/pokemon/{}/national-dex",
-             "gen9championsou": "champions/pokemon/{}/ou", "gen9championsuu": "champions/pokemon/{}/ou",
+             "gen9championsou": "champions/pokemon/{}/ou",
              "championsranked": "champions/pokemon/{}/ou"}
 
 

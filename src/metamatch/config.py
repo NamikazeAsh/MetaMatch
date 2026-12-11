@@ -25,14 +25,16 @@ FORMATS = {
     "gen9uu":          {"label": "UU",           "stats": "gen9uu-1760",          "sets": "gen9uu",          "game": "sv", "megas": False, "tera": True},
     "gen9natdex":      {"label": "NatDex",       "stats": "gen9nationaldex-1760", "sets": "gen9nationaldex", "game": "sv", "megas": True,  "tera": False},
     "gen9championsou": {"label": "Champions OU", "stats": "gen9championsou-1760", "sets": None,              "game": "champions", "megas": True,  "tera": False},
-    "gen9championsuu": {"label": "Champions UU", "stats": "gen9championsuu-1760", "sets": None,              "game": "champions", "megas": True,  "tera": False},
     # The actual game's ranked singles (Battle Stadium Singles: bring 3 of 6, item clause), from its own Battle Data
     # screens as published by Pokemon Champions Battle Data (ingame.py). The game gives ranks, not usage shares, so
     # the app shows ranks; the shares the maths needs are estimated from rank (ingame.estimate).
     "championsranked": {"label": "Champions Ranked", "stats": "championsranked",   "sets": None,              "game": "champions", "megas": True,  "tera": False,
-                        "source": "ingame", "usage": "rank", "item_clause": True,
+                        "source": "ingame", "usage": "rank", "item_clause": True, "bring": 3,
                         # Showdown's ladder for the same rules, whose public replays give real teams and brought trios
-                        "replays": "gen9championsbssregmd"},
+                        "replays": "gen9championsbssregmd",
+                        # The previous regulation's ladder: far more games, many of them high rated, counted at half
+                        # weight in brought trios, lead rates and the bring 3 picks (engine/trios, engine/bring)
+                        "replays_prev": "gen9championsbssregmc"},
 }
 DEFAULT_FORMAT = "gen9ou"
 
@@ -62,6 +64,12 @@ def format_game(format_id):
 
 def has_megas(format_id):
     return format_info(format_id)["megas"]
+
+
+def bring_count(format_id):
+    """How many of the six a player brings: 3 on the game's ranked ladder (Battle Stadium Singles), else all six.
+    Showdown's Champions OU and UU are six against six."""
+    return format_info(format_id).get("bring", 6)
 
 
 def has_tera(format_id):
@@ -103,11 +111,19 @@ def moveset_path(format_id):
     return STATS_DIR / (format_info(format_id)["stats"] + ".moveset.txt")
 
 
+# Formats the app no longer offers, and where a team saved in one opens now (Champions UU had about 400 rated
+# battles a month, too few for its stats to mean anything)
+RETIRED = {"gen9championsuu": "gen9championsou"}
+
+
 def team_format(team):
-    """Format id stored on an analysed team (see team.readTeam). Older saved teams default to OU."""
+    """Format id stored on an analysed team (see team.readTeam). Older saved teams default to OU; a team saved in a
+    retired format opens in its replacement."""
     for p in (team or {}).values():
-        if isinstance(p, dict) and p.get("Format") in FORMATS:
-            return p["Format"]
+        if isinstance(p, dict):
+            fmt = RETIRED.get(p.get("Format"), p.get("Format"))
+            if fmt in FORMATS:
+                return fmt
     return DEFAULT_FORMAT
 
 

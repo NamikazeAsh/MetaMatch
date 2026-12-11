@@ -78,6 +78,12 @@ st.html(r'''
         box-shadow: inset 0 0 0 1px rgba(0,212,255,0.55), 0 0 14px rgba(0,212,255,0.16); }
     .st-key-format_row [role="radiogroup"] button[aria-checked="true"] p { color: #dff9ff; }
     .st-key-format_row > div > div [data-testid="stMarkdownContainer"] > p > strong { font-size: 1.05rem; }
+    /* On a phone the five formats wrap onto two lines instead of running off the screen */
+    @media (max-width: 640px) {
+        .st-key-format_row [role="radiogroup"] { flex-wrap: wrap; justify-content: center; border-radius: 22px; }
+        .st-key-format_row [role="radiogroup"] button { padding: 6px 14px; min-height: 36px; }
+        .st-key-format_row [role="radiogroup"] button p { font-size: .92rem; }
+    }
 
     /* The paste box starts short and grows to full height once you click in or paste a team */
     .st-key-team_hero textarea { transition: height 0.25s ease; }
@@ -428,16 +434,6 @@ def team_tiles(t):
     return f'<div class="mm-sprites">{"".join(tiles)}</div>'
 
 
-def paste_help():
-    with st.expander("What can I paste?", icon=":material/help:"):
-        st.markdown("""
-        * A Showdown export, from the **Export** button in the Teambuilder
-        * A `pokepast.es` link
-        * Nicknames work, for example `Bob (Great Tusk) @ Leftovers`
-        * In Champions the `EVs:` line holds stat points, for example `EVs: 32 HP / 32 Def / 2 SpD`
-        """)
-
-
 def team_strip(t):
     """One row of small sprites for a sidebar team card, glowing in each member's type colour."""
     sets = parsed_team(t['raw_text'], t['format'])
@@ -511,7 +507,6 @@ def render_home_sidebar():
                         st.rerun()
         if shown:
             sidebar_rule()
-        paste_help()
         tour.start_button()
 
 
@@ -715,25 +710,55 @@ def sample_teams():
         return []
 
 
-def open_sample_team():
-    """'Try a sample team': a random one of the saved samples, never the one opened last, credited on the team page."""
+def open_sample_team(fmt_id=None):
+    """'Try a sample team': a random saved sample for the format the pills have picked, never the one opened last,
+    credited on the team page. A format with no saved samples opens one of its highest rated ladder teams instead."""
     import random
-    samples = sample_teams()
+    fmt_id = fmt_id or st.session_state.get("format_id") or config.DEFAULT_FORMAT
+    samples = [s for s in sample_teams() if (s.get("format") or "gen9ou") == fmt_id]
     if not samples:
-        open_team(SAMPLE_TEAM, "gen9ou")
+        pick = _ladder_sample(fmt_id)
+        if pick:
+            st.session_state.sample_credit = pick
+            open_team(pick["team"], fmt_id)
+        else:
+            open_team(SAMPLE_TEAM, "gen9ou")
         return
     last = st.session_state.get("last_sample")
     pool = [s for s in samples if s["source"] != last] or samples
     pick = random.choice(pool)
     st.session_state.last_sample = pick["source"]
     st.session_state.sample_credit = pick
-    open_team(pick["team"], pick.get("format") or "gen9ou")
+    open_team(pick["team"], fmt_id)
+
+
+def _ladder_sample(fmt_id):
+    """One of the format's 30 highest rated ladder teams (public Showdown replays), each member on its most common
+    set: {title, team, source, ladder}, or None without any."""
+    import random
+    from metamatch.engine import builder, team_fill
+    from metamatch.engine import team_neighbors as tn
+    known = team_fill._known(fmt_id)
+    teams = sorted(tn.corpus(fmt_id).values(), key=lambda t: -t["rating"])[:30]
+    random.shuffle(teams)
+    for t in teams:
+        names = [team_fill._as_listed(n, fmt_id, known) for n in t["records"][0]["team"]]
+        sets = builder.team_sets([(n, None) for n in names], fmt_id) if all(names) and len(names) == 6 else []
+        if sets and all(sets):
+            rating = f", rated {t['rating']:,}" if t["rating"] else ""
+            return {"title": f"a {config.format_info(fmt_id)['label']} ladder team{rating}", "ladder": True,
+                    "source": f"https://replay.pokemonshowdown.com/{t['records'][0]['id']}",
+                    "team": builder.team_paste(sets, fmt_id)}
+    return None
 
 
 def _sample_toast():
     """Says which sample opened and who built it, once."""
     pick = st.session_state.pop("sample_credit", None)
-    if pick:
+    if pick and pick.get("ladder"):
+        st.toast(f"Sample: {pick['title']}, from a Showdown replay, each member on its usual set",
+                 icon=":material/science:")
+    elif pick:
         by = (f", built by {pick['author']}" if pick.get("author") and not pick["author"].lower().startswith("guest")
               else "")
         st.toast(f"Sample team \"{pick['title']}\"{by} (pokepast.es)", icon=":material/science:")
@@ -809,24 +834,79 @@ def quick_match_page():
     tour.render()
 
 
-def move_search_page():
-    tour.redirect("move-search", _tour_go)
-    page_header("Research", "Move Search", "Pick moves and find every Pokémon that runs them, or can learn them, in this format.",
-                st.session_state.get("format_id"))
-    how_it_works("move-search")
+# Oak's Lab: Move Search and Spread Lab on one page, picked from a switcher under the header
+LAB_TOOLS = {
+    "move-search": (":material/search:", "Move Search",
+                    "Pick moves and find every Pokémon that runs them, or can learn them, in this format."),
+    "spread-lab": (":material/tune:", "Spread Lab",
+                   "The smallest spread that hits every benchmark you need, checked by the damage calculator."),
+}
+LAB_CSS = """<style>
+.st-key-lab_row { margin: 2px 0 4px; }
+.st-key-lab_row [role="radiogroup"] { gap: 4px; padding: 4px; border-radius: 999px;
+  border: 1px solid rgba(0,212,255,0.2); background: linear-gradient(135deg, rgba(0,212,255,0.07), rgba(255,255,255,0.02));
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
+.st-key-lab_row [role="radiogroup"] button { min-height: 40px; padding: 6px 22px; border: none !important;
+  border-radius: 999px !important; background: transparent; box-shadow: none;
+  transition: background 0.15s ease, box-shadow 0.15s ease; }
+.st-key-lab_row [role="radiogroup"] button p { font-size: 1rem; font-weight: 700; color: #aab3c5; letter-spacing: 0.1px; }
+.st-key-lab_row [role="radiogroup"] button [data-testid="stIconMaterial"] { font-size: 1.15rem; color: #7f8aa0; }
+.st-key-lab_row [role="radiogroup"] button:hover { background: rgba(0,212,255,0.08); }
+.st-key-lab_row [role="radiogroup"] button:hover p { color: #e8ecf3; }
+.st-key-lab_row [role="radiogroup"] button[aria-checked="true"] {
+  background: linear-gradient(135deg, rgba(0,212,255,0.22), rgba(0,255,204,0.09));
+  box-shadow: inset 0 0 0 1px rgba(0,212,255,0.6), 0 0 24px rgba(0,212,255,0.2); }
+.st-key-lab_row [role="radiogroup"] button[aria-checked="true"] p { color: #fff; }
+.st-key-lab_row [role="radiogroup"] button[aria-checked="true"] [data-testid="stIconMaterial"] { color: #00d4ff; }
+@media (max-width: 640px) { .st-key-lab_row [role="radiogroup"] button { padding: 6px 14px; min-height: 38px; }
+  .st-key-lab_row [role="radiogroup"] button p { font-size: .98rem; } }
+</style>"""
+
+
+def _lab_tool_changed():
+    """Clicking the lit tool again would clear the switcher: keep the last one instead."""
+    if not st.session_state.get("lab_tool"):
+        st.session_state.lab_tool = st.session_state.get("lab_last", "move-search")
+    st.session_state.lab_last = st.session_state.lab_tool
+
+
+def oaks_lab_page():
+    tour.redirect("oaks-lab", _tour_go)
+    # A tour step, or an old /move-search or /spread-lab link, says which tool to open
+    cur = tour.current(st.session_state)
+    asked = st.session_state.pop("lab_open", None) or (cur[1].tool if cur and cur[1].page == "oaks-lab" else None)
+    if asked in LAB_TOOLS:
+        st.session_state.lab_tool = st.session_state.lab_last = asked
+    st.session_state.setdefault("lab_tool", "move-search")
+    tool = st.session_state.lab_tool or "move-search"
+    page_header("Research and tuning", "Oak's Lab", "Look up who runs a move, then tune a spread until it hits every "
+                "benchmark.", st.session_state.get("format_id"))
+    st.html(LAB_CSS)
+    with st.container(horizontal=True, horizontal_alignment="center", key="lab_row"):
+        st.segmented_control("Tool", list(LAB_TOOLS), key="lab_tool", label_visibility="collapsed", width="content",
+                             format_func=lambda k: f"{LAB_TOOLS[k][0]} {LAB_TOOLS[k][1]}", on_change=_lab_tool_changed)
+    how_it_works(tool)
     format_picker()
-    tab_move_search.render(get_master_strategy_data, TYPE_MAP, lambda: st.switch_page(TOOL_PAGES["quick-match"]))
+    if tool == "spread-lab":
+        tab_spread_lab.render((st.session_state.get("analysis") or {}).get("team"))
+    else:
+        tab_move_search.render(get_master_strategy_data, TYPE_MAP, lambda: st.switch_page(TOOL_PAGES["quick-match"]))
     tour.render()
 
 
-def spread_lab_page():
-    tour.redirect("spread-lab", _tour_go)
-    page_header("Team building", "Spread Lab", "The smallest spread that hits every benchmark you need, checked by the damage calculator.",
-                st.session_state.get("format_id"))
-    how_it_works("spread-lab")
-    format_picker()
-    tab_spread_lab.render((st.session_state.get("analysis") or {}).get("team"))
-    tour.render()
+def _open_lab(tool):
+    st.session_state.lab_open = tool
+    st.switch_page(TOOL_PAGES["oaks-lab"])
+
+
+def move_search_link():
+    """The old /move-search address: Oak's Lab on Move Search."""
+    _open_lab("move-search")
+
+
+def spread_lab_link():
+    """The old /spread-lab address: Oak's Lab on Spread Lab."""
+    _open_lab("spread-lab")
 
 
 def matchup_preview_page():
@@ -857,13 +937,15 @@ TEAM_PAGE = st.Page(team_page, title="Team", icon=":material/insights:", url_pat
 # Keyed by url path, which is also how the guided tour names a step's page
 TOOL_PAGES = {
     "quick-match": st.Page(quick_match_page, title="Quick Match", icon=":material/group_add:", url_path="quick-match"),
-    "move-search": st.Page(move_search_page, title="Move Search", icon=":material/search:", url_path="move-search"),
-    "spread-lab": st.Page(spread_lab_page, title="Spread Lab", icon=":material/tune:", url_path="spread-lab"),
+    "oaks-lab": st.Page(oaks_lab_page, title="Oak's Lab", icon=":material/biotech:", url_path="oaks-lab"),
     "matchup-preview": st.Page(matchup_preview_page, title="Matchup Preview", icon=":material/swords:",
                                url_path="matchup-preview"),
     "replay-auditor": st.Page(replay_page, title="Replay Auditor", icon=":material/smart_display:", url_path="replay-auditor"),
 }
-nav = st.navigation([HOME_PAGE, TEAM_PAGE, *TOOL_PAGES.values()], position="top")
+# Old addresses of the two tools now in Oak's Lab, kept so bookmarks and shared links still land on the right tool
+OLD_LAB_PAGES = [st.Page(move_search_link, title="Move Search", url_path="move-search", visibility="hidden"),
+                 st.Page(spread_lab_link, title="Spread Lab", url_path="spread-lab", visibility="hidden")]
+nav = st.navigation([HOME_PAGE, TEAM_PAGE, *TOOL_PAGES.values(), *OLD_LAB_PAGES], position="top")
 # Streamlit drops a widget's value on any run that doesn't draw it, so the Quick Match team, its sets and the Move
 # Search picks would vanish on a trip to another page. Writing each value back to itself keeps it across pages.
 for _key in [k for k in st.session_state if str(k).startswith(("quick_match_select_", "qm_set_", "move_search_select_"))]:

@@ -43,9 +43,9 @@ def opponent_sets(text, format_id):
     return sets, unknown
 
 
-def preview(team, sets, format_id):
-    """Board rows, one per opposing Pokemon, in the order given."""
-    return [r for r in (row_for_set(team, s, format_id) for s in sets) if r]
+def preview(team, sets, format_id, field=None):
+    """Board rows, one per opposing Pokemon, in the order given; `field` puts weather or terrain up for both sides."""
+    return [r for r in (row_for_set(team, s, format_id, field=field) for s in sets) if r]
 
 
 def bring_three(rows, members, k=3, likely=None):
@@ -77,5 +77,5 @@ def answered(rows, trio, their):
 
 
 def is_bring_three(format_id):
-    """Champions ranked singles brings 3 of 6."""
-    return config.format_game(format_id) == "champions"
+    """The game's ranked singles brings 3 of 6; Showdown's Champions OU and UU are six against six."""
+    return config.bring_count(format_id) == 3
