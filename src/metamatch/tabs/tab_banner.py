@@ -168,6 +168,39 @@ STYLE = """
   .bn-pop { left:0; right:auto; width:auto; min-width:100%; } .bn-pop::before { right:auto; left:40px; }
   .bn-r { grid-template-columns:minmax(0, 1fr) 52px 62px; gap:8px; padding-left:0; } .bn-rw { padding-left:0; } }
 @media (prefers-reduced-motion: reduce) { .bn-tile, .bn-stat, .bn-ped > img { transition:none; } .bn-tile:hover, .bn-stat:hover { transform:none; } }
+/* The banner is drawn in parts so each card can hold its edit button: the panel and the card grid are keyed
+   Streamlit containers, styled like the .bn panel and .bn-team grid */
+.st-key-bn_wrap { position:relative; border-radius:18px; margin:4px 0 6px; border:1px solid rgba(0,212,255,0.22); gap:0 !important;
+  background:radial-gradient(circle at 85% 15%, rgba(119,102,238,0.16), transparent 45%),
+             linear-gradient(135deg, rgba(0,212,255,0.08), rgba(255,255,255,0.015) 55%); }
+.st-key-bn_grid { display:grid !important; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px !important; padding:4px 22px 16px; }
+.st-key-bn_grid > * { min-width:0; }
+div[class*="st-key-bn_cell_"] { position:relative; gap:0 !important; height:100%; }
+div[class*="st-key-bn_cell_"] > div:first-child, div[class*="st-key-bn_cell_"] > div:first-child > div,
+div[class*="st-key-bn_cell_"] .bn-tile { height:100%; }
+div[class*="st-key-bn_cell_"] .bn-nm { padding-right:30px; }
+/* Edit: a small round pencil in the card's corner, shown on hover or focus (always on touch screens) */
+div[class*="st-key-bn_edit_"] { position:absolute !important; top:12px; right:12px; width:auto !important; z-index:4;
+  opacity:0; transition:opacity .15s ease, transform .15s ease; }
+div[class*="st-key-bn_cell_"]:hover div[class*="st-key-bn_edit_"], div[class*="st-key-bn_edit_"]:has(button:focus-visible) {
+  opacity:1; transform:translateY(-4px); z-index:21; }
+@media (hover:none) { div[class*="st-key-bn_edit_"] { opacity:1; } }
+div[class*="st-key-bn_edit_"] button { width:32px !important; height:32px !important; min-height:32px !important; padding:0 !important;
+  border-radius:50% !important; color:#7fe6ff !important; background:rgba(14,19,29,0.88) !important;
+  border:1px solid rgba(0,212,255,0.38) !important; box-shadow:0 4px 12px rgba(0,0,0,0.45), 0 0 14px -6px #00d4ff !important; }
+div[class*="st-key-bn_edit_"] button:hover { color:#fff !important; background:rgba(0,212,255,0.22) !important;
+  border-color:rgba(0,212,255,0.7) !important; }
+div[class*="st-key-bn_edit_"] button p, div[class*="st-key-bn_edit_"] button span { font-size:1rem !important; }
+/* Add a Pokémon: a dashed card in the next free slot */
+div[class*="st-key-bn_add"], div[class*="st-key-bn_add"] > div { height:100%; }
+div[class*="st-key-bn_add"] button { width:100% !important; height:100% !important; min-height:150px !important; border-radius:18px !important;
+  border:1.5px dashed rgba(0,212,255,0.32) !important; background:rgba(0,212,255,0.03) !important; color:#7fe6ff !important;
+  font-weight:700 !important; box-shadow:none !important; }
+div[class*="st-key-bn_add"] button:hover { background:rgba(0,212,255,0.08) !important; border-color:rgba(0,212,255,0.6) !important; color:#fff !important; }
+/* The Back and Forward listener (team_edit.follow_history) draws nothing; keep it out of the page flow */
+.st-key-mm_team_history { position:absolute !important; width:0 !important; height:0 !important; overflow:hidden; }
+@media (max-width: 1100px) { .st-key-bn_grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .st-key-bn_grid { grid-template-columns:minmax(0, 1fr); padding:4px 14px 14px; } }
 </style>
 """
 
@@ -365,6 +398,13 @@ def _stats(team, rows, facts, coverage, weakness, type_map):
             f'<div style="min-width:0"><div class="bn-lbl">Speed</div><div class="bn-txt">{speed_txt}</div></div></div></div>')
 
 
+EDIT = "bn_editing"   # the member whose pencil was clicked ("" for Add a Pokémon)
+
+
+def _edit(name):
+    st.session_state[EDIT] = name
+
+
 def render(team, coverage, weakness, type_map, team_name=None):
     from metamatch.tabs.tab_threats import _stats_month
     format_id = config.team_format(team)
@@ -384,9 +424,22 @@ def render(team, coverage, weakness, type_map, team_name=None):
                      if role in CORE and role not in roles)
     label = config.format_info(format_id)["label"]
     kicker = f"{label} team" + (f" · saved as {team_name}" if team_name else "")
-    tiles = "".join(_tile(p, by_name.get(p["Pokemon"], {"beats": [], "loses": [], "speed": p.get("Speed", 0), "outspeeds": 0, "n": len(rows)}),
-                          type_map, game) for p in team.values())
-    st.html(STYLE + f'<div class="bn"><div class="bn-top"><div><div class="bn-k">{escape(kicker)}</div>'
-                    f'<div class="bn-t">{escape(archetype(team))}</div><div class="bn-chips">{chips}</div></div>{_score_ring(score)}</div>'
-                    f'<div class="bn-team">{tiles}</div>{_stats(team, rows, facts, coverage, weakness, type_map)}'
-                    f'</div>')
+    from metamatch.tabs import edit_member
+    # The pencil's callback names the member before the page draws, so the editor opens on that member even when a
+    # click lands while an earlier run is still drawing
+    editing = st.session_state.pop(EDIT, None)
+    with st.container(key="bn_wrap"):
+        st.html(STYLE + f'<div class="bn-top"><div><div class="bn-k">{escape(kicker)}</div>'
+                        f'<div class="bn-t">{escape(archetype(team))}</div><div class="bn-chips">{chips}</div></div>{_score_ring(score)}</div>')
+        with st.container(key="bn_grid"):
+            for i, p in enumerate(team.values()):
+                with st.container(key=f"bn_cell_{i}"):
+                    st.html(_tile(p, by_name.get(p["Pokemon"], {"beats": [], "loses": [], "speed": p.get("Speed", 0),
+                                                                "outspeeds": 0, "n": len(rows)}), type_map, game))
+                    st.button(":material/edit:", key=f"bn_edit_{i}", on_click=_edit, args=(p["Pokemon"],))
+            if len(team) < 6:
+                st.button("Add a Pokémon", icon=":material/add:", key="bn_add", on_click=_edit, args=("",))
+        st.html(_stats(team, rows, facts, coverage, weakness, type_map))
+    names = [p["Pokemon"] for p in team.values()]
+    if editing == "" or editing in names:
+        edit_member.open_editor(team, editing or None, format_id, team_name)

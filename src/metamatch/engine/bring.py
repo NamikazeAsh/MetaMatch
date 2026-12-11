@@ -43,7 +43,8 @@ SETTER_LEAD = 3.0
 # terrain, whose field the matchups are worked out under when a setter is brought)
 Eng = namedtuple("Eng", "label setters users key", defaults=(None,))
 MODE_SHARE = 0.10        # a counterpick three is shown when it's the pick against this share of teams
-RARE_CUT = 0.10          # a member in the pick against fewer teams than this is a slot to rethink
+RARE_CUT = 0.10          # a member in the pick against fewer teams than this, and
+RARE_CHANCE = 0.25       # brought less often than this, is a slot to rethink
 
 
 @dataclass
@@ -494,6 +495,7 @@ def meta_threes(team, fmt, rows=None, corpus=None, prev=None, min_known=5):
     have = {r.name for r in rows}
     b = board(team, rows, fmt, field_rows=field_rows, base_rows=base_rows)
     picks, leads_by, versus, megas_by = Counter(), {}, {}, {}
+    chance, instead = Counter(), {}
     seen = Counter()
     used, teams = 0.0, 0
     batch = []
@@ -529,6 +531,20 @@ def meta_threes(team, fmt, rows=None, corpus=None, prev=None, min_known=5):
             megas_by.setdefault(trio, Counter())[ranked[0]["mega"]] += w
         versus.setdefault(trio, Counter()).update({t: w for t in set(theirs)})
         seen.update({t: w for t in set(theirs)})
+        # How likely each member is brought: the scores of all its threes as a softmax, not just the top one
+        top = max(x["score"] for x in ranked)
+        weights = [math.exp(x["score"] - top) for x in ranked]
+        total = sum(weights) or 1
+        for x, wt in zip(ranked, weights):
+            for m in x["trio"]:
+                chance[m] += w * wt / total
+        # Who takes a member's slot when it's left out: what the best three runs that its own best three doesn't
+        for m in b.members:
+            if m in trio:
+                continue
+            own = next((set(x["trio"]) for x in ranked if m in x["trio"]), None)
+            if own:
+                instead.setdefault(m, Counter()).update({o: w for o in trio - own})
         used += w
         teams += 1
     if not used:
@@ -544,8 +560,16 @@ def meta_threes(team, fmt, rows=None, corpus=None, prev=None, min_known=5):
     main = entry(order[0])
     modes = [entry(t) for t in order[1:] if picks[t] / used >= MODE_SHARE][:2]
     cut = {m: sum(c for t, c in picks.items() if m in t) / used for m in b.members}
-    return {"n": teams, "main": main, "modes": modes, "cut": cut,
+    members = {m: {"chance": chance[m] / used,
+                   "instead": (instead.get(m) or Counter()).most_common(1)[0][0] if instead.get(m) else None,
+                   "beats": [t for t in _top_names(fmt) if t in b.win[m]]} for m in b.members}
+    return {"n": teams, "main": main, "modes": modes, "cut": cut, "members": members,
             "answers": _answers(b, main["trio"], fmt, main["mega"])}
+
+
+def _top_names(fmt, n=12):
+    from metamatch.engine.threat_board import top_threats
+    return [name for name, _ in top_threats(fmt, n=n)]
 
 
 def _marks(counts, n, seen, total, k=2):

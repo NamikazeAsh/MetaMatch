@@ -40,6 +40,8 @@ def _download(sprite_id: str) -> bool:
             SPRITE_DIR.mkdir(parents=True, exist_ok=True)
             (SPRITE_DIR / f"{sprite_id}.png").write_bytes(r.content)
             return True
+        if r.status_code != 404:
+            return False   # the server is down: try again on a later run rather than remember it as missing
     _missing.add(sprite_id)
     return False
 

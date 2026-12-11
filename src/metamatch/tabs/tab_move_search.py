@@ -7,7 +7,7 @@ from html import escape
 import streamlit as st
 
 from metamatch import config
-from metamatch.usage_text import pair_phrase, ranked, usage_label
+from metamatch.usage_text import ranked, usage_label
 from metamatch.engine import move_search
 from metamatch.sprites import get_sprite, get_type_icon
 
@@ -206,7 +206,7 @@ def render(get_strat_data_fn, type_map=None, open_quick_match_fn=None):
     team = _team_bar(format_id, open_quick_match_fn)
     if not moves:
         st.html(STYLE)
-        st.caption(f"Pick moves to see every {label} Pokémon that runs or can learn all of them. Or try one of these:")
+        st.caption("Try one of these")
         with st.container(horizontal=True):
             for ex in EXAMPLES:
                 if all(m in options for m in ex):

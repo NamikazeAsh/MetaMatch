@@ -206,12 +206,10 @@ def _weaknesses(team, type_map):
 
 def render(coverage: dict, weakness: dict, team_data: dict, type_map: dict):
     grid, covered = _coverage(team_data, type_map)
-    section_header("Offense", "Coverage", "Hover a type for your 2x hits on it and the most used Pokémon of that type.")
+    section_header("Offense", "Coverage", "Hover a type for details")
     st.html(STYLE + grid)
     st.markdown("---")
-    section_header("Defense", "Shared weaknesses",
-                   "Every type that hits two or more of your Pokémon hard, and who can switch in on it. "
-                   "Hover a sprite for its name; a red ring means it takes 4x.")
+    section_header("Defense", "Shared weaknesses", "Red ring: takes 4x")
     cards = _weaknesses(team_data, type_map)
     st.html(STYLE + (f'<div class="ov-weak">{cards}</div>' if cards
                      else '<div class="ov-quiet">No type hits more than one of your Pokémon hard.</div>'))

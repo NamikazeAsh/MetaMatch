@@ -175,6 +175,15 @@ def forget_team(tid):
     return True
 
 
+def hide_from_recent(tid):
+    t = _store()["teams"].get(tid)
+    if not t:
+        return False
+    t["in_recent"] = 0
+    _changed()
+    return True
+
+
 def save_team(name, tid):
     store = _store()
     for k, v in store["teams"].items():

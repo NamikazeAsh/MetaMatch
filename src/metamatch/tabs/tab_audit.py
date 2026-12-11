@@ -53,7 +53,6 @@ def render_team_check():
     paste = st.session_state.get("pokemon_data") or ""
     champions = config.format_game(format_id) == "champions"
     with st.expander("Export and convert"):
-        st.caption("Copy the team, convert its spread for the other game, or download a report to share.")
         c1, c2 = st.columns(2)
         with c1:
             st.markdown("**Showdown export**")
@@ -90,7 +89,6 @@ def render_team_check():
 
 def _team_audit(items):
     section_header("Roles and coverage", "Team Audit")
-    st.caption("The jobs most teams cover, and whether every type has something that hits it hard.")
     cards = "".join(
         f'<div class="au-card {"ok" if it["ok"] else "note"}"><div class="au-head"><span class="au-mark">'
         f'{MARKS["ok" if it["ok"] else "note"]}</span>{escape(it["label"])}</div><span>{escape(it["text"])}</span></div>'
@@ -100,7 +98,6 @@ def _team_audit(items):
 
 def _per_member(findings):
     section_header("Sets", "Per Pokémon Findings")
-    st.caption("Each set compared with what ladder players run on that Pokémon.")
     clean = [name for name, issues in findings.items() if not issues]
     flagged = {name: issues for name, issues in findings.items() if issues}
     html = ""

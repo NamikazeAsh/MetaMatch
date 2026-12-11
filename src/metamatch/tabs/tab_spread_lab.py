@@ -204,7 +204,7 @@ def _ladder_table(rows):
 def _apply(team, name, nature, evs, format_id):
     from metamatch import team_edit
     paste = team_edit.spread_paste(st.session_state.get("pokemon_data"), team, name, nature, evs)
-    team_edit.request_open(paste, format_id, f"{name} has its new spread. Back returns to the old one.")
+    team_edit.request_open(paste, format_id, f"{name} has its new spread. Back returns to the old one.", edit=True)
 
 
 def render(team=None):
@@ -280,8 +280,6 @@ def render(team=None):
             st.session_state.sl_result = (name, format_id, Lab(base, benchmarks, format_id).run(), benchmarks, moves, base)
     saved = st.session_state.get("sl_result")
     if not saved or saved[0] != name or saved[1] != format_id:
-        st.caption("Pick what this Pokémon needs to do, then find the smallest spread that does all of it. "
-                   "Every result is rechecked with the damage calculator.")
         return
     _, _, result, benchmarks, moves, base = saved
     st.markdown("---")
@@ -305,4 +303,3 @@ def render(team=None):
                          "hit": sum(1 for _, ok, _ in checks if ok), "n": len(checks)})
         if rows:
             st.markdown(STYLE + _ladder_table(rows), unsafe_allow_html=True)
-            st.caption(f"The five spreads players run most on {name}, on the same benchmarks.")

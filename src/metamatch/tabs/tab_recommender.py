@@ -190,8 +190,6 @@ def _focused(picks, format_id):
 def render(team_data: dict, pokemon_names: list):
     section_header("Your next teammate", "Team Completer")
     format_id = config.team_format(team_data)
-    st.caption("Picks for your next teammate: Pokémon that beat the top threats your team struggles with, "
-               "and that players actually pair with your team, not just the most popular ones.")
 
     members = [p["Pokemon"] for p in team_data.values()]
     team, weakest = dict(team_data), None
@@ -269,10 +267,6 @@ def _teams_like_yours(members, format_id):
         return
     section_header("Real ladder teams", "Teams like yours")
     # Champions Ranked has no replays of its own: its teams come from Showdown's ladder for the same rules
-    where = ("public Showdown replays of Battle Stadium Singles, played under the game's ranked rules"
-             if config.source(format_id) == "ingame" else "public Showdown replays")
-    st.caption(f"The {len(near)} real ladder teams closest to yours, from {where}. Members you share "
-               "are lit up, theirs you don't run are marked +. Each links to a game it played.")
     rows = []
     for r in near[:5]:
         mons = "".join(

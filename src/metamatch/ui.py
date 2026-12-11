@@ -72,6 +72,16 @@ def page_header(kicker, title, tagline="", format_id=None):
 
 # Each tool's "How it works": three steps (Material icon, title, one line) and a tip, shown in a dialog
 GUIDES = {
+    "your-three": ("", (
+        ("travel_explore", "Tested against the ladder",
+         "Your six faces every ladder team on record under the ranked rules, about 1,500 of them."),
+        ("insights", "Picked the way strong players pick",
+         "Against each team, your 20 possible threes are ranked the way 1200+ rated players choose, keeping the "
+         "game's rules: one Mega, and a weather setter with the Pokémon it powers up."),
+        ("leaderboard", "Reading the %",
+         "Each member's % is how often it's in your single best three across those teams. Counterpicks are the "
+         "threes picked against particular teams."),
+    ), "A member at 0% can still be a close fourth: it's only flagged when it's rarely worth bringing at all."),
     "quick-match": ("Quick Match", (
         ("search", "Pick a Pokémon or a style",
          "Search for one to build around, or pick a style like rain or stall to see what its teams start from."),
@@ -156,7 +166,8 @@ def how_it_works(page):
     name = GUIDES[page][0]
     st.html(GUIDE_CSS)
     if st.button("How it works", icon=":material/help:", key=f"hiw_open_{page}"):
-        st.dialog(f"How {name} works", width="large", icon=":material/help:")(_guide_body)(page)
+        # A guide inside a page section has no tool name to put in the title
+        st.dialog(f"How {name} works" if name else "How it works", width="large", icon=":material/help:")(_guide_body)(page)
 
 
 def section_header(kicker, title, caption=""):

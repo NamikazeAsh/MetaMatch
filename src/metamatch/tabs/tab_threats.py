@@ -147,10 +147,7 @@ def render(team_data):
     # A focus the player asked for last time is spent once they come back here
     st.session_state.pop("tc_focus", None)
     format_id = config.team_format(team_data)
-    label = config.format_info(format_id)["label"]
     section_header("Your matchups", "Threat Board")
-    st.caption(f"Your team against the {N_THREATS} most used Pokémon in {label}, each on its most common set. "
-               "Every verdict comes from the damage calculator.")
     with st.spinner("Running the matchups..."):
         rows = _board(json.dumps(team_data, sort_keys=True, default=str), format_id, _stats_month())
     if not rows:
@@ -192,5 +189,3 @@ def render(team_data):
     with right:
         st.markdown(STYLE + f'<div class="tb-head">Loses to {escape(pick)} ({len(r["losses"])})</div>'
                     + _cards(r["losses"], pick, r, "lose"), unsafe_allow_html=True)
-    st.caption("One on one, on each threat's most common set. Switching, hazards, setup and Tera aren't counted."
-               + (" You can also ask the Coach Chat \"what checks Kyurem?\"." if config.CHAT_ENABLED else ""))

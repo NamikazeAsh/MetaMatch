@@ -291,8 +291,7 @@ def _next_steps(battle, me, them, open_preview):
     mine, theirs = listed(_six(battle, me)), listed(_six(battle, them))
     sets = builder.team_sets([(n, None) for n in mine], fmt)
     paste = builder.team_paste(sets, fmt) if sets and all(sets) else None
-    section_header("Next", "Take it further", "Each member on its most common ladder set, since a replay only shows "
-                   "what came up in the game.")
+    section_header("Next", "Take it further")
     with st.container(horizontal=True):
         if paste and st.button("Analyze the team I used", icon=":material/insights:", type="primary", key="ra_open"):
             team_edit.request_open(paste, fmt, "Your team from the replay, each member on its usual set.")
@@ -335,7 +334,6 @@ def render(open_preview=None):
 
     analysis = st.session_state.get("replay_analysis")
     if not analysis:
-        st.caption("Works with any public Showdown replay link or replay id, in any singles format.")
         return
     battle = analysis.battle
 
@@ -350,22 +348,19 @@ def render(open_preview=None):
     st.html(STYLE + _banner(battle, me, them))
 
     if len(battle.health) > 2:
-        section_header("How it went", "Team Health",
-                       "Each team's total HP at the end of every turn; Pokémon not sent out yet count as full. "
-                       "A dot marks a faint: hover it for who and why.")
+        section_header("How it went", "Team Health")
         st.html(f'<div class="ra-legend"><span><i style="background:{YOU}"></i>{escape(battle.players[me])}</span>'
                 f'<span><i style="background:{THEM}"></i>{escape(battle.players[them])}</span></div>')
         st.altair_chart(_health_chart(battle, me, them), width="stretch")
 
-    section_header("Review", "Mistakes and Notes", "Mistakes are clear from the log. Notes are worth knowing but not "
-                   "necessarily wrong.")
+    section_header("Review", "Mistakes and Notes")
     flags = analysis.flags[me]
     st.html(STYLE + (_flags(flags) if flags else '<div class="ra-ok">No clear mistakes found in the log.</div>'))
 
     if battle.faints:
-        section_header("Timeline", "Every Faint", "In turn order, with what caused it.")
+        section_header("Timeline", "Every Faint")
         st.html(STYLE + _timeline(battle, me))
 
-    section_header("End of game", "Both Teams", "How each Pokémon ended the game, and everything the opponent revealed.")
+    section_header("End of game", "Both Teams")
     st.html(STYLE + _teams(battle, me, them))
     _next_steps(battle, me, them, open_preview)

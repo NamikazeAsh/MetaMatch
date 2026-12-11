@@ -106,10 +106,7 @@ TEST_KEY = ('<div style="font-size:0.8rem;color:#aab3c5;margin:-2px 4px 6px"><i 
 
 def render(team_data, type_map=None):
     format_id = config.team_format(team_data)
-    label = config.format_info(format_id)["label"]
     section_header("Speed", "Speed Tiers")
-    st.caption(f"The {N_META} most used Pokémon in {label} besides your own, at the Speed of each spread players run this month. "
-               "Your Speed includes your item.")
     with st.spinner("Working out Speeds..."):
         mine, meta = _data(json.dumps(team_data, sort_keys=True, default=str), format_id, _stats_month())
     if not meta:
@@ -146,8 +143,6 @@ def render(team_data, type_map=None):
         if options:
             st.pills(f"Next benchmarks above {test}", options, key=f"speed_bench_{who}", on_change=_jump, args=(who,),
                      format_func=lambda b: f"{b[0]} {b[1]} · {sb.price_text(curve, sb.price(curve, b[1] + 1), short=True)}")
-    st.caption("Benchmarks are the Speeds at least 10% of a Pokémon's sets run. Costs come from the damage calculator "
-               "with your item and ability. Shares mix in Choice Scarf usage, and Speed ties count as not outspeeding.")
 
 
 PLAN_STYLE = """<style>

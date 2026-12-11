@@ -195,6 +195,15 @@ def forget_team(tid):
         return c.execute("UPDATE teams SET in_recent = 0 WHERE id = ?", (tid,)).rowcount > 0
 
 
+def hide_from_recent(tid):
+    """Takes a team off the recent list but keeps it stored, so its link (and Back) still opens it. Used for the
+    version a team edit replaces."""
+    if _browser():
+        return _bs().hide_from_recent(tid) if enabled() else False
+    with _db() as c:
+        return c.execute("UPDATE teams SET in_recent = 0 WHERE id = ?", (tid,)).rowcount > 0
+
+
 def save_team(name, raw_text, format_id):
     """Names a team so it shows under Saved teams. Reusing a name moves it to this team. Returns the id."""
     tid = remember_team(raw_text, format_id)

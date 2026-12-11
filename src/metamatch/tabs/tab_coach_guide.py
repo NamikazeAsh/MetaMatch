@@ -278,6 +278,12 @@ def _guide(team_json, format_id, stats_month):
 
 THREE_STYLE = """<style>
 .y3 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; margin: 4px 0 10px; }
+.st-key-y3_group { gap: 6px; padding: 16px 20px 18px; border-radius: 22px; margin: 6px 0 14px;
+  background: linear-gradient(180deg, rgba(34,211,238,.045), rgba(255,255,255,.008) 60%);
+  border: 1px solid rgba(34,211,238,.13); box-shadow: inset 0 1px 0 rgba(255,255,255,.03); }
+.cg-head.y3-h { margin: 2px 0 6px; }
+.st-key-y3_cut_head { margin-top: 8px; }
+@media (max-width: 640px) { .st-key-y3_group { padding: 12px 12px 14px; border-radius: 18px; } }
 .y3-hero { position: relative; padding: 18px 20px; border-radius: 18px; outline: none; cursor: help;
   display: flex; flex-direction: column; justify-content: center;
   background: radial-gradient(circle at 12% 0%, rgba(34,211,238,.18), transparent 55%), linear-gradient(145deg, #1c2232, #141924);
@@ -389,21 +395,30 @@ def _your_three(team, format_id, month):
               '<div class="y3-vs">Another three you bring often</div>')
         modes += (f'<div class="y3-mode"><div class="y3-mh"><span class="y3-mk">Counterpick</span>'
                   f'<span class="y3-share">{x["share"] * 100:.0f}%</span></div>{vs}{_trio_html(x["trio"], x["lead"], x.get("mega"))}</div>')
-    st.html(STYLE + THREE_STYLE + '<div class="cg-head">Your three</div>'
-            + f'<div class="y3">{hero}<div class="y3-modes">{modes}</div></div>')
-    from metamatch.engine.bring import RARE_CUT
-    cut = m["cut"]
-    cells = "".join(
-        f'<div class="y3-c{" rare" if v < RARE_CUT else ""}" title="{escape(n)} makes the three against {v * 100:.0f}% of teams">'
-        f'{_img(n)}<b>{escape(n)}</b><span class="bar"><i style="width:{v * 100:.0f}%"></i></span>'
-        f'<small><b>{v * 100:.0f}%</b> of teams</small></div>' for n, v in cut.items())
-    st.html(THREE_STYLE + '<div class="cg-head">How often each one makes your three</div>' + f'<div class="y3-cut">{cells}</div>')
-    rare = [n for n, v in cut.items() if v < RARE_CUT]
-    if rare:
-        with st.container(horizontal=True):
-            for i, n in enumerate(rare):
-                st.button(f"Find a replacement for {n}", key=f"y3_fix_{i}", icon=":material/person_search:",
-                          on_click=_open_recommendations, args=(n,))
+    from metamatch.engine.bring import RARE_CHANCE, RARE_CUT
+    from metamatch.ui import how_it_works
+    cut, info = m["cut"], m.get("members") or {}
+    rare = [n for n, v in cut.items() if v < RARE_CUT and (info.get(n) or {}).get("chance", 0) < RARE_CHANCE]
+    cells = "".join(_cut_cell(n, v, n in rare) for n, v in cut.items())
+    # One panel for the three and the strip under it, so they read as one section
+    with st.container(key="y3_group"):
+        st.html(STYLE + THREE_STYLE + '<div class="cg-head y3-h">Your three</div>'
+                + f'<div class="y3">{hero}<div class="y3-modes">{modes}</div></div>')
+        with st.container(horizontal=True, vertical_alignment="center", key="y3_cut_head"):
+            st.html(STYLE + '<div class="cg-head y3-h">How often each one makes your three</div>', width="content")
+            how_it_works("your-three")
+        st.html(THREE_STYLE + f'<div class="y3-cut">{cells}</div>')
+        if rare:
+            with st.container(horizontal=True):
+                for i, n in enumerate(rare):
+                    st.button(f"Find a replacement for {n}", key=f"y3_fix_{i}", icon=":material/person_search:",
+                              on_click=_open_recommendations, args=(n,))
+
+
+def _cut_cell(name, share, rare):
+    return (f'<div class="y3-c{" rare" if rare else ""}">{_img(name)}<b>{escape(name)}</b>'
+            f'<span class="bar"><i style="width:{share * 100:.0f}%"></i></span>'
+            f'<small><b>{share * 100:.0f}%</b> of teams</small></div>')
 
 
 def _img(name):
@@ -931,8 +946,6 @@ def render(type_map=None):
     team = st.session_state.analysis["team"]
     format_id = config.team_format(team)
     section_header("Game plan", "Team Pilot Guide")
-    label = config.FORMATS.get(format_id, {}).get("label", format_id)
-    st.caption(f"How to play your team against the most used Pokémon in {label}, using only the moves your team runs.")
     with st.spinner("Writing your guide..."):
         g = _guide(json.dumps(team, sort_keys=True, default=str), format_id, _stats_month())
     if not g.win:
@@ -963,5 +976,3 @@ def render(type_map=None):
     if three_slot is not None:
         with three_slot:
             _your_three(team, format_id, _stats_month())
-    st.caption(f"Matchups are one on one from full HP against each threat's most common set (top {g.n_threats} by "
-               "usage). Hazards are shown above but not counted in matchups, and setup turns aren't simulated.")

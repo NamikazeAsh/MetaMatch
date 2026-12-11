@@ -1,5 +1,4 @@
 """Matchup Preview: your team against one specific opposing team, and which three to bring in Champions."""
-import math
 from html import escape
 
 import streamlit as st
@@ -261,8 +260,8 @@ def render(team=None, sample_team=None):
     mine_names = [p["Pokemon"] for p in (team or {}).values()]
     top, button = st.columns([4, 1], vertical_alignment="bottom")
     with top:
-        st.caption(f"Using your open team ({config.format_info(format_id)['label']}). Paste the team you're facing."
-                   if has_team else "Paste both teams, or try it with a sample first.")
+        if has_team:
+            st.caption(f"Using your open team ({config.format_info(format_id)['label']})")
     with button:
         st.button("Random matchup", key="pv_sample", width="stretch", icon=":material/casino:",
                   help="Fills both sides with real ladder teams so you can see how it works." if not has_team
@@ -289,7 +288,6 @@ def render(team=None, sample_team=None):
                               label_visibility="collapsed",
                               placeholder=f"Paste their Showdown export, or just the six names from team preview, like: {EXAMPLE}")
     if not team or not theirs.strip():
-        st.caption("Names alone work: each Pokémon gets its most common ladder set. A full paste is used exactly as written.")
         return
 
     sets, unknown = pv.opponent_sets(theirs, format_id)
@@ -368,4 +366,3 @@ def render(team=None, sample_team=None):
     with right:
         st.markdown(STYLE + f'<div class="tb-head">Loses to {escape(pick)} ({len(r["losses"])})</div>'
                     + _cards(r["losses"], pick, r, "lose"), unsafe_allow_html=True)
-    st.caption("One on one: switching, hazards, setup and Tera aren't counted. No win chances and no guesses about their picks.")

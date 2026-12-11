@@ -4,7 +4,6 @@ and get the closest passages from Smogon's analyses (and MetaMatch's concept not
 written, with the writers credited and a link to the full analysis. Retrieval is rag/lite: the same hybrid
 ranking as the local chat, on static embeddings that need no GPU or torch.
 """
-import re
 from html import escape
 
 import streamlit as st
@@ -110,8 +109,6 @@ def render(type_map=None):
     format_id = st.session_state.get("format_id") or config.DEFAULT_FORMAT
     label = config.format_info(format_id)["label"]
     section_header("Ask the analyses", "Strategy Search")
-    st.caption(f"Search Smogon's {label} analyses with a strategy question. Each result is a short excerpt with a link "
-               "to the full analysis. The Coach Chat runs when MetaMatch is on your own computer.")
     question = st.text_input("Question", key="strategy_search_q", label_visibility="collapsed",
                              placeholder="For example: how do I beat Kingambit?")
     if not question:

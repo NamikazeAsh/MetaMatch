@@ -34,9 +34,9 @@ STEPS = (
          "Paste a Showdown export or a PokéPaste link and pick the format above it."),
     Step("home", ".mp-mag", "MetaFlash",
          "What moved on the ladder this month, from Smogon's usage stats. Hover or tap a Pokémon for more info."),
-    Step("team", ".bn", "Your team at a glance",
+    Step("team", ".st-key-bn_wrap", "Your team at a glance",
          "The team's style, the jobs it covers and every member's set. Hover a member for who it beats one on one "
-         "and how fast it really is."),
+         "and how fast it is, or tap its pencil to edit it."),
     Step("team", '.st-key-dashboard_tab [role="tablist"]', "Go deeper",
          "Each tab looks at the team one way: a game plan, types, legality, threats, teammates, type charts and "
          "Speed.", tab="Coach Guide"),

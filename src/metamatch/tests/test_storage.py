@@ -68,6 +68,15 @@ class TestTeams(StorageTest):
         self.assertEqual([t["id"] for t in storage.recent_teams()], [kept])
         self.assertFalse(storage.forget_team("nope"))
 
+    def test_an_edit_replaces_its_version_in_recent(self):
+        old = storage.remember_team(TEAM_CHAMPS, "gen9championsou")
+        new = storage.remember_team(TEAM, "gen9ou")
+        self.assertTrue(storage.hide_from_recent(old))
+        self.assertEqual([t["id"] for t in storage.recent_teams()], [new])
+        self.assertIsNotNone(storage.get_team(old))  # still stored, so Back opens it
+        storage.remember_team(TEAM_CHAMPS, "gen9championsou")  # and opening it lists it again
+        self.assertEqual([t["id"] for t in storage.recent_teams()], [old, new])
+
     def test_old_database_gets_new_columns(self):
         import sqlite3
         conn = sqlite3.connect(storage.DB_PATH)

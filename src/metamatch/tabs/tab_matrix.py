@@ -207,7 +207,6 @@ def render_defense(team, type_map):
     imm_types = [t for t in ALL_TYPES if summary[t][2]]
     walled = [t for t in ALL_TYPES if len(summary[t][1]) + len(summary[t][2]) == len(rows)]
     section_header("Matchup Matrices", "Defense")
-    st.caption("How hard each attacking type hits each member. Read down a column to see how the whole team takes that type.")
     cards = _cards([
         ("Weak spots", len(spots), _and(spots) if spots else "No type hits more of you than you can take", bool(spots)),
         ("Immunities", immunities, f"Across {len(imm_types)} types: {_and(imm_types)}" if imm_types else "No immunities", False),
@@ -243,7 +242,6 @@ def render_offense(team, type_map):
     gaps = [t for t in ALL_TYPES if not summary[t]]
     widest = max(rows, key=lambda r: sum((r[1][t][0] or 0) >= 2 for t in ALL_TYPES), default=None)
     section_header("Matchup Matrices", "Offense")
-    st.caption("The best hit each member has on each type, from the attacking moves it runs.")
     cards = _cards([
         ("Types you hit for 2×", f"{N - len(gaps)} of {N}", "Something on the team hits each of these super effectively", False),
         ("No 2× hit", _and(gaps) if gaps else "None",

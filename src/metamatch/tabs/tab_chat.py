@@ -1,5 +1,5 @@
 import streamlit as st
-from metamatch import config, storage
+from metamatch import storage
 from metamatch.ui import section_header
 
 AVATARS = {"🧪": "🧪", "📜": "📜", "🍳": "🍳"}
@@ -135,9 +135,6 @@ def _help(team):
                 st.html(f'<div class="mm-focus">{escape(focus)}</div><div class="mm-how">{escape(how)}</div>'
                         '<div class="mm-try">Try</div>')
                 _chip_row(questions, f"help_{coach.split()[-1].lower()}")
-        st.caption("Follow ups work too: \"what about Gholdengo?\", \"what if it's Scarf?\", \"why?\". Every answer is "
-                   "worked out by the engine and the coaches only say it; exact numbers and sources sit in the dropdown "
-                   "under each answer.")
 
 
 def _clear():
@@ -157,7 +154,6 @@ def render_disabled():
 
 def render():
     section_header("Ask anything", "Ask the Coach")
-    st.caption("Ask about counters, speed, damage or strategy. Answers use this month's ladder data and the real damage calculator.")
     try:
         from metamatch.rag import store
         if store.index_stale():

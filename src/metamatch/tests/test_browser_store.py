@@ -20,6 +20,14 @@ class TestBrowserStore(unittest.TestCase):
     def tearDown(self):
         self.patch.stop()
 
+    def test_hide_from_recent_keeps_the_team(self):
+        bs.remember_team("Gholdengo", "gen9ou", "a")
+        bs.remember_team("Kingambit", "gen9ou", "b")
+        self.assertTrue(bs.hide_from_recent("a"))
+        self.assertEqual([t["id"] for t in bs.recent_teams()], ["b"])
+        self.assertIsNotNone(bs.get_team("a"))
+        self.assertFalse(bs.hide_from_recent("nope"))
+
     def test_recent_saved_and_forgotten(self):
         bs.remember_team("Gholdengo", "gen9ou", "a")
         bs.remember_team("Kingambit", "gen9ou", "b")

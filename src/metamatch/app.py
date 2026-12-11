@@ -26,6 +26,7 @@ from metamatch import storage
 from metamatch import tour
 from metamatch import strategy_data
 from metamatch import meta_pulse
+from metamatch.sprites import get_sprite
 from metamatch.ui import how_it_works, DASHBOARD_TABS, page_header, section_header
 from metamatch.tabs import (
     tab_banner,
@@ -428,7 +429,7 @@ def team_tiles(t):
     for name in t['pokemon_names'][:6]:
         p = sets.get(name, {})
         glow = TYPE_MAP.get((p.get('Type') or ['Normal'])[0], {'color': '#00d4ff'})['color']
-        sprite = meta_pulse.sprite_urls(name)[0]
+        sprite = escape(get_sprite(name) or meta_pulse.sprite_urls(name)[0])
         tiles.append(f'<div class="mm-sprite" style="--glow: {glow}" tabindex="0">'
                      f'<img src="{sprite}" alt=""><small>{escape(name)}</small>{set_card(name, p)}</div>')
     return f'<div class="mm-sprites">{"".join(tiles)}</div>'
@@ -441,7 +442,7 @@ def team_strip(t):
     for name in t['pokemon_names'][:6]:
         glow = TYPE_MAP.get((sets.get(name, {}).get('Type') or ['Normal'])[0], {'color': '#00d4ff'})['color']
         icons.append(f'<span class="mm-mini" style="--glow: {glow}" title="{escape(name)}">'
-                     f'<img src="{meta_pulse.sprite_urls(name)[0]}" alt="{escape(name)}"></span>')
+                     f'<img src="{escape(get_sprite(name) or meta_pulse.sprite_urls(name)[0])}" alt="{escape(name)}"></span>')
     return f'<div class="mm-strip">{"".join(icons)}</div>'
 
 
@@ -794,6 +795,7 @@ def team_page():
     # The team banner: archetype and jobs, one card per Pokemon with its set, and the team's numbers this month
     saved = (storage.get_team(st.session_state.get("team_id")) or {}) if storage.enabled() else {}
     tab_banner.render(team_data, coverage, weakness, TYPE_MAP, team_name=saved.get("name"))
+    team_edit.follow_history(st.session_state.get("team_id"))
     st.markdown("---")
 
     section_header("Go deeper", "Detailed Analysis")
@@ -953,8 +955,20 @@ for _key in [k for k in st.session_state if str(k).startswith(("quick_match_sele
 # A swap, a new spread or a replay's team queued by a tab opens as its own team link before any page draws
 from metamatch import team_edit  # noqa: E402
 _pending = team_edit.take_pending()
+_save_as = team_edit.take_save_as()
+_replaces = team_edit.take_replaces()
 if _pending:
+    # An edit to a saved team moves its name to the edited paste, so the saved copy follows the edit
+    if _save_as and storage.enabled():
+        storage.save_team(_save_as, *_pending)
+        get_cached_teams.clear()
+    # Recent teams list each team once: the version an edit replaces leaves the list (Back still opens it)
+    if _replaces and storage.enabled():
+        storage.hide_from_recent(_replaces)
     open_team(*_pending)
+_go = team_edit.take_page()
+if _go in TOOL_PAGES:
+    st.switch_page(TOOL_PAGES[_go])
 team_edit.show_toast()
 nav.run()
 # Shared deployment: after the page has drawn, read this browser's saved teams (first run of a visit) or write
