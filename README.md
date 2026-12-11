@@ -21,7 +21,7 @@ Paste a team and MetaMatch shows what beats it, what it beats, how to lead, when
 
 * **Fast and offline:** a full analysis in about a second, no GPU, and every tab works without the LLM.
 * **Private and free:** your teams stay on your machine, or in your own browser on the web version. No API keys, no paid models.
-* **Always current:** refreshed every month from Smogon's ladder data.
+* **Always current:** refreshed monthly from Smogon's ladder data, and weekly for Champions Ranked.
 
 ![MetaMatch Dashboard](assets/dashboard.webp)
 
@@ -34,14 +34,17 @@ graph TD
     IN["Showdown export or PokéPaste link"] --> APP("Streamlit app")
     APP <-->|"teams, chats, prefs"| STORE[("SQLite on your machine, or your own browser on the web version")]
 
-    subgraph DATA ["Data, refreshed monthly"]
-        CI["GitHub Action"]
+    subgraph DATA ["Data, refreshed monthly (Champions Ranked weekly)"]
+        CI["GitHub Actions"]
         STATS["Smogon stats: chaos, leads, movesets, plus all ratings sets for rare picks"]
+        CR["Champions Ranked Battle Data"]
         HIST["Usage, lead, set and weather histories"]
         REPLAYS["Public ladder replays: real teams and knockouts"]
     end
     CI --> STATS
+    CI --> CR
     STATS --> HIST
+    CR --> SETS
 
     subgraph ENGINE ["Battle engine, no LLM"]
         DEX["Bundled dex"]
@@ -94,7 +97,7 @@ graph TD
     subgraph REFS ["References, always shown as cited quotes"]
         SRC["Smogon analyses and guides, concept notes"]
         IDX["ChromaDB (BGE small) + BM25, on your machine"]
-        LITE["Model2Vec static embeddings + BM25, on the web version"]
+        LITE["Model2Vec static embeddings + BM25, without ChromaDB"]
         SS["Strategy Search"]
     end
     SRC --> IDX
@@ -110,7 +113,7 @@ graph TD
 
 Everything outside the chat is plain code. The model only adds the coach's voice to an answer the engine already worked out.
 
-A monthly GitHub Action pulls Smogon's stats and rebuilds the histories in one all or nothing step. Tests answer from a pinned snapshot, so new data never breaks CI.
+A monthly GitHub Action pulls Smogon's stats and rebuilds the histories in one all or nothing step, and a weekly one refreshes Champions Ranked from the game's Battle Data. Tests answer from a pinned snapshot, so new data never breaks CI.
 
 ### How a coach answers
 
@@ -148,6 +151,7 @@ The home page: what the ladder is doing this month, for any format.
 * **Top 10 and movers:** usage bars, risers, fallers, newcomers and the fastest of the top 20.
 * **Meta trends:** leads to expect, what top players run, set shifts (Tera Ghost Cinderace from 9% to 34%), rising cores and weather.
 * **Every month since November 2022,** plus a year on comparison.
+* **Popular trios (Champions Ranked):** the threes players bring together most.
 * **Run the gauntlet:** each saved team against this month's top 12, on your own copy.
 
 ### Pages and Memory
@@ -155,7 +159,13 @@ The home page: what the ladder is doing this month, for any format.
 * **Every tool in the top bar,** each with a "How it works" guide.
 * **Every team has its own link** that survives refresh, bookmarks and Back.
 * **Recent teams in the sidebar,** each with its own coach chat.
+* **A sample team for every format** to try things out.
 * **A one minute guided tour** for first time visitors.
+
+### Your Team at a Glance
+
+* **Team banner:** the team's style, the jobs it covers, every member's set, and a team score out of 100 compared with 300 ladder teams, with the breakdown on hover.
+* **Edit from the card:** change a member's Pokémon, item, ability, spread or moves, or add and remove one. Only what the format allows is offered, and Back returns to the team before.
 
 ### The Coaches
 
@@ -163,7 +173,7 @@ The home page: what the ladder is doing this month, for any format.
 * **Professor Oak:** matchups, switch ins, leads, win conditions, weather and archetypes, plus Smogon's advice when there's nothing exact to compute.
 * **Brock:** sets, comparisons that pick an option, teammates and Tera types, from Smogon and ladder shares.
 
-On the live site, where no model runs, the chat tab becomes **Strategy Search**: the Smogon passages that best answer your question, with the writers credited.
+On the live site no model runs, so the coaches answer with the engine's facts and stock openers. With chat turned off, the tab becomes **Strategy Search**: the Smogon passages that best answer your question, with the writers credited.
 
 ### Real Damage Calculator
 
@@ -181,7 +191,7 @@ Your team against the format's 12 most used Pokémon, every verdict from the cal
 
 ### Team Completer
 
-Picks your next teammate by what it adds, not by popularity: threats it beats that you struggle with, roles it fills, and how often players pair it with your team. Popular filler is shown separately.
+Picks your next teammate by what it adds, not by popularity: threats it beats that you struggle with, roles it fills, and how often players pair it with your team. Popular filler is shown separately, and any pick swaps in with one click.
 
 * **Teams like yours:** the real ladder teams closest to yours, with replay links and what they run instead ("17 of your 20 closest teams don't run Gholdengo").
 * **Quick Match:** no team? Pick a Pokémon, add the partners players build with it (rare picks included), then analyze, export or share it as a PokéPaste.
@@ -193,9 +203,12 @@ Picks your next teammate by what it adds, not by popularity: threats it beats th
 
 Every spread the top 25 Pokémon run this month, your true Speed with your item, and what it costs to outspeed more of them.
 
-### Oak's Lab: Spread Lab
+### Oak's Lab
 
-Pick benchmarks (outspeed a threat, OHKO or 2HKO a target, survive a hit) and get the smallest spread that meets them all, compared with the ladder's spreads and ready to paste. A benchmark no spread can reach is named with the reason. Works with Champions stat points.
+Two research tools on one page.
+
+* **Move Search:** pick up to four moves to see every Pokémon that runs them together, how often they come as a combo, and who can learn them but rarely does. Add any result to Quick Match in one click.
+* **Spread Lab:** pick benchmarks (outspeed a threat, OHKO or 2HKO a target, survive a hit) and get the smallest spread that meets them all, compared with the ladder's spreads and ready to paste. A benchmark no spread can reach is named with the reason. Works with Champions stat points.
 
 ### Matchup Preview
 
@@ -208,12 +221,8 @@ A game plan built from your matchups, so it only names moves your team actually 
 * **The plan:** your win condition and what to remove first, two leads, a Tera or Mega plan, pairs that cover each other, and the threats to watch with who answers them.
 * **Cores and abilities, measured:** Chlorophyll Venusaur going from 284 to 568 Speed behind Torkoal's sun, or Multiscale Dragonite surviving any hit from 11 of the top 12 instead of 7.
 * **Your six and your walls:** each member's job, what it can switch into, and what each defender walls or must avoid.
-* **Hazards and one fix:** what Stealth Rock and Spikes cost each member, and the single swap that closes your biggest hole.
-* **Your three (Champions Ranked):** the three to bring most often against the ladder, the counterpick threes and the teams they're for, and which members rarely make the cut.
-
-### Oak's Lab: Move Search
-
-Pick up to four moves to see every Pokémon that runs them together, how often they come as a combo, and who can learn them but rarely does. Add any result to Quick Match in one click.
+* **Hazards and one fix:** what Stealth Rock and Spikes cost each member, and the single swap that closes your biggest hole, applied in one click.
+* **Your three (Champions Ranked):** the three to bring most often against the ladder, picked the way strong players pick, the counterpick threes and the teams they're for, and how often each member makes the cut.
 
 ### Replay Auditor
 
@@ -221,7 +230,7 @@ Paste a Showdown replay link for a turn by turn review: a health chart, the real
 
 ### Formats
 
-Gen 9 **OU, UU and National Dex**, plus **Pokémon Champions OU and UU** with Level 50 stats, stat points and Megas.
+Gen 9 **OU, UU and National Dex**, plus **Pokémon Champions OU and Champions Ranked** with Level 50 stats, stat points and Megas.
 
 ---
 
@@ -252,6 +261,7 @@ python scripts/build_strategy_cache.py     # Smogon sets for move search
 python src/metamatch/rag/build_index.py    # vector index for the coach
 python scripts/backfill_usage_history.py   # optional: rebuild MetaFlash's history since Nov 2022 (it ships in the repo)
 python scripts/build_ability_text.py       # optional: refresh the ability descriptions from Showdown (they ship in the repo)
+python scripts/update_champions_ranked.py  # optional: refresh Champions Ranked data (it ships in the repo)
 
 streamlit run src/metamatch/app.py        # run from the repo root so the dark theme loads
 ```
@@ -280,6 +290,8 @@ The benchmarks, their results and the commands that run them are in [bench/READM
 | `src/metamatch/app.py`, `tabs/` | Streamlit app, one module per tab |
 | `src/metamatch/engine/` | Damage calc bridge, dex, likely sets, planner, solvers, mechanics, Threat Board, Team Completer, Speed Tiers, Spread Lab, Coach Guide |
 | `src/metamatch/engine/intent.py` | The question classifier (trained by `scripts/train_intent.py` on `data/intent/`) |
+| `src/metamatch/engine/bring.py`, `bring_features.py` | Your three: the bring three pick and its ranking, trained on strong players' games by `scripts/train_bring.py` |
+| `src/metamatch/jobs.py` | Slow work, like Your three, run in the background so the page stays usable |
 | `src/metamatch/engine/team_neighbors.py`, `precedents.py` | Teams like yours and real game precedents, from `data/json/ladder_teams.json` |
 | `src/metamatch/agents/` | Routing, follow ups, declines, the answer voice and its checks, the three coaches |
 | `src/metamatch/rag/` | Smogon analyses, guides, chunking, the ChromaDB + BM25 store and the lightweight web search (`lite.py`) |
@@ -287,7 +299,7 @@ The benchmarks, their results and the commands that run them are in [bench/READM
 | `src/metamatch/replay/` | Replay parser, team health, mistake rules |
 | `src/metamatch/meta_pulse.py`, `meta_trends.py` | MetaFlash stories, leaderboard and trends |
 | `src/metamatch/storage.py`, `browser_store.py` | Teams, chats and prefs on disk, or in the visitor's browser |
-| `scripts/update_meta.py` | Monthly stats pipeline, also run by GitHub Actions |
+| `scripts/update_meta.py`, `update_champions_ranked.py` | Monthly stats and weekly Champions Ranked pipelines, also run by GitHub Actions |
 | `bench/` | MetaBench, the question understanding and retrieval benchmarks, pinned stats snapshots |
 
 </details>
