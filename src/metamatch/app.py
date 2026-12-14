@@ -118,6 +118,43 @@ st.html(r'''
     [class*="st-key-recentrow_"] [data-testid="stPageLink"] a, [class*="st-key-recentrow_"] [data-testid="stPageLink"] p {
         min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     [class*="st-key-forget_"] { flex: 0 0 auto; }
+    /* History heading: the title, and a small sweep icon that asks before clearing */
+    .st-key-hist_head { flex-wrap: nowrap !important; justify-content: space-between; }
+    .st-key-hist_head [data-testid="stMarkdownContainer"] p { margin: 0; }
+    .st-key-hist_head [data-testid="stMarkdownContainer"] span[role="img"] { color: #7fe6ff; margin-right: 4px; }
+    div.st-key-hist_clear button { width: auto !important; min-height: 0 !important; padding: 2px 6px !important;
+      border: none !important; background: transparent !important; box-shadow: none !important; color: #8a93a6 !important; }
+    div.st-key-hist_clear button:hover, div.st-key-hist_clear button[aria-expanded="true"] { color: #ff9b9b !important;
+      transform: none !important; }
+    div.st-key-hist_clear button div[aria-hidden="true"] { display: none; }
+    /* The confirm opens under the icon, toward the sidebar, at a compact width */
+    [data-testid="stPopoverBody"]:has(.hist-ask) { width: 244px !important; min-width: 0 !important; margin-left: -206px; }
+    [data-testid="stPopoverBody"]:has(.del-ask) { width: 244px !important; min-width: 0 !important; margin-left: -118px; }
+    .sb-ask { display: flex; flex-direction: column; gap: 3px; margin-bottom: 4px; }
+    .sb-ask b { color: #fff; font-size: 0.9rem; overflow-wrap: anywhere; }
+    .sb-ask span { color: #8a93a6; font-size: 0.78rem; }
+    /* Saved teams: Open and Delete as a matching pair of pills on one row (Delete asks first, like Clear history) */
+    .st-key-saved_actions { flex-wrap: nowrap !important; gap: 8px !important; }
+    .st-key-saved_actions > div { flex: 1 1 0 !important; min-width: 0; width: auto !important; }
+    .st-key-saved_actions [data-testid="stPageLink"] a, div.st-key-saved_delete button {
+      height: 38px; min-height: 38px !important; width: 100% !important; justify-content: center; border-radius: 10px !important;
+      font-weight: 700 !important; box-shadow: none !important; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+    .st-key-saved_actions [data-testid="stPageLink"] a { display: flex; align-items: center; padding: 0 10px;
+      color: #7fe6ff !important; background: rgba(0,212,255,0.10); border: 1px solid rgba(0,212,255,0.38); }
+    .st-key-saved_actions [data-testid="stPageLink"] a:hover { color: #fff !important; background: rgba(0,212,255,0.2);
+      border-color: rgba(0,212,255,0.7); }
+    .st-key-saved_actions [data-testid="stPageLink"] a p, .st-key-saved_actions [data-testid="stPageLink"] a span { color: inherit !important;
+      font-weight: 700 !important; }
+    div.st-key-saved_delete button { color: #ffb0b0 !important; background: rgba(255,123,123,0.08) !important;
+      border: 1px solid rgba(255,123,123,0.38) !important; }
+    div.st-key-saved_delete button:hover, div.st-key-saved_delete button[aria-expanded="true"] { color: #fff !important;
+      background: rgba(255,123,123,0.18) !important; border-color: rgba(255,123,123,0.7) !important; transform: none !important; }
+    div.st-key-saved_delete button div[aria-hidden="true"] { display: none; }
+    div.st-key-saved_delete_yes button, div.st-key-hist_yes button { color: #ffb0b0 !important;
+      background: rgba(255,123,123,0.10) !important; border: 1px solid rgba(255,123,123,0.4) !important; box-shadow: none !important; }
+    div.st-key-saved_delete_yes button:hover, div.st-key-hist_yes button:hover { background: rgba(255,123,123,0.2) !important;
+      border-color: rgba(255,123,123,0.7) !important; color: #fff !important; transform: none !important; }
+
 
     /* Small remove buttons on the sidebar's recent team cards */
     [class*="st-key-forget_"] button { width: auto !important; min-height: 0 !important; padding: 2px 4px !important;
@@ -463,15 +500,29 @@ def sidebar_rule():
 SIDEBAR_RECENT = 3   # recent teams shown in the sidebar (the store keeps more)
 
 
+def _clear_history(keep=None):
+    """Clears History: every recent team but the open one. Saved teams only leave the list (they stay under Saved
+    teams); unsaved ones are deleted with their chats, as each card's x does."""
+    for t in storage.recent_teams(limit=1000):
+        if t['id'] != keep:
+            storage.forget_team(t['id'])
+
+
 def recent_teams_sidebar(exclude=None):
-    """'Pick up where you left off': the last few analysed teams, each a link to its /team page.
+    """History: the last few analysed teams, each a link to its /team page, with a button to clear them all.
     True when it showed anything, so callers only draw a divider between sections that exist."""
     if not storage.enabled():
         return False
     recents = [t for t in storage.recent_teams(limit=SIDEBAR_RECENT + 1) if t['id'] != exclude][:SIDEBAR_RECENT]
     if not recents:
         return False
-    st.markdown("**Pick up where you left off**")
+    with st.container(horizontal=True, vertical_alignment="center", key="hist_head"):
+        st.markdown("**:material/history: History**")
+        # The confirm floats under the icon, so the list never moves
+        with st.popover("", icon=":material/delete_sweep:", type="tertiary", key="hist_clear"):
+            st.html('<div class="sb-ask hist-ask"><b>Clear your history?</b><span>Saved teams are kept.</span></div>')
+            st.button("Clear history", icon=":material/delete_sweep:", key="hist_yes", width="stretch",
+                      on_click=_clear_history, args=(exclude,))
     if config.BROWSER_SAVE:
         st.caption("Saved in this browser only")
     for t in recents:
@@ -490,6 +541,12 @@ def recent_teams_sidebar(exclude=None):
     return True
 
 
+def _delete_saved(name):
+    """The Delete confirm's button: takes the team off Saved teams."""
+    if storage.delete_team(name):
+        get_cached_teams.clear()
+
+
 def render_home_sidebar():
     """Recent teams, saved teams (each opens as a /team link) and paste help."""
     with st.sidebar:
@@ -504,16 +561,16 @@ def render_home_sidebar():
             selected_team = next((t for t in saved_teams_data if t['name'] == selected_name), None)
             if selected_team:
                 st.html(team_tiles(selected_team))
-                c1, c2 = st.columns(2)
-                with c1:
+                with st.container(horizontal=True, vertical_alignment="center", key="saved_actions"):
                     # A link, not a button: opening a saved team is a navigation the browser can go Back from
                     st.page_link(TEAM_PAGE, label="Open", icon=":material/folder_open:",
                                  query_params={"t": selected_team['id']}, width="stretch")
-                if c2.button("Delete", icon=":material/delete:", width="stretch"):
-                    if storage.delete_team(selected_name):
-                        get_cached_teams.clear()
-                        st.success(f"Deleted {selected_name}")
-                        st.rerun()
+                    # Deleting asks first, in the same small floating confirm as Clear history
+                    with st.popover("Delete", icon=":material/delete:", key="saved_delete", width="stretch"):
+                        st.html(f'<div class="sb-ask del-ask"><b>Delete {escape(selected_name)}?</b>'
+                                '<span>It leaves Saved teams.</span></div>')
+                        st.button("Delete team", icon=":material/delete:", key="saved_delete_yes", width="stretch",
+                                  on_click=_delete_saved, args=(selected_name,))
         if shown:
             sidebar_rule()
         tour.start_button()

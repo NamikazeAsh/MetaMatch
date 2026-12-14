@@ -78,6 +78,15 @@ class Dex:
         return stones.get(species["name"]) if species else None
 
 
+def mega_label(forme):
+    """A forme as players say it: Raichu-Mega-Y -> Mega Raichu Y, Lucario-Mega-Z -> Mega Lucario Z. Other names come
+    back as they are."""
+    if "-Mega" not in (forme or ""):
+        return forme
+    base, _, rest = forme.partition("-Mega")
+    return " ".join(["Mega", base] + [x for x in rest.split("-") if x])
+
+
 @lru_cache(maxsize=2)
 def get_dex(game="sv"):
     """Dex for 'sv' or 'champions', or None if the export hasn't been generated."""

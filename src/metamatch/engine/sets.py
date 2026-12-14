@@ -261,6 +261,37 @@ def likely_set(name, format_id, known=None):
     }
 
 
+MIN_VARIANT_SHARE = 0.2   # a Mega or plain variant run by fewer of a species' players than this isn't shown
+
+
+def common_sets(name, format_id, n=2, min_share=MIN_VARIANT_SHARE):
+    """[(forme, share, likely set)] for the ways a species is run, most used first: the plain Pokemon and its Megas
+    are separate entries in the usage data (Lucario: Mega Lucario Z and Mega Lucario), each with its own set. Formes
+    that are other Pokemon (Rotom-Wash) never count. Variants under `min_share` are left out; [] without data."""
+    data = load_chaos_data(format_id) or {}
+    dex = dex_for_format(format_id)
+
+    def mega_of(key):
+        entry = data.get(key) or {}
+        if entry.get("mega_of"):
+            return entry["mega_of"]
+        forme = dex.species(key) if dex and "-Mega" in key else None
+        return (forme or {}).get("baseSpecies")
+    formes = [k for k in data if k == name or ("-Mega" in k and mega_of(k) == name)]
+    total = sum(data[k].get("usage", 0) for k in formes)
+    if not formes or total <= 0:
+        return []
+    ranked = sorted(((k, data[k].get("usage", 0) / total) for k in formes), key=lambda kv: -kv[1])
+    out = []
+    for forme, share in ranked:
+        if share < min_share or len(out) >= n:
+            break
+        s = likely_set(forme, format_id)
+        if s:
+            out.append((forme, share, s))
+    return out
+
+
 def calc_spec(s):
     """A likely_set result as a calc_server Pokemon spec."""
     spec = {"name": s["name"], "nature": s["nature"], "evs": s["evs"]}

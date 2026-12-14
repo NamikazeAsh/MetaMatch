@@ -274,6 +274,40 @@ CSS = """
   border:1px solid var(--tc44); box-shadow:0 8px 22px -14px var(--tc88);
   transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
 .mp-bring:hover { transform:translateY(-2px); border-color:var(--tc88); box-shadow:0 12px 26px -12px var(--tc88); }
+/* The usual set on hover or tap: one block per common variant (Mega Lucario Z, Mega Lucario), each with its shares */
+.mp-bring-wrap { position:relative; outline:none; cursor:pointer; min-width:0; }
+.mp-bring-wrap:hover, .mp-bring-wrap:focus-within { z-index:45; }
+.mp-bring-wrap:hover .mp-bring, .mp-bring-wrap:focus .mp-bring { transform:translateY(-2px); border-color:var(--tc88);
+  box-shadow:0 12px 26px -12px var(--tc88); }
+.mp-set { position:absolute; left:0; top:calc(100% + 8px); width:310px; max-width:86vw; z-index:46; padding:12px 14px;
+  border-radius:16px; cursor:default; text-align:left;
+  background:linear-gradient(165deg, color-mix(in srgb, var(--tc) 14%, #151b28), #121722 65%);
+  border:1px solid color-mix(in srgb, var(--tc) 45%, transparent); box-shadow:0 18px 40px rgba(0,0,0,0.65), 0 0 22px -10px var(--tc);
+  opacity:0; visibility:hidden; transform:translateY(6px); pointer-events:none;
+  transition:opacity .14s ease, transform .14s ease, visibility .14s; }
+.mp-bring-wrap:hover .mp-set, .mp-bring-wrap:focus .mp-set, .mp-bring-wrap:focus-within .mp-set { opacity:1; visibility:visible;
+  transform:translateY(0); pointer-events:auto; }
+.mp-set-v + .mp-set-v { margin-top:12px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.08); }
+.mp-set-k { font-size:0.6rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:#8a93a6; margin:2px 0 6px; }
+.mp-set-k ~ .mp-set-k { margin-top:10px; }
+.mp-set-form + .mp-set-form { margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.06); }
+.mp-set-h.sm { margin-bottom:2px; } .mp-set-h.sm .mp-set-sp { width:28px; height:28px; } .mp-set-h.sm b { font-size:0.84rem; }
+.mp-set-h { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.mp-set-sp { width:34px; height:34px; flex-shrink:0; background-size:contain, contain; background-repeat:no-repeat; background-position:center; }
+.mp-set-h b { font-weight:800; font-size:0.9rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mp-set-share { margin-left:auto; font-size:0.7rem; font-weight:800; color:var(--tc); padding:2px 8px; border-radius:999px;
+  background:color-mix(in srgb, var(--tc) 14%, transparent); border:1px solid color-mix(in srgb, var(--tc) 40%, transparent); }
+.mp-set-row { display:flex; align-items:center; gap:7px; font-size:0.78rem; color:#e6eaf2; margin:3px 0; }
+.mp-set-row img { width:22px; height:22px; image-rendering:pixelated; flex-shrink:0; }
+.mp-set-row em, .mp-set-mv em { font-style:normal; font-weight:800; color:#8a93a6; margin-left:auto; font-variant-numeric:tabular-nums; }
+.mp-set-meta { font-size:0.74rem; color:#aab3c5; }
+.mp-set-meta b { color:#e6eaf2; font-weight:700; }
+.mp-set-moves { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:4px; margin-top:8px; }
+.mp-set-mv { display:flex; align-items:center; gap:6px; font-size:0.72rem; color:#e6eaf2; padding:4px 8px; border-radius:8px;
+  background:rgba(255,255,255,0.045); border:1px solid rgba(255,255,255,0.06); border-left:3px solid var(--mc); min-width:0; }
+.mp-set-mv span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mp-brings > .mp-bring-wrap:nth-child(5n) .mp-set, .mp-brings > .mp-bring-wrap:nth-child(5n-1) .mp-set { left:auto; right:0; }
+@media (prefers-reduced-motion: reduce) { .mp-set { transition:none; } }
 .mp-bring-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
 .mp-bring .mp-sprite { width:52px; height:52px; flex-shrink:0; filter:drop-shadow(0 0 8px var(--tc55)); }
 .mp-bring-name { font-weight:800; font-size:0.92rem; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -289,8 +323,12 @@ CSS = """
 .mp-bring-key i { width:8px; height:8px; border-radius:50%; background:var(--tc88); }
 .mp-bring-key span:first-child i { background:var(--tc); box-shadow:0 0 6px var(--tc); }
 .mp-bring-key b { color:#fff; }
-@media (max-width: 1100px) { .mp-brings { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .mp-brings { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .mp-brings > .mp-bring-wrap:nth-child(n) .mp-set { left:0; right:auto; }
+  .mp-brings > .mp-bring-wrap:nth-child(3n) .mp-set { left:auto; right:0; } }
 @media (max-width: 700px) { .mp-brings { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .mp-brings > .mp-bring-wrap:nth-child(n) .mp-set { left:0; right:auto; }
+  .mp-brings > .mp-bring-wrap:nth-child(2n) .mp-set { left:auto; right:0; }
   .mp-bring { padding:10px; } .mp-bring .mp-sprite { width:40px; height:40px; } .mp-bring-big b { font-size:1.15rem; } }
 .mp-core-names div { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mp-core-names span { color:#7fe6ff; margin-right:5px; }
@@ -825,6 +863,60 @@ def _trios_section(format_id, type_map):
             + f'<div class="mp-grid4">{"".join(_trio_card(t, types, type_map) for t in picks)}</div>')
 
 
+def _set_pop(name, format_id, type_map):
+    """The usual set of `name` (engine/sets.common_sets), with how often each part is run; '' without data. Where a
+    species is run as more than one form (Mega Lucario Z and Mega Lucario), each form gets a row with its share, item
+    and ability. The game's data gives moves and spreads once per species, so those show once, under the forms."""
+    from metamatch.engine.dex import dex_for_format, mega_label
+    from metamatch.engine.sets import STAT_LABELS, common_sets
+    from metamatch.sprites import get_item_icon
+    variants = common_sets(name, format_id)
+    if not variants:
+        return ""
+    dex = dex_for_format(format_id)
+    unit = " SP" if config.format_game(format_id) == "champions" else ""
+
+    def item_row(s, ability=False):
+        if not s.get("item"):
+            return ""
+        icon = get_item_icon(s["item"])
+        img = f'<img src="{escape(icon)}" alt="">' if icon else ""
+        tail = f' · {escape(s["ability"])}' if ability and s.get("ability") else ""
+        return (f'<div class="mp-set-row">{img}<span>{escape(s["item"])}{tail}</span>'
+                f'<em>{s["item_share"] * 100:.0f}%</em></div>')
+
+    def head(forme, share=None, size=""):
+        pill = f'<span class="mp-set-share">{share * 100:.0f}%</span>' if share is not None else ""
+        return (f'<div class="mp-set-h{size}"><span class="mp-set-sp" style="{_sprite_bg(forme)}"></span>'
+                f'<b>{escape(mega_label(forme))}</b>{pill}</div>')
+
+    def body(s, with_ability=True):
+        meta = " · ".join(x for x in ((s.get("ability") if with_ability else None),
+                                      f'{s["nature"]} nature' if s.get("nature") else "") if x)
+        spread = " / ".join(f"{v} {STAT_LABELS[k]}" for k, v in sorted(s["evs"].items(), key=lambda kv: -kv[1]) if v)
+        spread_line = (f'<div class="mp-set-row"><span class="mp-set-meta"><b>{escape(spread)}{unit}</b></span>'
+                       f'<em>{s["spread_share"] * 100:.0f}%</em></div>' if spread else "")
+        moves = ""
+        for move, pct in s["moves"]:
+            mtype = ((dex.move(move) or {}).get("type") if dex else None) or ""
+            color = type_map.get(mtype, {}).get("color", "#5a6375")
+            moves += f'<div class="mp-set-mv" style="--mc:{color}"><span>{escape(move)}</span><em>{pct * 100:.0f}%</em></div>'
+        return (f'<div class="mp-set-meta">{escape(meta)}</div>' if meta else "") + spread_line + f'<div class="mp-set-moves">{moves}</div>'
+
+    first = variants[0][2]
+    shared = len(variants) > 1 and all(s["moves"] == first["moves"] and s["evs"] == first["evs"]
+                                       and s["nature"] == first["nature"] for _, _, s in variants)
+    if shared:
+        forms = "".join(f'<div class="mp-set-form">{head(forme, share, " sm")}{item_row(s, ability=True)}</div>'
+                        for forme, share, s in variants)
+        html = (f'<div class="mp-set-v"><div class="mp-set-k">Run as</div>{forms}'
+                f'<div class="mp-set-k">Spread and moves</div>{body(first, with_ability=False)}</div>')
+    else:
+        html = "".join(f'<div class="mp-set-v">{head(forme, share if len(variants) > 1 else None)}{item_row(s)}{body(s)}</div>'
+                       for forme, share, s in variants)
+    return f'<div class="mp-set" role="tooltip">{html}</div>'
+
+
 def _brings_section(format_id, type_map, n=10):
     """How often the most common Pokemon get brought, and lead, once they're in the six: from Showdown games under
     the same rules. '' without replays."""
@@ -839,15 +931,15 @@ def _brings_section(format_id, type_map, n=10):
         color = _color((dex.species(name) or {}).get("types", []) if dex else [], type_map)
         brought, lead = r["brought"] * 100, r["lead"] * 100
         cards.append(
-            f'<div class="mp-bring" style="{_vars(color)}" title="On {r["teams"]} teams: brought in {brought:.0f}% '
-            f'of those games, led in {lead:.0f}%">'
+            f'<div class="mp-bring-wrap" tabindex="0" style="{_vars(color)}"><div class="mp-bring">'
             f'<div class="mp-bring-top"><div class="mp-sprite" style="{_sprite_bg(name)}" role="img" '
             f'aria-label="{escape(name)}"></div>'
             f'<div class="mp-bring-big"><b>{brought:.0f}%</b><small>brought</small></div></div>'
             f'<div class="mp-bring-name">{escape(name)}</div><div class="mp-bring-teams">on {r["teams"]} teams</div>'
             f'<div class="mp-bring-bar"><span class="b" style="width:{brought:.0f}%"></span>'
             f'<span class="l" style="width:{lead:.0f}%"></span></div>'
-            f'<div class="mp-bring-key"><span><i></i>Leads <b>{lead:.0f}%</b></span><span><i></i>Brought</span></div></div>')
+            f'<div class="mp-bring-key"><span><i></i>Leads <b>{lead:.0f}%</b></span><span><i></i>Brought</span></div></div>'
+            f'{_set_pop(name, format_id, type_map)}</div>')
     return _sec("Team preview", "Who gets brought") + f'<div class="mp-brings">{"".join(cards)}</div>'
 
 

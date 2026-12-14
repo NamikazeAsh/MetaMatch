@@ -11,7 +11,7 @@ from html import escape
 import streamlit as st
 
 from metamatch import config, team_edit
-from metamatch.engine.dex import BATTLE_ONLY, dex_for_format
+from metamatch.engine.dex import BATTLE_ONLY, dex_for_format, mega_label
 from metamatch.engine.spread_lab import LABELS, NATURES, STATS, _budget
 from metamatch.sprites import get_sprite
 
@@ -137,12 +137,6 @@ def move_options(species, format_id):
     used = [dex.move_name(m) for m, _ in sorted(_usage(species, format_id).get("Moves", {}).items(), key=lambda kv: -kv[1])]
     used = [m for m in used if m in legal]
     return list(dict.fromkeys(used + sorted(legal)))
-
-
-def _mega_label(forme):
-    """Raichu-Mega-Y -> Mega Raichu Y."""
-    base, _, rest = forme.partition("-Mega")
-    return " ".join(["Mega", base] + [x for x in rest.split("-") if x])
 
 
 def nature_label(n):
@@ -278,7 +272,7 @@ def _body(team, name, format_id, saved_name):
         mega_ability = (dex.species(mega) or {}).get("abilities") or []
         mega_ability = mega_ability[0] if isinstance(mega_ability, list) and mega_ability else ""
         st.html(f'<span class="ed-mega"><img src="{escape(get_sprite(mega) or "")}" alt=""><span>Mega Evolves into '
-                f'<b>{escape(_mega_label(mega))}</b>' + (f" · {escape(mega_ability)}" if mega_ability else "") + "</span></span>")
+                f'<b>{escape(mega_label(mega))}</b>' + (f" · {escape(mega_ability)}" if mega_ability else "") + "</span></span>")
 
     budget, cap = _budget(game)
     total_cap = budget if champions else SHOWDOWN_EV_TOTAL
