@@ -22,6 +22,9 @@ ARCHETYPE_WORDS = {"rain": "rain", "sun": "sun", "sand": "sand", "sandstorm": "s
 WEATHER_SETTER = {"Drizzle": "Rain", "Drought": "Sun", "Sand Stream": "Sand", "Snow Warning": "Snow"}
 WEATHER_WORD = {"Rain": "rain", "Sun": "sun", "Sand": "sand", "Snow": "snow"}
 ROSTER_SIZE = 6
+# A playstyle is offered on the Threat Board once its roster has this many Pokemon
+MIN_ROSTER = 3
+STYLES = ("rain", "sun", "sand", "stall")
 
 
 @lru_cache(maxsize=1)
@@ -47,7 +50,7 @@ def available(key, format_id):
 
 def _own_weather(team):
     for p in team.values():
-        w = WEATHER_SETTER.get(p.get("Ability") or "")
+        w = WEATHER_SETTER.get(p.get("Mega Ability") or p.get("Ability") or "")
         if w:
             return p["Pokemon"], w
     return None, None
@@ -65,27 +68,74 @@ def solve_archetype(plan, dex, game):
     return _weather(plan, key, data)
 
 
-def _rows(team, names, format_id, field=None):
+def _rows(team, names, format_id, field=None, what_ifs=()):
+    """Threat Board rows (threat_board.ThreatRow) for `names`' most common sets, with `field` up."""
     from metamatch.engine.threat_board import row_for_set
     out = []
     for n in names:
         s = likely_set(n, format_id)
-        row = row_for_set(team, s, format_id, field=field) if s else None
+        row = row_for_set(team, s, format_id, field=field, what_ifs=what_ifs) if s else None
         if row:
             out.append(row)
     return out
 
 
+def roster(key, format_id):
+    """([(name, note)], field) for a playstyle's usual Pokemon: a weather's two main setters and their partners with
+    the weather up, or stall's walls. ([], None) without data."""
+    data = _data().get(format_id, {}).get(key)
+    if not data:
+        return [], None
+    if key == "stall":
+        return [(w[0], "Stall wall") for w in data.get("walls", [])[:ROSTER_SIZE + 1]], None
+    word = WEATHER_WORD.get(data["weather"], key)
+    names = [(s[0], f"Sets {word}") for s in data.get("setters", [])[:2]]
+    names += [(p[0], f"On {round(p[1] * 100)}% of {word} teams") for p in data.get("partners", [])]
+    seen, out = set(), []
+    for n, note in names:
+        if n not in seen:
+            seen.add(n)
+            out.append((n, note))
+    return out[:ROSTER_SIZE], {"weather": data["weather"]}
+
+
+def styles(format_id):
+    """The playstyles the format has a roster for (rain, sun, sand, stall), in that order."""
+    return [k for k in STYLES if len(roster(k, format_id)[0]) >= MIN_ROSTER]
+
+
+def style_rows(team, key, format_id, what_ifs=()):
+    """(rows, notes) for the team against a playstyle's roster with its weather up: Threat Board rows and
+    {name: 'Sets rain' style note}."""
+    names, field = roster(key, format_id)
+    return _rows(team, [n for n, _ in names], format_id, field, what_ifs), dict(names)
+
+
+def own_weather_wins(team, key, format_id, base, what_ifs=()):
+    """Losses under a playstyle's weather that the team's own weather turns into wins, once its setter brings it
+    back: {'setter', 'weather', 'wins': [(member, threat)]}, or None when the team sets no other weather.
+    `base` is {threat: {member: verdict}} with the style's weather up."""
+    names, field = roster(key, format_id)
+    setter, own = _own_weather(team)
+    if not field or not own or own == field["weather"]:
+        return None
+    wins = []
+    for r in _rows(team, [n for n, _ in names if n in base], format_id, {"weather": own}, what_ifs):
+        for m, c in r.cells.items():
+            if c.verdict == "win" and base.get(r.name, {}).get(m) == "lose":
+                wins.append((m, r.name))
+    return {"setter": setter, "weather": WEATHER_WORD[own], "wins": wins}
+
+
 def _weather(plan, key, data):
     team, fmt = plan.team or {}, plan.format_id
     weather = data["weather"]
-    roster = [s[0] for s in data["setters"][:2]] + [p[0] for p in data["partners"]]
-    roster = list(dict.fromkeys(roster))[:ROSTER_SIZE]
-    rows = _rows(team, roster, fmt, {"weather": weather})
+    roster_names = [n for n, _ in roster(key, fmt)[0]]
+    rows = _rows(team, roster_names, fmt, {"weather": weather})
     if not rows:
         return None
     setter, own = _own_weather(team)
-    reset = _rows(team, roster, fmt, {"weather": own}) if own and own != weather else []
+    reset = _rows(team, roster_names, fmt, {"weather": own}) if own and own != weather else []
     typed = []
     lead = data["setters"][0]
     partners = ", ".join(f"{p[0]} ({round(p[1] * 100)}% of its teams)" for p in data["partners"][:4])
@@ -126,8 +176,7 @@ def _weather(plan, key, data):
 
 def _stall(plan, data):
     team, fmt = plan.team or {}, plan.format_id
-    walls = [w[0] for w in data["walls"]][:ROSTER_SIZE + 1]
-    rows = _rows(team, walls, fmt)
+    rows = _rows(team, [n for n, _ in roster("stall", fmt)[0]], fmt)
     if not rows:
         return None
     typed, unbroken, breakers = [], [], set()

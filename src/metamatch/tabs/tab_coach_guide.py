@@ -1,5 +1,6 @@
 """Coach Guide tab: a pilot guide written by the engine from the Threat Board, Speed and type data."""
 import json
+import logging
 import re
 from functools import lru_cache
 from html import escape
@@ -16,7 +17,7 @@ STYLE = """
 <style>
 .cg-win { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; padding: 18px 20px; border-radius: 14px;
   background: linear-gradient(135deg, rgba(0,212,255,.08), rgba(255,255,255,.02)); border: 1px solid rgba(0,212,255,.28); margin-bottom: 14px; }
-.cg-win img { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+.cg-win > img { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
 .cg-eyebrow { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #00d4ff; font-weight: 700; }
 .cg-win .nm { font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1.2; margin: 2px 0 8px; }
 .cg-points { display: flex; flex-direction: column; gap: 5px; }
@@ -67,6 +68,9 @@ STYLE = """
 .cg-ab:hover .cg-tip, .cg-ab:focus .cg-tip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 .cg-tip.wide { width: 240px; white-space: normal; font-weight: 500; line-height: 1.4; }
 .cg-tip.wide b { display: block; color: #fff; font-weight: 800; margin-bottom: 2px; }
+.cg-rules { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0 4px; }
+.cg-rules .cg-ab b { color: #00d4ff; font-weight: 800; margin-left: 5px; }
+.cg-rules .cg-tip.wide b { color: #fff; margin-left: 0; }
 .cg-stats { display: grid; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.06); }
 .cg-stat { display: grid; grid-template-columns: 40px 1fr 34px 38px; gap: 10px; align-items: center; font-size: .8rem; }
 .cg-stat .k { color: #8fa1bf; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
@@ -228,7 +232,7 @@ STYLE = """
 .cg-threat .cg-ans img { width: 24px; height: 24px; flex: none; }
 .cg-threat .cg-ans.warn span { color: #fbbf24; }
 @media (max-width: 900px) { .cg-combos, .cg-watch { grid-template-columns: 1fr; } .cg-win { grid-template-columns: 80px 1fr; }
-  .cg-win img { width: 80px; height: 80px; } }
+  .cg-win > img { width: 80px; height: 80px; } }
 .cg-engs { display:grid; gap:14px; margin:4px 0 6px; }
 .cg-eng { border-radius:18px; padding:16px 18px; min-width:0;
   background:radial-gradient(circle at 4% 0%, color-mix(in srgb, var(--c) 22%, transparent), transparent 45%), linear-gradient(145deg, #1c2232, #141924);
@@ -367,17 +371,30 @@ def _three_job(team_json, format_id, month):
     it takes 10 to 30 seconds, and a job keeps going when the user clicks around instead of restarting from zero.
     Keyed by the team and the stats files' version, so a data update works it out again."""
     from metamatch import jobs
-    from metamatch.auditor import data_version
-    key = ("your_three", team_json, format_id, month, data_version(format_id))
+    key = _three_key(team_json, format_id, month)
     return key, jobs.submit(key, _run_threes, team_json, format_id)
+
+
+def _three_key(team_json, format_id, month):
+    from metamatch.auditor import data_version
+    return ("your_three", team_json, format_id, month, data_version(format_id))
+
+
+def three_result(team_json, format_id, month):
+    """Your three's result when its job has finished, else None; never starts the job (other tabs read it)."""
+    from metamatch import jobs
+    return jobs.result(jobs.get(_three_key(team_json, format_id, month)))
 
 
 def _run_threes(team_json, format_id):
     from metamatch.engine import bring
+    from metamatch.engine.calc import CalcUnavailable
     try:
         return bring.meta_threes(json.loads(team_json), format_id)
-    except Exception as e:   # a section of the guide: a failure draws nothing rather than an error
-        print(f"Your three failed: {e}")
+    except CalcUnavailable:
+        raise   # the job fails and is tried again shortly, instead of storing an empty answer
+    except Exception:   # a section of the guide: a failure draws nothing rather than an error
+        logging.exception("Your three failed")
         return None
 
 
@@ -422,6 +439,10 @@ def _your_three(team, format_id, month):
     if not fut.done():
         with st.container(key="y3_group"):
             _three_wait(key)
+        return
+    if jobs.failed(fut):
+        from metamatch.ui import calc_down
+        calc_down("Your three")
         return
     m = jobs.result(fut)
     if not m:
@@ -719,6 +740,27 @@ def _mega(mega, type_map=None):
             + "".join(_mega_card(x, type_map or {}) for x in mega) + "</div>")
 
 
+def _champions_rules(team, format_id):
+    """One row of chips for the Champions rules this team leans on that differ from Scarlet and Violet (paralysis
+    1 in 8, Salt Cure at half...), each with the full rule and the members it comes from on hover."""
+    if config.format_game(format_id) != "champions":
+        return ""
+    from metamatch.engine.rules import champions_notes
+    # Protect's smaller PP touches nearly every team, so it stays in chat answers rather than on this row
+    notes = [n for n in champions_notes(team) if n["key"] != "Protect"]
+    if not notes:
+        return ""
+    chips = "".join(
+        f'<span class="cg-ab" tabindex="0">{escape(n["label"])}<b>{escape(n["chip"])}</b>'
+        f'<span class="cg-tip wide"><b>{escape(n["label"])}</b>{escape(n["text"])}. From {escape(_and_list(n["sources"]))}.'
+        f'</span></span>' for n in notes)
+    return f'<div class="cg-rules"><span class="cg-eyebrow">Champions rules</span>{chips}</div>'
+
+
+def _and_list(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
 def _combos(combos):
     if not combos:
         return ""
@@ -954,6 +996,8 @@ def _fit(rest_json, pick_json, format_id, month):
     """fix_fit, cached per team and pick: the core finder runs the damage calc."""
     try:
         return engine_guide.fix_fit(json.loads(rest_json), json.loads(pick_json), format_id)
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception as e:   # a bonus line: never let it break the card
         print(f"Fix fit failed: {e}")
         return None
@@ -1018,6 +1062,9 @@ def render(type_map=None):
     st.markdown(STYLE + _defense(g.defense, type_map, g.n_threats), unsafe_allow_html=True)
     st.markdown(STYLE + _hazards(g.hazards), unsafe_allow_html=True)
     st.markdown(STYLE + _combos(g.combos), unsafe_allow_html=True)
+    rules_row = _champions_rules(team, format_id)
+    if rules_row:
+        st.markdown(STYLE + rules_row, unsafe_allow_html=True)
     with st.spinner("Looking for the swap that helps most..."):
         _fix(team, format_id, g, _stats_month())
     if three_slot is not None:

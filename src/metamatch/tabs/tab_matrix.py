@@ -3,7 +3,7 @@ from html import escape
 
 import streamlit as st
 
-from metamatch.sprites import get_sprite
+from metamatch.sprites import get_sprite, get_type_icon
 from metamatch.type_chart import get_multiplier
 from metamatch.ui import section_header
 
@@ -33,7 +33,9 @@ STYLE = """
 .mt col.who { width: 168px; }
 .mt thead th { padding: 6px 0 4px; vertical-align: bottom; text-align: center; }
 .mt .tp { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; font-size: .7rem; font-weight: 600; color: #9fb0cc; }
-.mt .tp i { display: block; width: 24px; height: 5px; border-radius: 3px; }
+.mt .tp i { display: block; width: 24px; height: 24px; border-radius: 50%; background-size: 62%;
+  background-position: center; background-repeat: no-repeat; }
+.mt .tp em { font-style: normal; white-space: nowrap; }
 .mt .tp.flag { color: #f87171; font-weight: 700; }
 .mt .tp.flag i { box-shadow: 0 0 0 2px #0f1219, 0 0 0 3px #f87171; }
 .mt th.who { text-align: left; padding: 2px 8px 2px 2px; white-space: nowrap; overflow: hidden; }
@@ -43,7 +45,7 @@ STYLE = """
 .mt .who .ty { display: block; font-size: .7rem; color: #8fa1bf; font-weight: 400; }
 .mt tbody tr:hover .who .nm { color: #00d4ff; }
 .mt td.c { position: relative; height: 42px; text-align: center; border-radius: 7px; font-weight: 700; font-size: 1rem;
-  background: rgba(255,255,255,.025); transition: box-shadow .12s; }
+  background: rgba(255,255,255,.025); transition: box-shadow .12s; white-space: nowrap; }
 .mt td.c:hover { box-shadow: 0 0 0 1px currentColor !important; z-index: 5; }
 .mt td.x4 { background: rgba(248,113,113,.32); color: #fecaca; }
 .mt td.x2, .mt td.res { background: rgba(248,113,113,.15); color: #f87171; }
@@ -53,7 +55,12 @@ STYLE = """
 .mt td.none { background: rgba(248,113,113,.32); color: #fecaca; }
 .mt tfoot th.who { color: #9fb0cc; font-size: .8rem; font-weight: 600; }
 .mt tfoot td.c { height: auto; padding: 6px 1px; background: transparent; font-size: .7rem; font-weight: 600; line-height: 1.35; color: #9fb0cc; }
-.mt tfoot td.c span { display: block; }
+.mt tfoot td.c .ct { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.mt tfoot td.c .ct b { display: inline-block; min-width: 22px; padding: 1px 6px; border-radius: 999px; font-size: .74rem; font-weight: 800; }
+.mt tfoot .ct b.w { background: rgba(248,113,113,.16); color: #f87171; }
+.mt tfoot .ct b.r { background: rgba(52,211,153,.14); color: #34d399; }
+.mt tfoot .ct b.z { background: rgba(34,211,238,.14); color: #22d3ee; }
+.mt tfoot .ct b.n { background: rgba(255,255,255,.04); color: #6f7b91; }
 .mt tfoot .w { color: #f87171; } .mt tfoot .r { color: #34d399; }
 .mt tfoot td.flag { background: rgba(248,113,113,.07); box-shadow: inset 0 0 0 1px rgba(248,113,113,.35); }
 .mt tfoot td.flag .w { font-weight: 800; }
@@ -66,8 +73,23 @@ STYLE = """
 .mt tr.up .tip, .mt tfoot .tip { top: auto; bottom: calc(100% + 8px); }
 .mt td.c.l .tip { left: 0; transform: none; }
 .mt td.c.r .tip { left: auto; right: 0; transform: none; }
+.mt-wrap { width: 100%; container-type: inline-size; }
+@container (max-width: 1000px) { .mt .tp em { display: none; } }
 @media (max-width: 1100px) { .mt col.who { width: 120px; } .mt .who img { display: none; } .mt td.c { font-size: .85rem; }
   .mt .tp { font-size: .6rem; } .mt-cards { grid-template-columns: 1fr; } }
+/* Phones: the grid keeps readable cells and scrolls sideways under a pinned name column */
+@media (max-width: 760px) {
+  .mt-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px;
+    mask-image: linear-gradient(90deg, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .mt { width: 760px; min-width: 760px; }
+  .mt col.who { width: 96px; }
+  .mt th.who { position: sticky; left: 0; z-index: 6; background: #0f1219; }
+  .mt .who .nm { font-size: .8rem; } .mt .who .ty { display: none; }
+  .mt td.c { height: 36px; font-size: .8rem; }
+  .mt .tip { display: none; }
+  .mt-cards { gap: 8px; } .mt-card { padding: 11px 13px; }
+  .mt-legend { font-size: .74rem; gap: 6px; }
+}
 """ + _COLUMN_HL + """
 </style>
 """
@@ -135,9 +157,13 @@ def _edge(i):
 
 
 def _head(flags, type_map):
+    def icon(t):
+        glyph = get_type_icon(t)
+        art = f";background-image:url({glyph})" if glyph else ""
+        return f'<i style="background-color:{type_map.get(t, {}).get("color", "#888")}{art}"></i>'
     cells = "".join(
-        f'<th><span class="tp{" flag" if flags[t] else ""}"><i style="background:{type_map.get(t, {}).get("color", "#888")}"></i>'
-        f'{t}</span></th>' for t in ALL_TYPES)
+        f'<th title="{t}"><span class="tp{" flag" if flags[t] else ""}">{icon(t)}<em>{t}</em></span></th>'
+        for t in ALL_TYPES)
     return f'<colgroup><col class="who">{"<col>" * N}</colgroup><thead><tr><th class="who"></th>{cells}</tr></thead>'
 
 
@@ -222,17 +248,17 @@ def render_defense(team, type_map):
     foot = ""
     for i, t in enumerate(ALL_TYPES):
         weak, res, imm, flag = summary[t]
-        lines = ([f'<span class="w">{len(weak)} weak</span>'] if weak else []) + \
-                ([f'<span class="r">{len(res)} {"resists" if len(res) == 1 else "resist"}</span>'] if res else []) + \
-                ([f'<span class="r">{len(imm)} immune</span>'] if imm else [])
+        # Counts as pills in the legend's colours: weak red, resist green, immune cyan (names on hover)
+        lines = ([f'<b class="w">{len(weak)}</b>'] if weak else []) + ([f'<b class="r">{len(res)}</b>'] if res else []) + \
+                ([f'<b class="z">{len(imm)}</b>'] if imm else [])
         said = [f"weak: {_and(weak)}" if weak else "", f"resist: {_and(res)}" if res else "", f"immune: {_and(imm)}" if imm else ""]
         tip = f"<b>{t}</b>: " + (escape(". ".join(s for s in said if s)) + "." if weak or res or imm
                                  else "everyone takes normal damage.")
         if flag:
             tip += " More of your team is weak to it than can take it."
-        foot += _cell(i, "flag" if flag else "", "".join(lines) or "<span>all neutral</span>", tip)
-    table = (f'<table class="mt">{_head({t: summary[t][3] for t in ALL_TYPES}, type_map)}<tbody>{body}</tbody>'
-             f'<tfoot><tr><th class="who">Your team</th>{foot}</tr></tfoot></table>')
+        foot += _cell(i, "flag" if flag else "", f'<span class="ct">{"".join(lines) or "<b class=n>=</b>"}</span>', tip)
+    table = (f'<div class="mt-wrap"><table class="mt">{_head({t: summary[t][3] for t in ALL_TYPES}, type_map)}<tbody>{body}</tbody>'
+             f'<tfoot><tr><th class="who">Your team<span class="ty">weak, resist, immune</span></th>{foot}</tr></tfoot></table></div>')
     st.markdown(STYLE + cards + legend + table, unsafe_allow_html=True)
 
 
@@ -263,12 +289,13 @@ def render_offense(team, type_map):
         for r, (p, o) in enumerate(rows))
     foot = "".join(
         _cell(i, "" if summary[t] else "flag",
-              f'<span class="r">{len(summary[t])} of {len(rows)}</span>' if summary[t] else f'<span class="w">0 of {len(rows)}</span>',
+              f'<span class="ct"><b class="r">{len(summary[t])}</b></span>' if summary[t]
+              else '<span class="ct"><b class="w">0</b></span>',
               f"<b>{t}</b>: hit for 2× by {escape(_and(summary[t]))}." if summary[t]
               else f"<b>{t}</b>: nothing on the team hits it super effectively.")
         for i, t in enumerate(ALL_TYPES))
-    table = (f'<table class="mt">{_head({t: not summary[t] for t in ALL_TYPES}, type_map)}<tbody>{body}</tbody>'
-             f'<tfoot><tr><th class="who">Your team<span class="ty">members with a 2× hit</span></th>{foot}</tr></tfoot></table>')
+    table = (f'<div class="mt-wrap"><table class="mt">{_head({t: not summary[t] for t in ALL_TYPES}, type_map)}<tbody>{body}</tbody>'
+             f'<tfoot><tr><th class="who">Your team<span class="ty">members with a 2× hit</span></th>{foot}</tr></tfoot></table></div>')
     st.markdown(STYLE + cards + legend + table, unsafe_allow_html=True)
 
 

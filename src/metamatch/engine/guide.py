@@ -14,6 +14,7 @@ from metamatch.engine.moves import HAZARDS, PIVOTS, REMOVAL, SETUP, is_priority
 from metamatch.engine.dex import dex_for_format
 from metamatch.type_chart import get_multiplier
 from metamatch.usage_text import ranked, teammate_position
+from metamatch.engine.calc import CalcUnavailable
 
 TYPES = ["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground",
          "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"]
@@ -335,6 +336,8 @@ def _mega_smogon(p, forme, format_id):
     try:
         from metamatch.rag.cards import mega_analysis
         return mega_analysis(p["Pokemon"], forme, [m["name"] for m in p.get("Moves", []) if m.get("name")], format_id)
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception as e:   # the analysis is a bonus: never let it break the guide
         print(f"Mega analysis failed: {e}")
         return None
@@ -565,6 +568,8 @@ def _add_abilities(guide, team, format_id):
     cards = ([guide.win] if guide.win else []) + guide.leads
     try:
         lines = abilities.ability_lines(team, format_id, names={c["name"] for c in cards})
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception:
         return
     for card in cards:
@@ -593,6 +598,8 @@ def team_guide(team, format_id=None, rows=None):
                 entry[st["name"]] = f"Sets {synergy._label(e)} on entry with {st['how'][0].replace(' on entry', '')}"
     try:
         rates = meta_trends.lead_rates(format_id, [m.name for m in members])
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception:
         rates = {}
     guide.leads = _leads(members, n, guide.win["name"] if guide.win else None, entry, rates)
@@ -609,11 +616,15 @@ def team_guide(team, format_id=None, rows=None):
     try:
         from metamatch.engine.defense import defense_plan
         guide.defense = defense_plan(team, format_id, rows)
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception as e:   # a bonus section: never let it break the guide
         print(f"Defense plan failed: {e}")
     try:
         from metamatch.engine.hazards import hazard_plan   # imports this module, so loaded here
         guide.hazards = hazard_plan(team, format_id)
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception as e:   # a bonus section: never let it break the guide
         print(f"Hazard plan failed: {e}")
     return guide

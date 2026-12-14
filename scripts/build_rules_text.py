@@ -4,7 +4,10 @@ description from Pokemon Showdown's text files (data/text/*.ts), plus the move f
 priority, whether the user switches out and whether it lays a hazard on the foe's side from data/moves.ts, and the
 'breakable' flag (ignored by Mold Breaker) from data/abilities.ts. engine/moves.py reads the pivots, hazards and
 priority moves from here. Pokemon Showdown is MIT
-licensed. Only the current generation's text is kept; per generation overrides nested inside an entry are skipped.
+licensed. Only the current generation's text is kept; per generation overrides nested inside an entry are skipped,
+except Pokemon Champions' ("champions": its own text, plus the power, type and PP changes in data/mods/champions/moves.ts),
+which engine/rules.py gives for Champions formats. The status condition rules (paralysis, sleep, freeze...) have no
+Showdown text file, so they are written out below from data/conditions.ts and data/mods/champions/conditions.ts.
 
   python scripts/build_rules_text.py                 # downloads the five files from the Showdown repo
   python scripts/build_rules_text.py --src-dir dir   # or reads local copies named like data_text_moves.ts
@@ -17,7 +20,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://raw.githubusercontent.com/smogon/pokemon-showdown/master/"
-FILES = ["data/text/abilities.ts", "data/text/items.ts", "data/text/moves.ts", "data/moves.ts", "data/abilities.ts"]
+FILES = ["data/text/abilities.ts", "data/text/items.ts", "data/text/moves.ts", "data/moves.ts", "data/abilities.ts",
+         "data/mods/champions/moves.ts"]
 OUT = ROOT / "data" / "json" / "rules_text.json"
 
 ENTRY = re.compile(r'^\t"?([a-z0-9]+)"?: \{')
@@ -25,6 +29,11 @@ TEXT_FIELD = re.compile(r'^\t\t(name|shortDesc|desc): "((?:[^"\\]|\\.)*)",')
 DATA_FIELD = re.compile(r'^\t\t(name|type|category|isNonstandard): "((?:[^"\\]|\\.)*)",')
 FLAGS = re.compile(r"^\t\tflags: \{(.*)\},")
 BASE_POWER = re.compile(r"^\t\tbasePower: (\d+),")
+PP = re.compile(r"^\t\tpp: (\d+),")
+NO_PP_BOOSTS = re.compile(r"^\t\tnoPPBoosts: true,")
+# Pokemon Champions' own text, nested in an entry: "champions: {" with its shortDesc and desc a level deeper
+CHAMPIONS_OPEN = re.compile(r"^\t\tchampions: \{\s*$")
+CHAMPIONS_FIELD = re.compile(r'^\t\t\t(shortDesc|desc): "((?:[^"\\]|\\.)*)",')
 PRIORITY = re.compile(r"^\t\tpriority: (-?\d+),")
 SELF_SWITCH = re.compile(r"^\t\tselfSwitch: ")
 SIDE_CONDITION = re.compile(r"^\t\tsideCondition: ")
@@ -43,13 +52,26 @@ MOVE_FLAGS = {"contact", "sound", "punch", "bite", "bullet", "pulse", "slicing",
 
 def _entries(text, field_re):
     """{id: {field: value}} for one table, reading only fields at the entry's own depth."""
-    out, current, secondary = {}, None, None
+    out, current, secondary, champions = {}, None, None, None
     for line in text.splitlines():
         m = ENTRY.match(line)
         if m:
-            current, secondary = out.setdefault(m.group(1), {}), None
+            current, secondary, champions = out.setdefault(m.group(1), {}), None, None
             continue
         if current is None:
+            continue
+        if champions is not None:
+            if BLOCK_CLOSE.match(line):
+                if champions:
+                    current["champions"] = champions
+                champions = None
+                continue
+            c = CHAMPIONS_FIELD.match(line)
+            if c:
+                champions[c.group(1)] = json.loads(f'"{c.group(2)}"')
+            continue
+        if CHAMPIONS_OPEN.match(line):
+            champions = {}
             continue
         # Inside a secondary effect: the first status it inflicts, with its chance (Scald: 30% burn)
         if secondary is not None:
@@ -87,6 +109,12 @@ def _entries(text, field_re):
         if bp and "basePower" not in current:
             current["basePower"] = int(bp.group(1))
             continue
+        pp = PP.match(line)
+        if pp and "pp" not in current:
+            current["pp"] = int(pp.group(1))
+            continue
+        if NO_PP_BOOSTS.match(line):
+            current["noPPBoosts"] = True
         pri = PRIORITY.match(line)
         if pri and "priority" not in current:
             current["priority"] = int(pri.group(1))
@@ -101,6 +129,27 @@ def _entries(text, field_re):
     return out
 
 
+# Status conditions: Showdown keeps these rules in code, not text. Main series values from data/conditions.ts;
+# "champions" from data/mods/champions/conditions.ts (paralysis 1 in 8, sleep 1 or 2 turns, freeze at most 2 turns)
+CONDITIONS = {
+    "par": {"name": "Paralysis",
+            "short": "Speed is halved, and each turn there is a 1 in 4 chance it can't move.",
+            "champions": {"short": "Speed is halved, and each turn there is a 1 in 8 chance it can't move."}},
+    "slp": {"name": "Sleep",
+            "short": "It can't move for 1 to 3 turns, picked at random.",
+            "champions": {"short": "It can't move for 1 or 2 turns: it wakes on its second turn 1 time in 3, "
+                                   "and always by its third."}},
+    "frz": {"name": "Freeze",
+            "short": "It can't move until it thaws: a 1 in 5 chance each turn, or when hit by a Fire move or Scald.",
+            "champions": {"short": "It can't move until it thaws: a 1 in 4 chance each turn, and always by its third "
+                                   "turn. Fire moves and Scald still thaw it."}},
+    "brn": {"name": "Burn", "short": "Loses 1/16 of its max HP each turn, and its physical attacks do half damage."},
+    "psn": {"name": "Poison", "short": "Loses 1/8 of its max HP each turn."},
+    "tox": {"name": "Bad poison", "short": "Loses 1/16 of its max HP after its first turn, 2/16 after the second, and "
+                                           "so on, until it switches out."},
+}
+
+
 def build(texts):
     """texts: {repo path: file text}. Returns the rules_text.json payload."""
     ability_text = _entries(texts["data/text/abilities.ts"], TEXT_FIELD)
@@ -108,11 +157,15 @@ def build(texts):
     move_text = _entries(texts["data/text/moves.ts"], TEXT_FIELD)
     move_data = _entries(texts["data/moves.ts"], DATA_FIELD)
     ability_data = _entries(texts["data/abilities.ts"], DATA_FIELD)
+    champions_moves = _entries(texts.get("data/mods/champions/moves.ts", ""), DATA_FIELD)
 
     def text_of(entry):
         out = {"short": entry.get("shortDesc") or entry.get("desc", "")}
         if entry.get("desc") and entry["desc"] != out["short"]:
             out["desc"] = entry["desc"]
+        own = entry.get("champions") or {}
+        if own:
+            out["champions"] = {k: v for k, v in (("short", own.get("shortDesc")), ("desc", own.get("desc"))) if v}
         return out
 
     abilities = {}
@@ -130,6 +183,15 @@ def build(texts):
         moves[entry["name"]] = {**text_of(entry), "type": data.get("type"), "category": data.get("category"),
                                 "basePower": data.get("basePower", 0),
                                 "flags": [f for f in data.get("flags", []) if f in MOVE_FLAGS]}
+        if data.get("pp"):
+            moves[entry["name"]]["pp"] = data["pp"]
+        if data.get("noPPBoosts"):
+            moves[entry["name"]]["noPPBoosts"] = True
+        # Champions' changes to the move itself: power, type and PP (engine/rules.py turns PP into the game's count)
+        changed = {k: champions_moves.get(key, {}).get(k) for k in ("basePower", "type", "pp")}
+        changed = {k: v for k, v in changed.items() if v is not None and v != data.get(k)}
+        if changed:
+            moves[entry["name"]].setdefault("champions", {}).update(changed)
         if data.get("priority"):
             moves[entry["name"]]["priority"] = data["priority"]
         if data.get("selfSwitch"):
@@ -142,7 +204,7 @@ def build(texts):
         if data.get("inflicts"):
             moves[entry["name"]]["inflicts"] = data["inflicts"]   # {"status": "brn", "chance": 30}
     return {"source": "Pokemon Showdown data/text and data (MIT)", "abilities": dict(sorted(abilities.items())),
-            "items": dict(sorted(items.items())), "moves": dict(sorted(moves.items()))}
+            "items": dict(sorted(items.items())), "moves": dict(sorted(moves.items())), "conditions": CONDITIONS}
 
 
 def main():

@@ -4,8 +4,8 @@ import unittest
 from metamatch.engine import calc
 from metamatch.engine.planner import plan_query
 from metamatch.engine.solvers import Verdict, solve
-from metamatch.agents.grounded import verify
 from metamatch.team import readTeam
+from metamatch.tests.test_claims import clash
 
 TEAM = """Gholdengo @ Choice Scarf
 Ability: Good as Gold
@@ -56,8 +56,8 @@ class TestChecksIntent(unittest.TestCase):
     def test_verifier_rejects_a_loser_called_an_answer(self):
         v = Verdict("checks", "Gholdengo", "Gholdengo beats Kyurem one on one.", [], other="Kyurem",
                     losers=["Great Tusk"], members=["Gholdengo", "Great Tusk", "Kingambit"])
-        self.assertIsNotNone(verify("Great Tusk is your best answer to Kyurem.", v))
-        self.assertIsNone(verify("Gholdengo handles Kyurem, while Great Tusk is OHKO'd by Ice Beam.", v))
+        self.assertIsNotNone(clash("Great Tusk is your best answer to Kyurem.", v))
+        self.assertIsNone(clash("Gholdengo handles Kyurem, while Great Tusk is OHKO'd by Ice Beam.", v))
 
 
 @unittest.skipUnless(calc.available(), "Node or @smogon/calc not installed")
@@ -674,7 +674,7 @@ class TestYourWalls(unittest.TestCase):
     def test_a_burn_halves_physical_hits(self):
         from metamatch.engine.dex import dex_for_format
         from metamatch.engine.sets import likely_set
-        from metamatch.logic_engine import best_hits
+        from metamatch.engine.briefing import best_hits
         team, _ = readTeam("Slowbro @ Leftovers\nAbility: Regenerator\nEVs: 252 HP / 252 Def / 4 SpD\nBold Nature\n"
                            "- Scald\n- Slack Off", "gen9ou")
         p, s = list(team.values())[0], likely_set("Great Tusk", "gen9ou")

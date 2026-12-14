@@ -17,6 +17,7 @@ from metamatch.engine.dex import dex_for_format
 from metamatch.engine.guide import N_SPEED, N_THREATS
 from metamatch.engine.moves import HAZARDS, PIVOTS, REMOVAL, SETUP, RECOVERY as MOVE_RECOVERY
 from metamatch.engine.threat_board import cell_numbers, safe_switch, threat_board
+from metamatch.engine.calc import CalcUnavailable
 
 WEIGHTS = {"coverage": 25, "switchins": 15, "hazards": 15, "mutual_cover": 10, "weaknesses": 10, "speed": 10,
            "roles": 10, "cores": 5}
@@ -164,6 +165,8 @@ def score_team(team, format_id=None, rows=None):
     # Cores: a complete weather, terrain, Trick Room, Tailwind or screens core (a bonus; most balance teams have none)
     try:
         cores = [e.label for e in synergy.team_engines(team, format_id, measure=False) if e.complete]
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception:
         cores = []
     parts.append(Part("cores", 1.0 if cores else 0.0, f"Complete team engines: {_join(cores)}."))

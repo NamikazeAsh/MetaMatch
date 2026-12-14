@@ -1,0 +1,95 @@
+{
+  "note": "Pokemon Champions ranked regulations, kept by hand (about four updates a year). Dates are UTC days; a regulation runs from start up to, not including, end. Names use the calc's spelling. legal_items is the full held item list for that regulation where it is known; balance notes apply from the regulation's first day.",
+  "regulations": {
+    "M-C": {
+      "name": "Reg MC",
+      "start": "2026-09-09",
+      "end": "2026-12-02",
+      "pokemon_added": ["Wigglytuff", "Persian", "Persian-Alola", "Farfetch’d", "Mr. Mime", "Swalot", "Salamence", "Gogoat",
+                        "Golisopod", "Rillaboom", "Cinderace", "Inteleon", "Thievul", "Toxtricity", "Grapploct", "Perrserker",
+                        "Sirfetch’d", "Pincurchin", "Indeedee", "Indeedee-F", "Pawmot", "Arboliva", "Squawkabilly",
+                        "Mabosstiff", "Baxcalibur"],
+      "megas_added": [
+        {"mega": "Absol-Mega-Z", "stone": "Absolite Z"},
+        {"mega": "Salamence-Mega", "stone": "Salamencite"},
+        {"mega": "Garchomp-Mega-Z", "stone": "Garchompite Z"},
+        {"mega": "Lucario-Mega-Z", "stone": "Lucarionite Z"},
+        {"mega": "Golisopod-Mega", "stone": "Golisopite"},
+        {"mega": "Baxcalibur-Mega", "stone": "Baxcalibrite"}
+      ],
+      "items_added": ["Leek", "Rocky Helmet", "Air Balloon", "Red Card", "Binding Band", "Eject Button", "Normal Gem",
+                      "Terrain Extender", "Electric Seed", "Psychic Seed", "Misty Seed", "Grassy Seed"],
+      "patch": [],
+      "sources": [
+        "https://serebii.net/pokemonchampions/rankedbattle/regulationm-c.shtml",
+        "https://victoryroad.pro/champions-regulations/"
+      ]
+    },
+    "M-D": {
+      "name": "Reg MD",
+      "start": "2026-12-02",
+      "end": "2027-03-03",
+      "pokemon_added": ["Grumpig", "Flygon", "Zangoose", "Seviper", "Kecleon", "Regirock", "Regice", "Registeel", "Latias",
+                        "Latios", "Porygon-Z", "Heatran", "Regigigas", "Cryogonal", "Cobalion", "Terrakion", "Virizion",
+                        "Greninja-Bond", "Regieleki", "Regidrago", "Grafaiai", "Flamigo", "Dondozo", "Tatsugiri",
+                        "Tatsugiri-Droopy", "Tatsugiri-Stretchy"],
+      "megas_added": [
+        {"mega": "Latias-Mega", "stone": "Latiasite", "ability": "Levitate"},
+        {"mega": "Latios-Mega", "stone": "Latiosite", "ability": "Levitate"},
+        {"mega": "Heatran-Mega", "stone": "Heatranite", "ability": "Water Compaction"},
+        {"mega": "Tatsugiri-Curly-Mega", "stone": "Tatsugirinite", "ability": "Special Order"}
+      ],
+      "items_added": ["Choice Band", "Choice Specs", "Assault Vest", "Weakness Policy", "Adrenaline Orb", "Mirror Herb",
+                      "Flame Orb", "Toxic Orb"],
+      "patch": [
+        {"label": "Toxic Boost 2x", "kind": "ability",
+         "text": "Toxic Boost now doubles Attack while poisoned, up from 1.5x. With Toxic Orb legal, Zangoose hits far harder."},
+        {"label": "Flash Fire", "kind": "ability",
+         "text": "A Flash Fire boost now carries over through Mega Evolution, so Heatran keeps it as Mega Heatran."},
+        {"label": "Stalwart", "kind": "ability",
+         "text": "Stalwart now also hits straight through Substitute."},
+        {"label": "Sure hits", "kind": "move",
+         "text": "Screech and Metal Sound go from 85% to 100% accuracy; Steel Wing and Frost Breath from 90% to 100%."},
+        {"label": "Rock Slide", "kind": "move",
+         "text": "Rock Slide accuracy goes from 90% to 95%, and its flinch chance drops from 30% to 20%."},
+        {"label": "New moves", "kind": "learnset",
+         "text": "Roost for Hydreigon and Beedrill, Slack Off for Emboar, Tailwind for Emolga, Wonder Room for Umbreon, Play Rough for every Eeveelution and Psych Up for 22 Pokémon."}
+      ],
+      "legal_items": ["Abomasite", "Absolite", "Absolite Z", "Adrenaline Orb", "Aerodactylite", "Aggronite", "Air Balloon",
+                      "Alakazite", "Altarianite", "Ampharosite", "Aspear Berry", "Assault Vest", "Audinite", "Babiri Berry",
+                      "Banettite", "Barbaracite", "Baxcalibrite", "Beedrillite", "Big Root", "Binding Band", "Black Belt",
+                      "Black Glasses", "Blastoisinite", "Blazikenite", "Bright Powder", "Cameruptite", "Chandelurite",
+                      "Charcoal", "Charizardite X", "Charizardite Y", "Charti Berry", "Cheri Berry", "Chesnaughtite",
+                      "Chesto Berry", "Chilan Berry", "Chimechite", "Choice Band", "Choice Scarf", "Choice Specs",
+                      "Chople Berry", "Clefablite", "Coba Berry", "Colbur Berry", "Crabominite", "Damp Rock", "Delphoxite",
+                      "Dragalgite", "Dragon Fang", "Dragoninite", "Drampanite", "Eelektrossite", "Eject Button",
+                      "Electric Seed", "Emboarite", "Excadrite", "Expert Belt", "Fairy Feather", "Falinksite", "Feraligite",
+                      "Flame Orb", "Floettite", "Focus Band", "Focus Sash", "Froslassite", "Galladite", "Garchompite",
+                      "Garchompite Z", "Gardevoirite", "Gengarite", "Glalitite", "Glimmoranite", "Golisopite", "Golurkite",
+                      "Grassy Seed", "Greninjite", "Gyaradosite", "Haban Berry", "Hard Stone", "Hawluchanite", "Heat Rock",
+                      "Heatranite", "Heracronite", "Houndoominite", "Icy Rock", "Iron Ball", "Kangaskhanite", "Kasib Berry",
+                      "Kebia Berry", "King's Rock", "Latiasite", "Latiosite", "Leek", "Leftovers", "Leppa Berry", "Life Orb",
+                      "Light Ball", "Light Clay", "Lopunnite", "Lucarionite", "Lucarionite Z", "Lum Berry", "Magnet",
+                      "Malamarite", "Manectite", "Mawilite", "Medichamite", "Meganiumite", "Mental Herb", "Meowsticite",
+                      "Metagrossite", "Metal Coat", "Metronome", "Miracle Seed", "Mirror Herb", "Misty Seed", "Muscle Band",
+                      "Mystic Water", "Never-Melt Ice", "Normal Gem", "Occa Berry", "Oran Berry", "Passho Berry",
+                      "Payapa Berry", "Pecha Berry", "Persim Berry", "Pidgeotite", "Pinsirite", "Poison Barb",
+                      "Psychic Seed", "Pyroarite", "Quick Claw", "Raichunite X", "Raichunite Y", "Rawst Berry", "Red Card",
+                      "Rindo Berry", "Rocky Helmet", "Roseli Berry", "Sablenite", "Salamencite", "Sceptilite", "Scizorite",
+                      "Scolipite", "Scope Lens", "Scovillainite", "Scraftinite", "Sharp Beak", "Sharpedonite", "Shed Shell",
+                      "Shell Bell", "Shuca Berry", "Silk Scarf", "Silver Powder", "Sitrus Berry", "Skarmorite",
+                      "Slowbronite", "Smooth Rock", "Soft Sand", "Spell Tag", "Staraptite", "Starminite", "Steelixite",
+                      "Swampertite", "Tanga Berry", "Tatsugirinite", "Terrain Extender", "Toxic Orb", "Twisted Spoon",
+                      "Tyranitarite", "Venusaurite", "Victreebelite", "Wacan Berry", "Weakness Policy", "White Herb",
+                      "Wide Lens", "Wise Glasses", "Yache Berry", "Zoom Lens"],
+      "legal_items_source": "The calc's Pokemon Champions item data plus the items this regulation's ranked Battle Data shows in use (data/json/dex_champions.json, December 2026); every item each source lists as added through Reg MD is in it.",
+      "sources": [
+        "https://www.serebii.net/pokemonchampions/rankedbattle/regulationm-d.shtml",
+        "https://gamewith.ai/pokemon-champions/en/articles/regulation-md",
+        "https://victoryroad.pro/champions-regulations/",
+        "https://nintendoeverything.com/the-big-winners-of-pokemon-champions-regulation-md/",
+        "https://insider-gaming.com/everything-new-in-pokemon-champions-regulation-m-d"
+      ]
+    }
+  }
+}

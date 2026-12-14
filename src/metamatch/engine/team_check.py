@@ -9,6 +9,7 @@ import re
 from metamatch import config
 from metamatch.engine.dex import BATTLE_ONLY, dex_for_format, to_id
 from metamatch.engine.learnsets import learns
+from metamatch.engine.calc import CalcUnavailable
 
 TYPES = {"Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground", "Flying", "Psychic",
          "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy", "Stellar"}
@@ -51,6 +52,14 @@ def check(team, format_id):
     if not dex:
         return [("note", "The bundled dex for this format is missing, so legality can't be checked.")]
     members = list(team.values())
+    # Champions items against the live regulation's list, each with the closest legal swap
+    illegal = {}
+    if game == "champions":
+        from metamatch import regulations
+        reg = regulations.current()
+        # The ranked ladder follows the regulation by name; Showdown's Champions formats use the same item list
+        where = reg["name"] if reg and config.source(format_id) == "ingame" else label
+        illegal = {item: (where, swap) for _, item, swap in regulations.item_problems(team, reg)}
     if game == "champions" and len(members) < 3:
         out.append(("fix", f"The team has {len(members)} Pokémon. Champions needs at least 3 to bring 3."))
     elif game != "champions" and len(members) < 6:
@@ -86,7 +95,11 @@ def check(team, format_id):
         if dupes:
             out.append(("fix", f"{name} lists {', '.join(sorted(dupes))} twice."))
         item = p.get("Item")
-        if item and not dex.item_name(item):
+        if item and item in illegal:
+            where, swap = illegal[item]
+            verdict = f"isn't allowed in {where}." if where != label else f"isn't an item in {label}."
+            out.append(("fix", f"{name}: {item} {verdict}" + (f" The closest legal pick is {swap}." if swap else "")))
+        elif item and not dex.item_name(item):
             out.append(("fix", f"{name}: {item} isn't an item in {label}."))
         nature = p.get("Nature")
         if nature and nature not in NATURES:
@@ -147,8 +160,20 @@ def convert_paste(text, to_champions):
         return "EVs: " + " / ".join(parts) if parts else ""
     lines = [re.sub(r"^EVs:\s*(.*)$", convert, line) for line in text.splitlines()]
     if to_champions:
-        lines = [line for line in lines if not line.startswith("Tera Type:")]
+        lines = [_swap_item(line) for line in lines if not line.startswith("Tera Type:")]
     return "\n".join(lines)
+
+
+def _swap_item(line):
+    """A set's first line with an item Champions' live regulation lacks swapped for the closest legal one (Heavy-Duty
+    Boots -> Leftovers); unchanged when the item is legal or has no close match."""
+    from metamatch import regulations
+    head, sep, item = line.rpartition(" @ ")
+    legal = regulations.legal_items()
+    if not sep or not legal or item.strip() in legal:
+        return line
+    swap = regulations.closest_item(item.strip(), legal)
+    return f"{head} @ {swap}" if swap else line
 
 
 def report_markdown(team, format_id, paste, checks, board_rows=None):
@@ -261,6 +286,8 @@ def report_pdf(team, format_id, checks, board_rows=None, month_label=""):
         if sprite:
             try:
                 pdf.image(str(sprite), x + 3, y + 5, w=19, h=19)
+            except CalcUnavailable:
+                raise   # a passing calc outage: fail the whole section so nothing half done is cached
             except Exception:
                 pass
         tx = x + 25

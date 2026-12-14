@@ -1,13 +1,19 @@
 """
-Regression tests for the clause level verifiers (agents/claims.py and the coach check). Every "must reject" case
+Regression tests for the clause level verifiers (agents/claims.py). Every "must reject" case
 is a hole the old regex verifiers let through; every "must accept" case is a correct paraphrase that a stricter
 check must not break.
 """
 import unittest
 
-from metamatch.agents.coach import recommends_loser
-from metamatch.agents.grounded import verify
+from metamatch.agents.claims import recommends_loser
+from metamatch.agents.grounded import CLAIM_CHECKS
 from metamatch.engine.solvers import Verdict
+
+
+def clash(text, verdict):
+    """Why a voiced sentence contradicts the verdict, or None: the clause check agents/voice.check_why runs."""
+    return CLAIM_CHECKS[verdict.intent](text, verdict)
+
 
 # Great Tusk (the player's) is faster than Dragapult
 FASTER = Verdict("speed", "yes", "Great Tusk (450 Speed) outspeeds Dragapult running its most common spread (421 Speed).",
@@ -28,44 +34,44 @@ class TestSpeedClaims(unittest.TestCase):
         for text in ["Great Tusk can't outspeed Dragapult.", "Great Tusk cannot outspeed Dragapult.",
                      "Great Tusk won't outspeed Dragapult.", "Great Tusk is not faster than Dragapult.",
                      "Dragapult moves first.", "Great Tusk is outsped by Dragapult."]:
-            self.assertIsNotNone(verify(text, FASTER), text)
+            self.assertIsNotNone(clash(text, FASTER), text)
 
     def test_correct_paraphrases_accepted(self):
         for text in ["Great Tusk is not slower than Dragapult.", "Great Tusk can't be outsped by Dragapult.",
                      "Dragapult can't outspeed Great Tusk.", "Great Tusk outspeeds Dragapult, so it moves first."]:
-            self.assertIsNone(verify(text, FASTER), text)
+            self.assertIsNone(clash(text, FASTER), text)
 
     def test_opponent_subject_perspective(self):
-        self.assertIsNone(verify("Dragapult outspeeds your Great Tusk.", OPP_FASTER))
-        self.assertIsNone(verify("You are slower than Dragapult.", OPP_FASTER))
-        self.assertIsNotNone(verify("Your Great Tusk outspeeds Dragapult.", OPP_FASTER))
+        self.assertIsNone(clash("Dragapult outspeeds your Great Tusk.", OPP_FASTER))
+        self.assertIsNone(clash("You are slower than Dragapult.", OPP_FASTER))
+        self.assertIsNotNone(clash("Your Great Tusk outspeeds Dragapult.", OPP_FASTER))
 
     def test_slower_question_reads_inverted(self):
         slower = Verdict("speed", "yes", FASTER.statement.replace("450", "300").replace("outspeeds", "is slower than"),
                          ["Great Tusk Speed: 300.", "Dragapult Speed with its most common spread: 421."],
                          subject="Great Tusk", other="Dragapult", ask_slower=True)
-        self.assertIsNone(verify("Great Tusk is slower than Dragapult.", slower))
-        self.assertIsNotNone(verify("Great Tusk outspeeds Dragapult.", slower))
+        self.assertIsNone(clash("Great Tusk is slower than Dragapult.", slower))
+        self.assertIsNotNone(clash("Great Tusk outspeeds Dragapult.", slower))
 
 
 class TestKoClaims(unittest.TestCase):
     def test_ko_wordings_rejected(self):
         for text in ["Headlong Rush OHKOs Toxapex.", "Great Tusk one-shots Toxapex.",
                      "It knocks Toxapex out in a single hit.", "It is a guaranteed 2HKO."]:
-            self.assertIsNotNone(verify(text, NO_OHKO), text)
+            self.assertIsNotNone(clash(text, NO_OHKO), text)
 
     def test_correct_paraphrases_accepted(self):
         for text in ["Headlong Rush doesn't quite OHKO Toxapex.", "It is not enough to knock Toxapex out.",
                      "Toxapex survives the hit."]:
-            self.assertIsNone(verify(text, NO_OHKO), text)
+            self.assertIsNone(clash(text, NO_OHKO), text)
 
 
 class TestTypeClaims(unittest.TestCase):
     def test_denial_of_the_wrong_answer_is_fine(self):
-        self.assertIsNone(verify("Corviknight is not weak to Ground; it takes no damage.", IMMUNE))
+        self.assertIsNone(clash("Corviknight is not weak to Ground; it takes no damage.", IMMUNE))
 
     def test_denial_of_the_right_answer_rejected(self):
-        self.assertIsNotNone(verify("Corviknight is not immune to Ground.", IMMUNE))
+        self.assertIsNotNone(clash("Corviknight is not immune to Ground.", IMMUNE))
 
 
 class TestCoachRecommendations(unittest.TestCase):

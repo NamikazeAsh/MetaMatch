@@ -151,7 +151,10 @@ def swap(team, out_name, in_name, format_id):
     if not paste:
         st.session_state[TOAST] = f"Couldn't build a set for {in_name}."
         return
-    what = f"Swapped {out_name} for {in_name}" if out_name else f"Added {in_name}"
+    # A Mega forme as players say it, holding its stone: "Mega Latios", never "Latios-Mega"
+    from metamatch.engine.dex import mega_label
+    shown = mega_label(in_name).replace("-", " ") if "-Mega" in in_name else in_name
+    what = f"Swapped {out_name} for {shown}" if out_name else f"Added {shown}"
     request_open(paste, format_id, f"{what}. Back returns to the team before.", edit=True)
 
 

@@ -3,6 +3,7 @@ from html import escape
 import streamlit as st
 from metamatch.sprites import get_sprite
 from metamatch.ui import section_header
+from metamatch.engine.calc import CalcUnavailable
 
 
 CHECK_STYLE = """
@@ -38,6 +39,56 @@ CHECK_STYLE = """
 """
 MARKS = {"ok": "✓", "fix": "✗", "note": "!"}
 
+# Item swaps: the held item the regulation doesn't allow, struck through, and the closest legal one, as icons
+SWAP_STYLE = """
+<style>
+.au-swaps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px 0 10px; }
+.au-swaps-k { font-size: .7rem; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: #00d4ff; margin-right: 2px; }
+.au-swap { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 3px; border-radius: 999px;
+  background: rgba(0,212,255,.06); border: 1px solid rgba(0,212,255,.25); color: #dff9ff; font-size: .84rem; }
+.au-swap .mon { width: 30px; height: 30px; object-fit: contain; }
+.au-swap .it { width: 24px; height: 24px; object-fit: contain; image-rendering: pixelated; }
+.au-swap .old { opacity: .45; filter: grayscale(1); }
+.au-swap .old-wrap { position: relative; display: inline-flex; }
+.au-swap .old-wrap::after { content: ""; position: absolute; left: 1px; right: 1px; top: 50%; height: 2px; border-radius: 2px;
+  background: #f87171; transform: rotate(-35deg); }
+.au-swap .arw { color: #00d4ff; font-weight: 800; }
+.au-swap .none { color: #f87171; font-weight: 600; }
+.au-swap s { color: #9aa3b2; }
+</style>
+"""
+
+
+def _where(format_id, regulations):
+    """Why an item gets swapped on a Champions team: the ranked regulation by name, else Champions' item list."""
+    from metamatch import config
+    reg = regulations.current()
+    return f"Not allowed in {reg['name']}" if reg and config.source(format_id) == "ingame" else "Not an item in Champions"
+
+
+def _swap_chips(swaps, where):
+    """One chip per item to change: the member, the item struck through and the closest legal item (icons, names on
+    hover). '' when nothing needs changing."""
+    from metamatch.sprites import get_item_icon
+    if not swaps:
+        return ""
+
+    def icon(item, cls):
+        url = get_item_icon(item)
+        return (f'<img class="it {cls}" src="{escape(url)}" alt="{escape(item)}" title="{escape(item)}">' if url
+                else f'<s title="{escape(item)}">{escape(item)}</s>' if cls == "old" else "")
+
+    chips = ""
+    for member, item, swap in swaps:
+        old = icon(item, "old")
+        old = f'<span class="old-wrap">{old}</span>' if old.startswith("<img") else old
+        tail = (f'<span class="arw">→</span>{icon(swap, "new")}<span>{escape(swap)}</span>' if swap
+                else '<span class="none">no close match</span>')
+        chips += (f'<span class="au-swap" title="{escape(f"{where}: {item}")}">'
+                  f'<img class="mon" src="{escape(get_sprite(member) or "")}" alt="{escape(member)}">{old}{tail}</span>')
+    label = "Item swaps for Champions" if where == "Champions lacks" else "Item swaps"
+    return f'<div class="au-swaps"><span class="au-swaps-k">{label}</span>{chips}</div>'
+
 
 def render_team_check():
     """Legality in plain English, then copy, convert and download."""
@@ -47,11 +98,13 @@ def render_team_check():
     format_id = config.team_format(team)
     checks = team_check.check(team, format_id)
     section_header("Legality", "Team Check")
-    st.markdown(CHECK_STYLE + "".join(
-        f'<div class="ck {level}"><b>{MARKS[level]}</b><span>{escape(msg)}</span></div>' for level, msg in checks),
-        unsafe_allow_html=True)
     paste = st.session_state.get("pokemon_data") or ""
     champions = config.format_game(format_id) == "champions"
+    from metamatch import regulations
+    swaps = regulations.item_problems(team)   # Champions: illegal items; SV: items Champions lacks
+    st.markdown(CHECK_STYLE + SWAP_STYLE + "".join(
+        f'<div class="ck {level}"><b>{MARKS[level]}</b><span>{escape(msg)}</span></div>' for level, msg in checks)
+        + (_swap_chips(swaps, _where(format_id, regulations)) if champions else ""), unsafe_allow_html=True)
     with st.expander("Export and convert"):
         c1, c2 = st.columns(2)
         with c1:
@@ -63,18 +116,23 @@ def render_team_check():
             chips = (["<b>8</b> EVs is about <b>1</b> stat point", "<b>252</b> EVs → <b>32</b>", "<b>4</b> EVs → <b>1</b>",
                       "Tera lines dropped: Champions has no Tera"] if not champions else
                      ["<b>1</b> stat point is about <b>8</b> EVs", "<b>32</b> → <b>252</b> EVs", "<b>1</b> → <b>8</b> EVs"])
-            st.markdown(CHECK_STYLE + '<div class="au-conv">' + "".join(f"<span>{c}</span>" for c in chips) + "</div>",
+            st.markdown(CHECK_STYLE + '<div class="au-conv">' + "".join(f"<span>{c}</span>" for c in chips) + "</div>"
+                        + (SWAP_STYLE + _swap_chips(swaps, "Champions lacks") if not champions else ""),
                         unsafe_allow_html=True)
         try:
             from metamatch.tabs.tab_threats import _board, _stats_month
             import json
             month = _stats_month()
             board = _board(json.dumps(team, sort_keys=True, default=str), format_id, month)
+        except CalcUnavailable:
+            raise   # a passing calc outage: fail the whole section so nothing half done is cached
         except Exception:
             month, board = "", None
         try:
             from metamatch import meta_pulse
             pdf = team_check.report_pdf(team, format_id, checks, board, meta_pulse.month_label(month) if month else "")
+        except CalcUnavailable:
+            raise   # a passing calc outage: fail the whole section so nothing half done is cached
         except Exception:
             pdf = None   # fpdf2 missing: the Markdown report still works
         b1, b2, _ = st.columns([1.3, 1, 2])
@@ -127,3 +185,6 @@ def render():
         st.markdown("---")
     if sugg.get("pokemon_specific"):
         _per_member(sugg["pokemon_specific"])
+        st.markdown("---")
+    from metamatch.tabs import tab_spreads
+    tab_spreads.render(analysis["team"])

@@ -79,6 +79,60 @@ function asGen9(champions, sv) {
   return view;
 }
 
+// Where the game's rules differ from Gen 9's inside a damage calc (Pokemon Showdown's data/mods/champions, MIT):
+//   Toxic Boost: physical attacks have 2x power while poisoned, not 1.5x (mods/champions/abilities.ts)
+//   Special Order (Mega Tatsugiri): +1 Sp. Atk on every switch in, applied like Download (data/abilities.ts)
+//   Aura Guard (Mega Lucario Z): Mold Breaker ignores it (breakable in data/abilities.ts; the calc's Champions
+//   mechanics list it, its Gen 9 list predates it)
+//   Mega Sol (Mega Meganium): its moves see sun even under other weather (sim/pokemon.ts effectiveWeather), so rain,
+//   sand or snow don't halve its Solar Beam, and sand's Rock Sp. Def and snow's Ice Defense boosts don't apply to it
+// Gen 9 already models the rest of the new Mega abilities: Dragonize, Mega Sol's sun boost and Weather Ball, Piercing
+// Drill, Fire Mane, Aura Guard's halving and Eelevate's Ground immunity. Each patch is an exact text swap in the pinned calc 0.12.0 Gen 9 mechanics;
+// when one no longer matches (a calc upgrade), calcs fall back to plain Gen 9 and say so on stderr.
+const MECHANICS_PATCHES = [
+  ["        (attacker.hasAbility('Toxic Boost') &&\n            attacker.hasStatus('psn', 'tox') && move.category === 'Physical') ||\n", ''],
+  ["    if (field.attackerSide.isCharge && move.hasType('Electric')) {",
+    "    if (attacker.hasAbility('Toxic Boost') && attacker.hasStatus('psn', 'tox') && move.category === 'Physical') {\n" +
+    "        bpMods.push(8192);\n        desc.attackerAbility = attacker.ability;\n    }\n" +
+    "    if (field.attackerSide.isCharge && move.hasType('Electric')) {"],
+  ["    (0, util_2.checkIntrepidSword)(defender, gen);\n",
+    "    (0, util_2.checkIntrepidSword)(defender, gen);\n" +
+    "    for (var so of [attacker, defender]) if (so.hasAbility('Special Order')) so.boosts.spa = Math.min(6, so.boosts.spa + 1);\n"],
+  ["defender.hasAbility('Armor Tail', 'Aroma Veil', 'Aura Break', ", "defender.hasAbility('Armor Tail', 'Aroma Veil', 'Aura Break', 'Aura Guard', "],
+  ["    else if (move.named('Solar Beam', 'Solar Blade') &&\n        field.hasWeather(",
+    "    else if (move.named('Solar Beam', 'Solar Blade') && !attacker.hasAbility('Mega Sol') &&\n        field.hasWeather("],
+  ["    if (field.hasWeather('Sand') && defender.hasType('Rock') && !hitsPhysical) {",
+    "    if (field.hasWeather('Sand') && defender.hasType('Rock') && !hitsPhysical && !attacker.hasAbility('Mega Sol')) {"],
+  ["    if (field.hasWeather('Snow') && defender.hasType('Ice') && hitsPhysical) {",
+    "    if (field.hasWeather('Snow') && defender.hasType('Ice') && hitsPhysical && !attacker.hasAbility('Mega Sol')) {"],
+];
+
+let championsCalc = null;
+// calculate(gen, attacker, defender, move, field) with the Champions rules above, in place of calc.calculate
+function calculate(gen, attacker, defender, move, field) {
+  if (!championsCalc) {
+    try {
+      const Module = require('module');
+      const file = require.resolve('@smogon/calc/dist/mechanics/gen789');
+      let src = fs.readFileSync(file, 'utf8');
+      for (const [from, to] of MECHANICS_PATCHES) {
+        if (!src.includes(from)) throw new Error(`calc text changed near: ${from.trim().slice(0, 60)}`);
+        src = src.replace(from, to);
+      }
+      const mod = new Module(file, module);
+      mod.filename = file;
+      mod.paths = Module._nodeModulePaths(path.dirname(file));
+      mod._compile(src, file);
+      championsCalc = mod.exports.calculateSMSSSV;
+    } catch (e) {
+      process.stderr.write(`Champions rule patches not applied, using plain Gen 9 mechanics: ${e.message}\n`);
+      championsCalc = (g, a, d, m, f) => calc.calculate(g, a, d, m, f);
+      return championsCalc(gen, attacker, defender, move, field);
+    }
+  }
+  return championsCalc(gen, attacker.clone(), defender.clone(), move.clone(), field ? field.clone() : new calc.Field());
+}
+
 // Level 50 and 31 IVs, with EVs 8 * SP - 4 (0 stays 0): floor((2B + 31 + 2SP - 1) / 2) + 5 = B + SP + 20, and HP
 // B + SP + 75, exactly the game's stat formula for every spread
 function statPointOptions(options) {
@@ -121,7 +175,7 @@ function build(metaFile) {
   return out;
 }
 
-module.exports = {extend, load, build, asGen9, statPointOptions, MEGA_ABILITIES};
+module.exports = {extend, load, build, asGen9, statPointOptions, calculate, MEGA_ABILITIES};
 
 if (require.main === module && process.argv[2] === 'build') {
   const out = build(process.argv[3]);

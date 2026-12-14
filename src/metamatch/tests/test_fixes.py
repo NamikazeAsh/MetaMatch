@@ -1,11 +1,8 @@
-import json
-import tempfile
 import unittest
-from pathlib import Path
 from unittest.mock import patch
 
-from metamatch import config, recommender, suggestions
-from metamatch.logic_engine import find_pokemon_in_query
+from metamatch import recommender, suggestions
+from metamatch.engine.names import find_pokemon
 from metamatch.team import coverageCheck, damageRelations, readTeam
 from metamatch.utils import extract_pokemon_names, parse_header
 
@@ -65,34 +62,17 @@ class TestParsing(unittest.TestCase):
 
 class TestQueryEntities(unittest.TestCase):
     def test_finds_all_named_pokemon_in_order(self):
-        self.assertEqual(find_pokemon_in_query('Is Rotom-Wash faster than Great Tusk?'), ['Rotom-Wash', 'Great Tusk'])
-        self.assertEqual(find_pokemon_in_query('does gholdengo beat iron hands'), ['Gholdengo', 'Iron Hands'])
+        self.assertEqual(find_pokemon('Is Rotom-Wash faster than Great Tusk?'), ['Rotom-Wash', 'Great Tusk'])
+        self.assertEqual(find_pokemon('does gholdengo beat iron hands'), ['Gholdengo', 'Iron Hands'])
 
     def test_longest_name_wins(self):
-        self.assertNotIn('Rotom', find_pokemon_in_query('rotom wash vs toxapex'))
+        self.assertNotIn('Rotom', find_pokemon('rotom wash vs toxapex'))
 
     def test_no_pokemon(self):
-        self.assertEqual(find_pokemon_in_query('is it weak to ground'), [])
+        self.assertEqual(find_pokemon('is it weak to ground'), [])
 
 
-class TestThreats(unittest.TestCase):
-    def test_usage_and_move_percentages(self):
-        chaos = {"Kingambit": {
-            "usage": 0.343, "Raw count": 10,
-            "Abilities": {"Supreme Overlord": 100.0},
-            "Moves": {"suckerpunch": 90.0, "kowtowcleave": 80.0, "ironhead": 70.0, "swordsdance": 160.0},
-        }}
-        team = {0: {'Pokemon': 'Toxapex', 'Damage From': {'dark': 2.0}, 'Damage To': {}},
-                1: {'Pokemon': 'Clefable', 'Damage From': {'steel': 2.0}, 'Damage To': {}}}
-        with tempfile.TemporaryDirectory() as d:
-            Path(d, "topPoke.json").write_text(json.dumps({"Kingambit": ["Dark", "Steel"]}), encoding="utf-8")
-            with patch('metamatch.auditor.load_chaos_data', return_value=chaos), \
-                 patch.object(config, "JSON_DIR", Path(d)):
-                threats = suggestions.compute_threats(team, "gen9ou")
-        self.assertEqual(threats[0]['pokemon'], 'Kingambit')
-        self.assertIn('34.3% of ladder teams', threats[0]['explanation'])
-        self.assertIn('Sucker Punch (90%)', threats[0]['explanation'])
-
+class TestSuggestions(unittest.TestCase):
     def test_core_roles_skip_cleric(self):
         self.assertNotIn('Cleric', suggestions.CORE_ROLES)
 

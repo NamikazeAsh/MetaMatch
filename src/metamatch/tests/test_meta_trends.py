@@ -51,12 +51,17 @@ class TestMetaTrends(unittest.TestCase):
         # Scarf moved 7 points. Orb's 2 points are too small, and Belt is newly listed but under 10%
         self.assertEqual([(t["name"], t["option"], t["delta"]) for t in trends], [("B", "Vest", -32.0), ("A", "Scarf", 7.0)])
         self.assertTrue(trends[0].get("gone"))
+        # With 1,250 teams in all, B (20%) is on 250 of them: too few for its set changes to count
+        thin = mt.set_trends("gen9ou", "2026-10", history=sets, usage=usage, teams=1250)
+        self.assertEqual([t["name"] for t in thin], ["A"])
 
     def test_top_players_picks_and_rising_cores(self):
         usage = {"gen9ou": {"2026-09": [["A", 20.0], ["B", 20.0], ["C", 5.0]], "2026-10": [["A", 30.0], ["B", 10.0], ["C", 1.0]]}}
         wide = {"gen9ou": {"2026-10": [["A", 20.0], ["B", 12.0], ["C", 0.5]]}}
         favs = mt.ladder_favorites("gen9ou", "2026-10", wide=wide, usage=usage)
         self.assertEqual([r["name"] for r in favs], ["A"])          # B is used less at the top, C is under 2%
+        # On 900 teams at the top, A is on 270 of them: too few to call it a top players' pick
+        self.assertEqual(mt.ladder_favorites("gen9ou", "2026-10", wide=wide, usage=usage, teams=900), [])
         sets = {"gen9ou": {"2026-09": {"A": _entry(teammates=[("B", 20.0)]), "B": _entry(teammates=[("A", 20.0)])},
                            "2026-10": {"A": _entry(teammates=[("B", 30.0)]), "B": _entry(teammates=[("A", 80.0)])}}}
         cores = mt.rising_cores("gen9ou", "2026-10", history=sets, usage=usage)

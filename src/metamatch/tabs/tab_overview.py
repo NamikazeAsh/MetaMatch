@@ -6,6 +6,7 @@ import streamlit as st
 from metamatch.sprites import get_sprite, get_type_icon
 from metamatch.type_chart import get_multiplier
 from metamatch.ui import section_header
+from metamatch.engine.calc import CalcUnavailable
 
 TYPES = ["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground",
          "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"]
@@ -120,6 +121,8 @@ def _faced(team):
     table = meta_pulse._table(meta_pulse.load_history(), format_id, meta_pulse.current_edition(format_id))
     try:
         board = {r["name"]: r["answers"] for r in _board(json.dumps(team, sort_keys=True, default=str), format_id, _stats_month())}
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception:
         board = {}
     out = {t: [] for t in TYPES}

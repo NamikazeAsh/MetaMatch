@@ -2,12 +2,12 @@
 reports, not from benchmark questions."""
 import unittest
 
-from metamatch.agents.grounded import verify
 from metamatch.engine import calc
 from metamatch.engine.names import find_pokemon
 from metamatch.engine.planner import _usage_field, plan_query
 from metamatch.engine.solvers import solve
 from metamatch.team import readTeam
+from metamatch.tests.test_claims import clash
 from metamatch.tests.test_planner import SV_TEAM
 
 
@@ -102,9 +102,9 @@ class TestPerspectiveSolvers(unittest.TestCase):
 
     def test_speed_verifier_follows_perspective(self):
         v = solve(plan_query("Does Dragapult outspeed my Great Tusk?", self.sv))
-        self.assertIsNone(verify("Dragapult outspeeds Great Tusk, so it moves first.", v))
+        self.assertIsNone(clash("Dragapult outspeeds Great Tusk, so it moves first.", v))
         slower = solve(plan_query("Is my Great Tusk slower than Dragapult?", self.sv))
-        self.assertIsNone(verify("Great Tusk is slower than Dragapult here.", slower))
+        self.assertIsNone(clash("Great Tusk is slower than Dragapult here.", slower))
 
     def test_ko_and_survive_without_move(self):
         v = solve(plan_query("Does Kingambit OHKO my Gholdengo?", self.sv))

@@ -1,8 +1,7 @@
-"""Chat follow ups, planner misreads and Brock's fact check (no LLM needed)."""
+"""Chat follow ups and planner misreads (no LLM needed)."""
 import unittest
 
 from metamatch.agents import client
-from metamatch.agents.auditor import verify as brock_verify
 from metamatch.agents.manager import AgentManager, BUILDER_RE, STRATEGY_RE
 from metamatch.engine import calc, dialogue
 from metamatch.engine.names import find_pokemon
@@ -309,33 +308,6 @@ class TestRetrievalQuery(unittest.TestCase):
         for q in ["thanks!", "what is my team weak to", "rate my team", "is my team good?"]:
             self.assertTrue(NO_RETRIEVAL.search(q), q)
         self.assertFalse(NO_RETRIEVAL.search("is my team good against stall"))
-
-
-class TestBrockCheck(unittest.TestCase):
-    FACTS = ["Your Dragapult (Dragon/Ghost) runs Heavy-Duty Boots, Infiltrator, Tera Ghost, moves Draco Meteor, U-turn.",
-             "Ladder sets of Dragapult (yours is above), items: Choice Specs 50%, Heavy-Duty Boots 24%."]
-
-    def test_grounded_answer_passes(self):
-        self.assertIsNone(brock_verify("Half of ladder Dragapult run Choice Specs (50%), so it is a fine pick.", self.FACTS))
-
-    def test_invented_item_rejected(self):
-        self.assertIn("Life Orb", brock_verify("Life Orb would hit harder than Choice Specs.", self.FACTS))
-
-    def test_invented_number_rejected(self):
-        self.assertIn("62", brock_verify("About 62% of players run Choice Specs.", self.FACTS))
-
-    def test_false_equal_share_rejected(self):
-        text = "50% of ladder sets run Choice Specs, which is the same percentage as Heavy-Duty Boots."
-        self.assertIn("equally", brock_verify(text, self.FACTS))
-
-    def test_share_given_to_wrong_option_rejected(self):
-        self.assertIsNotNone(brock_verify("Choice Specs is on 24% of Dragapult sets.", self.FACTS))
-
-    def test_fair_comparison_passes(self):
-        self.assertIsNone(brock_verify("Choice Specs is the most common at 50%, ahead of Heavy-Duty Boots at 24%.", self.FACTS))
-
-    def test_invented_pokemon_rejected(self):
-        self.assertIn("Gyarados", brock_verify("Gyarados would pair well with Dragapult.", self.FACTS))
 
 
 class TestBoosterSpeed(unittest.TestCase):

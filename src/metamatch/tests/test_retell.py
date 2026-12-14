@@ -63,8 +63,8 @@ class TestFrames(unittest.TestCase):
 class TestChatAnswer(unittest.TestCase):
     def test_open_question_gets_oaks_line_the_quote_and_the_source(self):
         with mock.patch.object(coach, "references", return_value=[HIT]), \
-                mock.patch.object(coach, "ollama_available", return_value=False):
-            text = coach.CoachAgent().packet_text("how do I use Kingambit", {}, coach.Briefing())
+                mock.patch("metamatch.agents.client.ollama_available", return_value=False):
+            text = coach.CoachAgent().packet_text("how do I use Kingambit", {})
         self.assertIn("Ah, Kingambit!", text)
         self.assertIn("> ", text)
         self.assertIn("smogon.com/dex/sv/pokemon/kingambit/ou", text)
@@ -72,7 +72,7 @@ class TestChatAnswer(unittest.TestCase):
 
     def test_nothing_worth_reading_keeps_the_honest_fallback(self):
         with mock.patch.object(coach, "references", return_value=[]):
-            text = coach.CoachAgent().packet_text("what is the meaning of life", {}, coach.Briefing())
+            text = coach.CoachAgent().packet_text("what is the meaning of life", {})
         self.assertTrue(text.startswith("*"))
 
 

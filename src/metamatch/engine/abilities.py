@@ -63,13 +63,15 @@ RULES = {
     "Shadow Shield": ("Shadow Shield halves the damage it takes while at full HP", False),
     "Disguise": ("Disguise blocks the first hit it takes", False),
     "Purifying Salt": ("Purifying Salt halves the damage Ghost moves do to it and blocks status conditions", False),
+    "Spicy Spray": ("Spicy Spray burns any Pokémon that hits it with an attack", True),
+    "Piercing Drill": ("Piercing Drill lets its contact moves hit through Protect for a quarter of the damage", False),
 }
 # Immunities: measured first, and stated as a rule when they never change a KO against the top threats
 IMMUNE = {"Flash Fire": "Fire", "Well-Baked Body": "Fire", "Water Absorb": "Water", "Storm Drain": "Water",
           "Dry Skin": "Water", "Volt Absorb": "Electric", "Lightning Rod": "Electric", "Motor Drive": "Electric",
           "Levitate": "Ground", "Earth Eater": "Ground", "Sap Sipper": "Grass"}
 NO_CALC_EFFECT = {"Intimidate", "Magic Bounce", "Unaware", "Magic Guard", "Good as Gold", "Zero to Hero",
-                  "Regenerator", "Prankster", "Gale Wings", "Poison Heal"}
+                  "Regenerator", "Prankster", "Gale Wings", "Poison Heal", "Spicy Spray", "Piercing Drill"}
 
 
 @dataclass

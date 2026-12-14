@@ -1,5 +1,5 @@
 """
-Shared battle mechanics on top of calc results, used by both the chat solvers and Oak's briefing
+Shared battle mechanics on top of calc results, used by both the chat solvers and the one on one exchanges
 so the two can never disagree: final Speed, KO counts that respect Sturdy, Focus Sash and
 Disguise, and which side lands its KO first once priority is counted.
 """
@@ -132,8 +132,9 @@ def hits_to_ko(result, attacker, defender, move, cap=10, game=None, field=None, 
     if not result or result["range"][0] <= 0 or result.get("half_hp"):
         # A move that takes half the target's current HP (Ruination) never knocks out on its own
         return None
-    effect = survival_effect(result, attacker, defender, move)
-    hp = result["defender_stats"]["hp"]
+    # A defender already chipped (hpPercent, Stealth Rock on switch in) needs less, and its Sturdy or Sash is gone
+    hp = result.get("defender_cur_hp") or result["defender_stats"]["hp"]
+    effect = survival_effect(result, attacker, defender, move, full_hp=hp >= result["defender_stats"]["hp"])
     if game and self_drop(move, game) and _total(result, 1, effect)[roll] < hp:
         uses = range(2, 6)
         reqs = [{"game": game, "attacker": attacker, "defender": defender, "move": move,

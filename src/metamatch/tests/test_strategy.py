@@ -1,9 +1,7 @@
-"""Oak's grounding: one on one verdicts, the engine briefing and the advice verifier."""
+"""One on one verdicts and the team's shared weaknesses (engine/briefing.py)."""
 import unittest
 
-from metamatch.agents.coach import verify
-from metamatch.engine import calc
-from metamatch.engine.briefing import Briefing, Matchup, _verdict, strategy_briefing, team_weaknesses
+from metamatch.engine.briefing import _verdict, team_weaknesses
 from metamatch.team import readTeam, detectRole
 
 TEAM = """Dragapult @ Choice Specs
@@ -56,12 +54,8 @@ class TestVerdicts(unittest.TestCase):
     def test_no_damage_either_way_is_even(self):
         self.assertEqual(_verdict(_x("A", None, None)), "even")
 
-    def test_summary_names_ohkos(self):
-        m = Matchup("Kingambit", wins=[_x("Corviknight", 2, 5)], losses=[_x("Dragapult", 2, 1)])
-        self.assertEqual(m.summary(), "answers: Corviknight; loses: Dragapult (OHKO'd by Sucker Punch)")
 
-
-class TestBriefing(unittest.TestCase):
+class TestSharedWeaknesses(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.team, _ = readTeam(TEAM)
@@ -71,56 +65,6 @@ class TestBriefing(unittest.TestCase):
         weak = team_weaknesses(self.team)
         self.assertTrue(any(w.startswith("Dragon:") for w in weak), weak)
         self.assertTrue(any(w.startswith("Ice:") for w in weak), weak)
-
-    def test_empty_team(self):
-        self.assertEqual(strategy_briefing({}).facts, "")
-
-    @unittest.skipUnless(calc.available(), "Node or @smogon/calc not installed")
-    def test_named_opponent_verdicts(self):
-        b = strategy_briefing(self.team, ["Kingambit"])
-        m = b.matchups[0]
-        self.assertEqual(m.opponent, "Kingambit")
-        self.assertIn("Corviknight", [x["name"] for x in m.wins])
-        self.assertIn("Dragapult", [x["name"] for x in m.losses])
-        self.assertIn("**Vs Kingambit**", b.summary)
-        self.assertIn("Best answers to Kingambit", b.facts)
-
-
-class TestCoachVerifier(unittest.TestCase):
-    CONTEXT = ("### USER TEAM\n- Dragapult | Moves: Draco Meteor\n- Corviknight | Moves: Body Press\n"
-               "Best answers to Kingambit: Corviknight (Body Press 69.4-82.3% (2HKO))\n"
-               "Loses to Kingambit: Dragapult (takes Sucker Punch 104.1-123% (OHKO))")
-
-    @classmethod
-    def setUpClass(cls):
-        cls.team, _ = readTeam(TEAM)
-        m = Matchup("Kingambit", wins=[_x("Corviknight", 2, 5)], losses=[_x("Dragapult", 2, 1)])
-        cls.one = Briefing(facts="", summary="", matchups=[m])
-
-    def test_grounded_advice_passes(self):
-        advice = "Bring Corviknight in on Kingambit and use Body Press, which does 69.4-82.3%. Keep Dragapult away from it."
-        self.assertIsNone(verify(advice, self.CONTEXT, self.one, self.team))
-
-    def test_invented_numbers(self):
-        self.assertIn("numbers", verify("Body Press does 90% to Kingambit.", self.CONTEXT, self.one, self.team))
-
-    def test_invented_pokemon(self):
-        self.assertIn("Latios", verify("A Calm Mind Latios would beat it.", self.CONTEXT, self.one, self.team))
-
-    def test_recommending_a_loser(self):
-        reason = verify("Dragapult is a great answer to Kingambit.", self.CONTEXT, self.one, self.team)
-        self.assertIn("loses to Kingambit", reason)
-
-    def test_single_matchup_needs_no_name(self):
-        reason = verify("Your best option is Dragapult.", self.CONTEXT, self.one, self.team)
-        self.assertIn("loses to Kingambit", reason)
-
-    def test_cautions_about_a_loser_pass(self):
-        self.assertIsNone(verify("Avoid using Dragapult against Kingambit.", self.CONTEXT, self.one, self.team))
-
-    def test_wrong_move_owner(self):
-        reason = verify("Corviknight can use Swords Dance to set up.", self.CONTEXT, Briefing(), self.team)
-        self.assertIn("only Garchomp runs", reason)
 
 
 if __name__ == "__main__":

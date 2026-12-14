@@ -4,7 +4,6 @@ from unittest.mock import patch
 from metamatch.engine import calc
 from metamatch.engine.dex import get_dex, to_id
 from metamatch.engine.sets import likely_set, speed_distribution
-from metamatch.logic_engine import analyze_matchup
 from metamatch.team import readTeam
 
 CHAOS = {"Kingambit": {
@@ -120,16 +119,6 @@ class TestCalc(unittest.TestCase):
         ]), [None, None])
         self.assertIsNotNone(calc.calculate(
             {"game": "sv", "attacker": {"name": "Kingambit"}, "defender": {"name": "Gholdengo"}, "move": "Sucker Punch"}))
-
-    def test_matchup_reports_real_damage(self):
-        user = {"Pokemon": "Great Tusk", "Format": "gen9ou", "Type": ["Ground", "Fighting"], "Speed": 300,
-                "Ability": "Protosynthesis", "Item": "", "Nature": "Jolly", "EVs": {"Atk": 252, "Spe": 252},
-                "Moves": [{"name": "Headlong Rush", "type": "Ground", "category": "Physical"}]}
-        with patch("metamatch.engine.sets.load_chaos_data", return_value=CHAOS):
-            facts = analyze_matchup(user, "Kingambit", likely_set("Kingambit", "gen9ou"))
-        self.assertIn("outspeeds 100% of Kingambit sets", facts[0])
-        self.assertTrue(any(f.startswith("DAMAGE DEALT: Headlong Rush does") for f in facts))
-        self.assertTrue(any(f.startswith("DAMAGE TAKEN: Kingambit's") for f in facts))
 
 
 if __name__ == "__main__":

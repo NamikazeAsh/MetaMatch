@@ -10,7 +10,7 @@ import json
 import re
 
 from metamatch import config
-from metamatch.meta_pulse import _months, _table, load_history, parse_usage_text, write_json
+from metamatch.meta_pulse import _months, _table, effective_teams, load_history, parse_usage_text, solid, write_json
 
 LEADS_PATH = config.JSON_DIR / "leads_history.json"
 SETS_PATH = config.JSON_DIR / "sets_history.json"
@@ -212,20 +212,29 @@ def _floor(entry, key):
     return min(shares) if shares else 0.0
 
 
-def set_trends(format_id, month, n=6, history=None, usage=None):
+def set_trends(format_id, month, n=6, history=None, usage=None, teams=None):
     """Biggest set changes among the format's most used Pokemon, one per Pokemon:
-    [{name, category, option, share, prev, delta, new, series}] sorted by size of the change."""
+    [{name, category, option, share, prev, delta, new, series}] sorted by size of the change.
+    teams: the format's effective team count (default: this month's file; 0 for none). A share is a share of the
+    Pokemon's own teams, so both months need MIN_STORY_TEAMS of them: 8% to 58% Tera Steel on under 300 teams can be
+    a few players switching."""
     history = sets_history() if history is None else history
     usage = load_history() if usage is None else usage
+    teams = effective_teams(format_id) if teams is None else teams
     now_m, prev_m = _now_prev(history, format_id, month)
     if not now_m or not prev_m:
         return []
     now, prev = history[format_id][now_m], history[format_id][prev_m]
-    ranked = [nm for nm, _ in sorted(_table(usage, format_id, now_m).items(), key=lambda x: x[1][0])][:SET_TREND_POOL]
+    u_now, u_prev = _table(usage, format_id, now_m), _table(usage, format_id, prev_m)
+    ranked = [nm for nm, _ in sorted(u_now.items(), key=lambda x: x[1][0])][:SET_TREND_POOL]
     months = _months(history, format_id, now_m)[-6:]
     found = []
     for name in ranked:
         if name not in now or name not in prev:
+            continue
+        # Without last month's usage on record, this month's stands in for it
+        before = u_prev.get(name, (None, None))[1] if u_prev else u_now[name][1]
+        if not (solid((u_now[name][1],), teams) and solid((before,), teams)):
             continue
         best = None
         for key in ("items", "tera", "moves", "abilities"):
@@ -257,16 +266,19 @@ def set_trends(format_id, month, n=6, history=None, usage=None):
 
 
 
-def ladder_favorites(format_id, month, n=6, wide=None, usage=None):
+def ladder_favorites(format_id, month, n=6, wide=None, usage=None, teams=None):
     """Pokemon the top of the ladder uses more than the ladder at 1500+:
-    [{name, top, wide, gap}], biggest gap first. [] without the 1500+ table for the month."""
+    [{name, top, wide, gap}], biggest gap first. [] without the 1500+ table for the month.
+    teams: the effective team count at the top (default: this month's file; 0 for none); a pick on fewer than
+    MIN_STORY_TEAMS of the top's teams can be a couple of players, so it is left out."""
     wide = load(WIDE_PATH) if wide is None else wide
     usage = load_history() if usage is None else usage
+    teams = effective_teams(format_id) if teams is None else teams
     if month not in wide.get(format_id, {}) or month not in usage.get(format_id, {}):
         return []
     top, broad = _table(usage, format_id, month), _table(wide, format_id, month)
     rows = [{"name": nm, "top": u, "wide": broad.get(nm, (None, 0.0))[1], "rank": r}
-            for nm, (r, u) in top.items() if u >= FAVORITE_FLOOR]
+            for nm, (r, u) in top.items() if u >= FAVORITE_FLOOR and solid((u,), teams)]
     for r in rows:
         r["gap"] = round(r["top"] - r["wide"], 2)
     rows = [r for r in rows if r["gap"] > 0]
@@ -421,7 +433,8 @@ def weather_watch(format_id, month):
 
 def team_report(team, format_id, month, rows=None, usage=None, n=12):
     """A saved team against this month's most used Pokemon (the Threat Board's top `n`):
-    {answered, total, new: threats that just entered the top n, rising: climbing threats it answers thinly}.
+    {answered, total, new: threats that just entered the top n, rising: climbing threats it answers thinly,
+    names: every threat in board order, open: the ones nobody on the team beats, info: each threat by name}.
     Each threat is {name, rank, prev_rank, answers}. Only meaningful for the month the calc sets come from."""
     usage = load_history() if usage is None else usage
     if rows is None:
@@ -430,10 +443,12 @@ def team_report(team, format_id, month, rows=None, usage=None, n=12):
     months = _months(usage, format_id, month)
     now = _table(usage, format_id, month)
     prev = _table(usage, format_id, months[-2]) if len(months) >= 2 else {}
-    out = {"answered": sum(1 for r in rows if r["answers"]), "total": len(rows), "new": [], "rising": [], "thin": []}
+    out = {"answered": sum(1 for r in rows if r["answers"]), "total": len(rows), "new": [], "rising": [], "thin": [],
+           "names": [r["name"] for r in rows], "open": [r["name"] for r in rows if not r["answers"]], "info": {}}
     for r in rows:
         rank, prev_rank = now.get(r["name"], (None,))[0], prev.get(r["name"], (None,))[0]
         item = {"name": r["name"], "rank": rank, "prev_rank": prev_rank, "answers": list(r["answers"])}
+        out["info"][r["name"]] = item
         # The Threat Board skips the team's own species, so its top n can reach ranks 13 to 15: "new in the top n"
         # needs the real usage rank to be inside it now and outside it last month
         if prev and rank and rank <= n and (prev_rank is None or prev_rank > n):

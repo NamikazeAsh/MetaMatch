@@ -5,9 +5,6 @@ from metamatch.engine import dialogue
 from metamatch.engine.names import find_pokemon
 from metamatch.engine.planner import plan_query
 from metamatch.engine.solvers import solve
-from metamatch.engine.sets import likely_set
-from metamatch.engine.briefing import strategy_briefing
-from metamatch.logic_engine import describe_likely_set
 from .coach import CoachAgent
 from .auditor import AuditorAgent
 from .grounded import GroundedAgent
@@ -100,7 +97,7 @@ CALC_INTENTS = {"speed", "speed_spread", "ko", "damage", "checks", "matchup", "w
                 "tera", "switchins", "member", "score", "archetype"}
 # Set, item, spread and teammate questions are Brock's: he has the ladder numbers, Oak and Clemont don't. In the
 # 2026 11 12 audit six of these ("Is Life Orb the best item on Venusaur", "What should I replace Alomomola with")
-# reached Oak through the router's low confidence fallback
+# reached Oak through the old embedding router's low confidence fallback
 BUILDER_RE = re.compile(r"\b(?:items?|moves?|movesets?|sets?(?! up)|evs?|spreads?|natures?|investment|tera(?: type)?|abilit(?:y|ies)|"
                         r"teammates?|partners?|replace\w*|swap\w*|wallbreaker|slot|specs|band|scarf|boots|life orb|"
                         r"leftovers|sash|helmet|assault vest|eviolite|booster)\b", re.I)
@@ -314,15 +311,6 @@ class AgentManager:
             cls._instance = instance
         return cls._instance
 
-    def _named_context(self, plan):
-        """Likely set cards for named Pokemon that aren't on the user's team."""
-        lines = []
-        for name in plan.opponents[:3]:
-            s = likely_set(name, plan.format_id)
-            if s:
-                lines.append(describe_likely_set(s, plan.format_id))
-        return ("### LIKELY SETS FOR POKEMON YOU ASKED ABOUT\n" + "\n".join(lines) + "\n") if lines else ""
-
     def prepare(self, query: str, team_context: dict, state: dialogue.DialogueState = None) -> Turn:
         """Reads the question in the context of the conversation, plans it and solves it if the engine can.
 
@@ -407,7 +395,11 @@ class AgentManager:
             return Turn(query, reading, plan, persona=PERSONAS["mechanics"])
         if plan.intent in CALC_INTENTS:
             from metamatch.engine import calc
-            if not calc.available():
+            try:
+                up = calc.available()
+            except calc.CalcUnavailable:
+                up = False
+            if not up:
                 return Turn(query, reading, plan, route="calc_down", persona=PERSONAS["mechanics"])
         route = self._open_route(reading.text)
         return Turn(query, reading, plan, route=route, persona=PERSONAS.get(route, PERSONAS["fallback"]))
@@ -467,13 +459,7 @@ class AgentManager:
         return False
 
     def _open_route(self, text):
-        """Category of an open question: building words go to Brock, everything else to Oak. The old embedding router
-        (and Clemont's free text) is only loaded for the legacy voice kept for the final comparison."""
-        from .grounded import voice_mode
-        if voice_mode() == "legacy":
-            from .router import get_router
-            route, _ = get_router().route_query(text)
-            return "builder" if BUILDER_RE.search(text) and not STRATEGY_RE.search(text) else route
+        """Category of an open question: building words go to Brock, everything else to Oak."""
         # Brock's listing is about a Pokemon: with none named and no "my", it audited the sample team for "are there
         # any sets that use choice scarf without max speed investment"
         from metamatch.engine.planner import SELF_RE
@@ -481,7 +467,8 @@ class AgentManager:
         return "builder" if _is_building(text) and about else "strategy"
 
     def respond(self, turn: Turn, team_context: dict, team_weakness: dict = None, state: dialogue.DialogueState = None):
-        """The answer to a prepared turn, as a generator of text chunks."""
+        """The answer to a prepared turn, as a generator of text chunks. `team_weakness` is unused; the chat tab and
+        the bench still pass it."""
         if turn.verdict:
             answer = self.grounded.run(turn.text, turn.verdict, team_context, plan=turn.plan, state=state, meta=turn.meta)
             prefix = turn.meta.get("prefix")
@@ -504,16 +491,9 @@ class AgentManager:
             options = unsure_options(turn.meta.get("options", []), turn.plan, team_context)
             options = options or suggestions(turn.text, turn.plan, team_context)
             return iter([UNSURE + marker(options)])
-        named = self._named_context(turn.plan)
-        if turn.route == "mechanics":
-            from .tactician import TacticianAgent   # legacy voice only
-            return TacticianAgent().run(turn.text, team_context, team_weakness)
         if turn.route == "builder":
             return self.auditor.run(turn.text, team_context, turn.plan, state=state, meta=turn.meta)
-        from .grounded import voice_mode
-        # Only the legacy voice still reads the threat briefing; the open fallback offers questions instead
-        briefing = strategy_briefing(team_context, turn.plan.opponents) if voice_mode() == "legacy" else None
-        return self.coach.run(turn.text, team_context, named, briefing, plan=turn.plan, state=state, meta=turn.meta)
+        return self.coach.run(turn.text, team_context, plan=turn.plan, state=state, meta=turn.meta)
 
     def remember(self, turn: Turn, state: dialogue.DialogueState = None) -> dialogue.DialogueState:
         """The dialogue state after answering `turn`."""
@@ -542,9 +522,3 @@ class AgentManager:
         if state is None and history:
             state = self.replay(history, team_context)
         return self.respond(self.prepare(query, team_context, state), team_context, team_weakness, state)
-
-    def get_active_agent_name(self, query: str, team_context: dict = None) -> str:
-        """The persona that answers `query` on its own (no conversation context)."""
-        if team_context is not None:
-            return self.prepare(query, team_context).persona
-        return PERSONAS.get(self._open_route(query), PERSONAS["fallback"])

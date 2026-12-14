@@ -332,3 +332,73 @@ def yes_no_clash(text, verdict):
     if verdict.answer == "no" and (says_yes or not says_no):
         return f"an opening that says yes when the rule says no: \"{opening}\""
     return None
+
+
+# Recommendations of a member that loses one on one (the checks and matchup claim check in agents/grounded.py)
+RECOMMEND = re.compile(r"\b(answer|counter|handle|best|deal with|check|beat|use|great|ideal|recommend|switch|option|"
+                       r"take (?:out|down)|viable|good|strong|effective|key|reliable|bring|send|lead with|pivot)", re.I)
+# Double negatives that read like caution but recommend ("don't hesitate", "does not fear"): removed before checking
+POSITIVE_IDIOM = re.compile(r"\b(?:don't|do not|never) (?:hesitate|be afraid|worry)\w*|\bno reason not to\b|\bnot afraid\b|"
+                            r"\b(?:does not|doesn't|don't|do not|need not|needn't) (?:fear|mind|care about)\b|\bnot (?:only|just)\b|"
+                            r"\bwithout (?:fear|risk)\b|\bno risk\b", re.I)
+NEGATOR = re.compile(r"\b(?:not|never|no|avoid\w*|don't|doesn't|isn't|aren't|won't|cannot|can't|shouldn't|wouldn't|"
+                     r"stop|skip|instead of|rather than|unlike|except|over|than|nor)\b|n't\b", re.I)
+# Wording that puts the clause's own subject on the losing side, so it isn't a recommendation
+LOSS = re.compile(r"\b(?:lose|loses|losing|lost to|struggles?|struggling|weak|vulnerable|threat\w*|careful|risk\w*|ohko\w*|"
+                  r"dies|faints?|outclassed|walled|danger\w*|liability|keep \w+ (?:away|out|back)|stay away)\b", re.I)
+CLAUSE = re.compile(r"[;,]|\b(?:but|however|while|whereas|although|though|and|so|instead|rather|because|since|unless)\b", re.I)
+# Softer ways of recommending: "consider using X", "X works to your advantage", "a solid pick"
+RECOMMEND_SOFT = re.compile(r"\b(?:consider\w*|using|rely(?:ing)? on|go with|opt for|choose|pick|works? well|advantage|"
+                            r"solid|excellent|perfect|favou?rable|anchor)\b", re.I)
+# Claims that a member lives through the opponent's attacks: wrong for a member the opponent OHKOs
+SURVIVE_CUE = re.compile(r"\b(?:survives?|surviving|withstands?|withstanding|tanks?|tanking|"
+                         r"take[sn]? (?:a|the|its|one|that) hits?|lives? (?:through|a|the|one))\b", re.I)
+# A clause with no member of its own that still talks about the last one named: "..., making it a viable option",
+# "Corviknight, with its bulk, could be a good option"
+PRONOUN = re.compile(r"\b(?:it|its|it's|they|them|their|who|which)\b", re.I)
+CONTINUES = re.compile(r"^\s*(?:could|can|would|should|will|may|might|is|makes|making|works|provides|gives|offers)\b", re.I)
+NOT_THE_PICK = {"over", "than", "of", "not", "unlike", "except", "avoid", "avoiding"}
+
+
+def _clauses(sentence):
+    """(start, text) for each clause, so a clause knows where it sits in the sentence."""
+    out, start = [], 0
+    for m in CLAUSE.finditer(sentence):
+        out.append((start, sentence[start:m.start()]))
+        start = m.end()
+    out.append((start, sentence[start:]))
+    return out
+
+
+def recommends_loser(sentence, losers, members, ohko=()):
+    """A team member that the sentence recommends against this opponent although it loses the one on one, or None.
+    Each un-negated recommend word is credited to the nearest member in its clause, or to the last member named
+    before it when the clause only refers back to one ("making it a viable option"). A claim that a member survives
+    counts when the opponent OHKOs it (`ohko`). "over X" or "instead of X" marks X as the alternative, not the pick."""
+    sentence = POSITIVE_IDIOM.sub(" ", sentence)
+    low_sentence = sentence.lower()
+    named = []
+    for n in members:
+        for m in re.finditer(rf"\b{re.escape(n.lower())}\b", low_sentence):
+            if not set(low_sentence[:m.start()].split()[-2:]) & NOT_THE_PICK:
+                named.append((m.start(), n))
+    for start, clause in _clauses(sentence):
+        if LOSS.search(clause):
+            continue
+        spots = [(p - start, n) for p, n in named if start <= p < start + len(clause)]
+        carried = None
+        if not spots and (PRONOUN.search(clause) or CONTINUES.match(clause)):
+            earlier = [(p, n) for p, n in named if p < start]
+            carried = max(earlier)[1] if earlier else None
+        if not spots and not carried:
+            continue
+        cues = [(c, False) for c in RECOMMEND.finditer(clause)] + [(c, False) for c in RECOMMEND_SOFT.finditer(clause)]
+        cues += [(c, True) for c in SURVIVE_CUE.finditer(clause)]
+        for cue, survives in cues:
+            head = clause[:cue.start()].split()[-3:]
+            if any(NEGATOR.fullmatch(w.strip(".,!?").lower()) or w.lower().endswith("n't") for w in head):
+                continue
+            who = min(spots, key=lambda s: abs(s[0] - cue.start()))[1] if spots else carried
+            if who in (ohko if survives else losers):
+                return who
+    return None

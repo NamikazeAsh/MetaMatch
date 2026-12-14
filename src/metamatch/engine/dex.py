@@ -5,6 +5,7 @@ without PokeAPI, and matches exactly what the damage calc uses.
 """
 import json
 import re
+import unicodedata
 from functools import lru_cache
 
 from metamatch import config
@@ -25,8 +26,10 @@ BATTLE_ONLY = {
 
 
 def to_id(name):
-    """Showdown style id: 'Landorus-Therian' -> 'landorustherian'."""
-    return re.sub(r"[^a-z0-9]", "", (name or "").lower())
+    """Showdown style id: 'Landorus-Therian' -> 'landorustherian'. Accents are dropped first, so 'Flabébé' finds
+    'flabebe' the way Showdown's own aliases do."""
+    plain = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]", "", plain.lower())
 
 
 class Dex:
@@ -46,6 +49,11 @@ class Dex:
         self._moves = {to_id(n): n for n in self.move_data}
         self._items = {to_id(n): n for n in self.item_data}
         self._abilities = {to_id(n): n for n in data.get("abilities", [])}
+        # Abilities new to a game (Champions' Mega abilities such as Special Order) appear on their species before the
+        # calc's own ability list has them, so their display names are taken from the species too
+        for d in self.species_data.values():
+            for a in d.get("abilities") or []:
+                self._abilities.setdefault(to_id(a), a)
         self.type_chart = data.get("typeChart", {})  # attacking type -> defending type -> multiplier
 
     @property

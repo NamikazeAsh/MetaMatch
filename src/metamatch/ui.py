@@ -174,3 +174,41 @@ def section_header(kicker, title, caption=""):
     """A part of a page or tab: small kicker, bold title, optional one line caption."""
     cap = f'<div class="ui-sh-c">{escape(caption)}</div>' if caption else ""
     st.html(CSS + f'<div class="ui-sh"><div class="ui-sh-k">{escape(kicker)}</div><div class="ui-sh-t">{escape(title)}</div>{cap}</div>')
+
+
+CALC_DOWN_CSS = """
+<style>
+.cd-card { display:flex; align-items:center; gap:14px; padding:16px 18px; border-radius:14px; margin:6px 0 4px;
+  border:1px solid rgba(255,209,102,0.28); background:linear-gradient(180deg, rgba(255,209,102,0.07), rgba(255,209,102,0.015) 75%); }
+.cd-ic { font-family:'Material Symbols Rounded'; font-size:30px; line-height:1; color:#ffd166; font-weight:normal;
+  font-style:normal; letter-spacing:normal; text-transform:none; white-space:nowrap; font-feature-settings:'liga';
+  -webkit-font-smoothing:antialiased; }
+.cd-t { font-size:1rem; font-weight:700; color:#eef3fb; margin-bottom:2px; }
+.cd-d { font-size:0.88rem; color:#aab3c5; line-height:1.45; }
+[class*="st-key-cd_retry_"] button { border-radius:999px !important; padding:4px 14px 4px 10px !important;
+  min-height:0 !important; border:1px solid rgba(0,212,255,0.32) !important; background:rgba(0,212,255,0.06) !important;
+  color:#bdefff !important; }
+[class*="st-key-cd_retry_"] button:hover { background:rgba(0,212,255,0.13) !important; border-color:rgba(0,212,255,0.55) !important; }
+[class*="st-key-cd_retry_"] button p { font-size:0.85rem; font-weight:600; }
+</style>
+"""
+
+
+def calc_down(what):
+    """The card shown in place of a section whose damage numbers can't be worked out right now, with a retry pill."""
+    st.html(CALC_DOWN_CSS + '<div class="cd-card"><span class="cd-ic">hourglass_top</span><div>'
+            f'<div class="cd-t">{escape(what)} will be back in a moment</div>'
+            '<div class="cd-d">The damage numbers are warming up. Try again in a few seconds.</div></div></div>')
+    key = "cd_retry_" + "".join(c for c in what.lower() if c.isalnum())
+    if st.button("Try again", icon=":material/refresh:", key=key):
+        st.rerun()
+
+
+def calc_guard(what, draw, *args, **kwargs):
+    """Runs a section's draw function; if the damage calc is down for a moment, shows calc_down instead of an error
+    (nothing it computed is cached, so the retry starts clean)."""
+    from metamatch.engine.calc import CalcUnavailable
+    try:
+        return draw(*args, **kwargs)
+    except CalcUnavailable:
+        calc_down(what)

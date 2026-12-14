@@ -154,6 +154,7 @@ data/json/*
 !data/json/team_score_ladder.json
 !data/json/archetypes.json
 !data/json/champions_additions.json
+!data/json/champions_regulations.json
 !data/json/ingame_curves.json
 !data/json/bring_model.json
 data/stats/

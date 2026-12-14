@@ -3,6 +3,10 @@ Rules answers from Pokemon Showdown's own text (data/json/rules_text.json, built
 what an ability, item, move or weather does, which team members it applies to, and exact yes or no answers for the
 rules that come down to a flag or a fixed multiplier ("does Mold Breaker ignore Levitate", "does Magic Bounce
 reflect Stealth Rock", "does Sharpness boost Razor Shell", "does sun boost Flamethrower").
+
+Pokemon Champions changes some rules (Toxic Boost 2x, Salt Cure at half, paralysis 1 in 8, shorter sleep and freeze,
+power and PP changes): pass game="champions" and every lookup gives the Champions value (each entry's "champions"
+overlay in rules_text.json, from Showdown's Champions text and data/mods/champions).
 """
 import json
 import re
@@ -103,16 +107,95 @@ def find_named(text, blocked=()):
     return out
 
 
-def entry(kind, name):
+def _for_game(e, game):
+    """The entry as it stands in `game`: Champions' own text, power, type and PP over the main series ones."""
+    own = e.get("champions") if game == "champions" else None
+    if not own:
+        return e
+    merged = {**e, **own}
+    if "short" in own and "desc" not in own:
+        merged.pop("desc", None)       # the main series long text would contradict Champions' short one
+    return merged
+
+
+def entry(kind, name, game=None):
     key = {"ability": "abilities", "item": "items", "move": "moves", "field": "moves"}[kind]
-    return table()[key].get(name) or {}
+    return _for_game(table()[key].get(name) or {}, game)
 
 
-def text_line(kind, name, full=False):
-    e = entry(kind, name)
+def move_pp(name, game=None):
+    """The move's PP in battle: the most PP Ups allow in the main series (8/5 of the base), and in Champions the
+    game's own count, (base / 5 + 1) * 4 with the base capped at 20 (Showdown's data/mods/champions/scripts.ts)."""
+    e = entry("move", name, game)
+    pp = e.get("pp")
+    if not pp:
+        return None
+    if game == "champions":
+        return (min(pp, 20) // 5 + 1) * 4
+    return pp if e.get("noPPBoosts") else pp * 8 // 5
+
+
+def text_line(kind, name, full=False, game=None):
+    e = entry(kind, name, game)
     text = (e.get("desc") if full else None) or e.get("short", "")
     label = WEATHER_NAMES.get(name, name).capitalize() if kind == "field" else name
+    if text and game == "champions" and kind == "move" and "pp" in ((table()["moves"].get(name) or {}).get("champions") or {}):
+        text += f" Has {move_pp(name, game)} PP in Champions."
     return f"{label}: {text}" if text else ""
+
+
+# Champions rules a team can lean on, against the main series value: {key: (label, chip, sentence)}. Sources:
+# Showdown's data/mods/champions (conditions.ts, abilities.ts, moves.ts) and its Champions text overrides.
+CHAMPIONS_DIFFERENCES = {
+    "par": ("Paralysis", "1 in 8", "Stops a move 1 turn in 8 in Champions, not 1 in 4"),
+    "slp": ("Sleep", "1 or 2 turns", "Lasts 1 or 2 turns in Champions, never 3"),
+    "frz": ("Freeze", "thaws by turn 3", "Always thaws by its third turn in Champions"),
+    "Salt Cure": ("Salt Cure", "half chip", "Half the usual chip in Champions: 1/16 a turn, 1/8 on Water and Steel types"),
+    "Toxic Boost": ("Toxic Boost", "2x", "2x power while poisoned in Champions, not 1.5x"),
+    "Protect": ("Protect", "8 PP", "8 PP in Champions, so it runs out sooner"),
+}
+PROTECT_MOVES = {"Protect", "Detect", "Spiky Shield", "King's Shield", "Baneful Bunker", "Obstruct", "Silk Trap",
+                 "Burning Bulwark"}
+
+
+def condition_line(status, game=None):
+    """'Paralysis: Speed is halved, and each turn there is a 1 in 8 chance it can't move.' in Champions."""
+    e = _for_game((table().get("conditions") or {}).get(status) or {}, game)
+    return f"{e['name']}: {e['short']}" if e.get("short") else ""
+
+
+def champions_notes(team):
+    """[{"key", "label", "chip", "text", "who", "sources"}]: the Champions rules this team relies on that differ from
+    the main series: a status it spreads (paralysis, sleep, freeze, from a move that does it at least 30% of the
+    time), Salt Cure, Toxic Boost, or a Protect move with its smaller PP. "sources" reads like "Raichu's Thunder Wave"."""
+    found = {}
+    for p in (team or {}).values():
+        who = p.get("Forme") or p["Pokemon"]
+        ability = p.get("Mega Ability") or p.get("Ability")
+        keys = []
+        for m in p.get("Moves", []):
+            name = m["name"] if isinstance(m, dict) else m
+            inflicts = entry("move", name).get("inflicts") or {}
+            if inflicts.get("status") in ("par", "slp", "frz") and inflicts.get("chance", 0) >= 30:
+                keys.append((inflicts["status"], name))
+            if name == "Salt Cure":
+                keys.append(("Salt Cure", name))
+            if name in PROTECT_MOVES and move_pp(name, "champions") == 8:
+                keys.append(("Protect", name))
+        if ability == "Toxic Boost":
+            keys.append(("Toxic Boost", ability))
+        for key, source in keys:
+            whos, sources = found.setdefault(key, ([], []))
+            if who not in whos:
+                whos.append(who)
+            if f"{who}'s {source}" not in sources:
+                sources.append(f"{who}'s {source}")
+    out = []
+    for key, (label, chip, text) in CHAMPIONS_DIFFERENCES.items():
+        if key in found:
+            out.append({"key": key, "label": label, "chip": chip, "text": text, "who": found[key][0],
+                        "sources": found[key][1]})
+    return out
 
 
 def _type_in(text):
@@ -122,7 +205,7 @@ def _type_in(text):
     return None
 
 
-def yes_no(query, named, scales, immunities):
+def yes_no(query, named, scales, immunities, game=None):
     """(answer, reason) when the question is a yes or no about a rule the data settles exactly, else None."""
     if not YES_NO.search(query):
         return None
@@ -133,21 +216,21 @@ def yes_no(query, named, scales, immunities):
     breakers = [a for a in abilities if a in MOLD_BREAKERS]
     if breakers and other_abilities and re.search(r"\b(?:ignore|bypass|go(?:es)? through|work|affect|hit)\w*", query, re.I):
         target = other_abilities[0]
-        if entry("ability", target).get("breakable"):
+        if entry("ability", target, game).get("breakable"):
             return "yes", f"{breakers[0]} ignores {target}, which is one of the Abilities it bypasses."
         return "no", f"{breakers[0]} does not ignore {target}, which is not one of the Abilities it bypasses."
     for ability in abilities:
         if ability in FLAG_ABILITIES and moves:
             flag, effect, mult = FLAG_ABILITIES[ability]
             move = moves[0]
-            has = flag in entry("move", move).get("flags", [])
+            has = flag in entry("move", move, game).get("flags", [])
             what = FLAG_NAMES[flag]
             if has:
                 how = f" ({mult:g}x power)" if mult else ""
                 return "yes", f"{ability} {effect} {move}{how}, because {move} is {what}."
             return "no", f"{ability} does not affect {move}, because {move} is not {what}."
         if ability == "Technician" and moves:
-            bp = entry("move", moves[0]).get("basePower", 0)
+            bp = entry("move", moves[0], game).get("basePower", 0)
             if bp:
                 return (("yes", f"Technician boosts {moves[0]} (1.5x power), because its base power is {bp}, at most 60.") if bp <= 60 else
                         ("no", f"Technician does not boost {moves[0]}, because its base power is {bp}, above 60."))
@@ -165,7 +248,7 @@ def yes_no(query, named, scales, immunities):
                 return "no", f"{ability} does not change the damage its holder takes from {t} attacks."
     for weather in fields:
         if weather in WEATHER_SCALES and BOOST_CUE.search(query):
-            t = (entry("move", moves[0]).get("type") if moves else None) or _type_in(query)
+            t = (entry("move", moves[0], game).get("type") if moves else None) or _type_in(query)
             if not t:
                 continue
             factor = WEATHER_SCALES[weather].get(t)
@@ -195,7 +278,7 @@ def weather_effect(named):
     return None
 
 
-def team_lines(named, team):
+def team_lines(named, team, game=None):
     """What the named rules mean for this team: who carries them, and for flag abilities which of the holder's moves
     they apply to. An item whose text names an Ability brings in that Ability's text for the holder."""
     lines = []
@@ -207,7 +290,7 @@ def team_lines(named, team):
             if kind == "ability" and ability == name:
                 if name in FLAG_ABILITIES and FLAG_ABILITIES[name][1] == "boosts":
                     flag = FLAG_ABILITIES[name][0]
-                    yes = [m for m in moves if flag in entry("move", m).get("flags", [])]
+                    yes = [m for m in moves if flag in entry("move", m, game).get("flags", [])]
                     no = [m for m in moves if m not in yes]
                     kind_of = FLAG_NAMES[flag].removeprefix("a ")
                     line = f"Your {who} has {name}"
@@ -221,7 +304,7 @@ def team_lines(named, team):
             elif kind == "item" and p.get("Item") == name:
                 lines.append(f"Your {who} holds {name}.")
                 if ability and ability in entry("item", name).get("short", "") + entry("item", name).get("desc", ""):
-                    lines.append(f"{who}'s {text_line('ability', ability)}")
+                    lines.append(f"{who}'s {text_line('ability', ability, game=game)}")
             elif kind == "move" and name in moves:
                 lines.append(f"Your {who} runs {name}.")
     return list(dict.fromkeys(lines))
@@ -232,18 +315,26 @@ def _join(names):
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1] if names else ""
 
 
-def team_rules(team, query=""):
-    """Rule text for every ability and item on the team plus anything the question names, for agent prompts."""
+def team_rules(team, query="", game=None):
+    """Rule text for every ability and item on the team plus anything the question names, for agent prompts. In
+    Champions, the game's own rules the team relies on come last (paralysis 1 in 8, Salt Cure at half...)."""
     lines = []
     for p in (team or {}).values():
         who = p.get("Forme") or p["Pokemon"]
         ability = p.get("Mega Ability") or p.get("Ability")
         if ability and entry("ability", ability):
-            lines.append(f"{who}'s ability {text_line('ability', ability)}")
+            lines.append(f"{who}'s ability {text_line('ability', ability, game=game)}")
         if p.get("Item") and entry("item", p["Item"]):
-            lines.append(f"{who}'s item {text_line('item', p['Item'])}")
+            lines.append(f"{who}'s item {text_line('item', p['Item'], game=game)}")
     for kind, name in find_named(query):
-        line = text_line(kind, name)
+        line = text_line(kind, name, game=game)
         if line and not any(line in existing for existing in lines):
             lines.append(line)
+    if game == "champions":
+        for note in champions_notes(team):
+            if note["key"] == "Toxic Boost":
+                continue          # the ability line above already has Champions' text
+            line = condition_line(note["key"], game) or f"{note['label']}: {note['text']}."
+            if not any(line in existing for existing in lines):
+                lines.append(line)
     return lines

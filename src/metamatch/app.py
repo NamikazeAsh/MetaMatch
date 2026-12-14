@@ -27,7 +27,7 @@ from metamatch import tour
 from metamatch import strategy_data
 from metamatch import meta_pulse
 from metamatch.sprites import get_sprite
-from metamatch.ui import how_it_works, DASHBOARD_TABS, page_header, section_header
+from metamatch.ui import how_it_works, DASHBOARD_TABS, page_header, section_header, calc_guard
 from metamatch.tabs import (
     tab_banner,
     tab_quick_match, tab_move_search, tab_replay,
@@ -381,9 +381,22 @@ def load_team(pokemon_data, fmt_id):
         st.toast("Loaded team from pokepast.es")
 
     with st.spinner("Analyzing team dynamics..."):
-        if looks_like_champions(pokemon_data) != (config.format_game(fmt_id) == "champions"):
+        try:
+            champions_like = looks_like_champions(pokemon_data)
+            team, team_weakness = readTeam(pokemon_data, fmt_id)
+        except Exception:
+            # A paste this broken would otherwise crash the page for everyone who opens its share link
+            logging.exception("Couldn't read a pasted team")
+            st.error("Couldn't read that team. Paste a Showdown export, one Pokémon per block.")
+            return None
+        if not team:
+            st.error("No Pokémon found in that paste. Paste a Showdown export, one Pokémon per block.")
+            return None
+        if len(team) > 6:
+            st.error(f"That paste has {len(team)} Pokémon. A team has six, so paste one team at a time.")
+            return None
+        if champions_like != (config.format_game(fmt_id) == "champions"):
             st.toast(f"This team doesn't look like a {config.FORMATS[fmt_id]['label']} team. Check the format picker.")
-        team, team_weakness = readTeam(pokemon_data, fmt_id)
         unknown = [p['Pokemon'] for p in team.values() if not p.get('Type')]
         if unknown:
             st.error(f"Couldn't recognise {', '.join(unknown)}. Check the spelling, or paste a Showdown export.")
@@ -460,7 +473,7 @@ def set_card(name, p):
     return f'<div class="mm-set">{"<br>".join(lines)}<ul>{moves}</ul></div>'
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=256)
 def parsed_team(raw_text, fmt_id):
     """Members of a stored paste ({name: set}) for previews; cheap, the dex is local."""
     team, _ = readTeam(raw_text, fmt_id)
@@ -751,8 +764,11 @@ def home_page():
             else:
                 open_team(pokemon_data, st.session_state.format_id)
 
+    # Since your last visit: saved teams against new ladder data, only when an edition landed since it was marked seen
+    from metamatch.tabs import tab_since_visit
+    calc_guard("Your teams' update", tab_since_visit.render, TEAM_PAGE)
     # MetaFlash: this month's featured story, top 10 and movers on the ladder
-    tab_meta_pulse.render(st.session_state.format_id, TYPE_MAP, TEAM_PAGE)
+    calc_guard("MetaFlash", tab_meta_pulse.render, st.session_state.format_id, TYPE_MAP, TEAM_PAGE)
     tour.render()
 
 
@@ -875,7 +891,7 @@ def team_page():
     team_data = st.session_state.analysis['team']
     # The team banner: archetype and jobs, one card per Pokemon with its set, and the team's numbers this month
     saved = (storage.get_team(st.session_state.get("team_id")) or {}) if storage.enabled() else {}
-    tab_banner.render(team_data, coverage, weakness, TYPE_MAP, team_name=saved.get("name"))
+    calc_guard("Your team card", tab_banner.render, team_data, coverage, weakness, TYPE_MAP, team_name=saved.get("name"))
     team_edit.follow_history(st.session_state.get("team_id"))
     st.markdown("---")
 
@@ -899,10 +915,10 @@ def team_page():
         # Without a local model (the web deploy) the tab searches the strategy analyses instead
         (tab_chat, tab_chat_mod.render if config.CHAT_ENABLED else lambda: tab_strategy_search.render(TYPE_MAP)),
     ]
-    for tab, draw in tabs:
+    for (tab, draw), name in zip(tabs, DASHBOARD_TABS):
         if tab.open:
             with tab:
-                draw()
+                calc_guard(name, draw)
     tour.render()
 
 
@@ -913,7 +929,7 @@ def quick_match_page():
                 st.session_state.get("format_id"))
     how_it_works("quick-match")
     format_picker()
-    tab_quick_match.render(get_master_strategy_data, open_team, TYPE_MAP)
+    calc_guard("Quick Match", tab_quick_match.render, get_master_strategy_data, open_team, TYPE_MAP)
     tour.render()
 
 
@@ -971,7 +987,7 @@ def oaks_lab_page():
     how_it_works(tool)
     format_picker()
     if tool == "spread-lab":
-        tab_spread_lab.render((st.session_state.get("analysis") or {}).get("team"))
+        calc_guard("Spread Lab", tab_spread_lab.render, (st.session_state.get("analysis") or {}).get("team"))
     else:
         tab_move_search.render(get_master_strategy_data, TYPE_MAP, lambda: st.switch_page(TOOL_PAGES["quick-match"]))
     tour.render()
@@ -1001,7 +1017,7 @@ def matchup_preview_page():
     team = (st.session_state.get("analysis") or {}).get("team")
     if not team:
         format_picker()
-    tab_preview.render(team, sample_team=SAMPLE_TEAM)
+    calc_guard("Matchup Preview", tab_preview.render, team, sample_team=SAMPLE_TEAM)
     tour.render()
 
 
@@ -1009,7 +1025,7 @@ def replay_page():
     tour.redirect("replay-auditor", _tour_go)
     page_header("After the battle", "Replay Auditor", "Paste a Showdown replay for a turn by turn review of your battle.")
     how_it_works("replay-auditor")
-    tab_replay.render(open_preview=lambda: st.switch_page(TOOL_PAGES["matchup-preview"]))
+    calc_guard("Replay Auditor", tab_replay.render, open_preview=lambda: st.switch_page(TOOL_PAGES["matchup-preview"]))
     tour.render()
 
 

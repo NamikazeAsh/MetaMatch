@@ -1148,7 +1148,7 @@ def solve_rules(plan, dex, game):
     named = [(k, n) for k, n in plan.rules if rules.entry(k, n)]
     if not named:
         return None
-    decided = rules.yes_no(plan.query, named, ABILITY_SCALES, ABILITY_IMMUNITIES)
+    decided = rules.yes_no(plan.query, named, ABILITY_SCALES, ABILITY_IMMUNITIES, game)
     # The rule text says what a move or item does; "why does Scizor run Sitrus Berry", "is King's Rock legal", "does
     # the Booster Energy boost end on switching out" ask something it doesn't say (2026 11 28 forum questions: 6 of 14
     # wrong answers were a description recited for a question like these)
@@ -1156,10 +1156,14 @@ def solve_rules(plan, dex, game):
         return None
     facts = []
     for kind, name in named:
-        line = rules.text_line(kind, name, full=True)
+        line = rules.text_line(kind, name, full=True, game=game)
         if line:
             facts.append(line)
-    facts += rules.team_lines(named, plan.team)
+        # The status a named move spreads, with Champions' own odds (paralysis 1 in 8, shorter sleep and freeze)
+        status = (rules.entry(kind, name).get("inflicts") or {}).get("status") if kind == "move" else None
+        if game == "champions" and status in ("par", "slp", "frz"):
+            facts.append(rules.condition_line(status, game))
+    facts += rules.team_lines(named, plan.team, game)
     # Rule text is Showdown's own wording; the team lines say which of the trainer's members it touches
     from metamatch.engine.packet import first_sentences
     typed = [Fact("rule", first_sentences(f), {"source": "Showdown"}, role="why" if i < 2 else "context", detail=f)
@@ -1172,9 +1176,9 @@ def solve_rules(plan, dex, game):
     if effect:
         return Verdict("rules", effect, effect, facts, plain=effect, typed=typed)
     kind, name = named[0]
-    statement = rules.text_line(kind, name)
-    return Verdict("rules", name, statement, [f for f in facts if f != rules.text_line(kind, name, full=True)
-                                               or rules.entry(kind, name).get("desc")], plain=statement, typed=typed)
+    statement = rules.text_line(kind, name, game=game)
+    return Verdict("rules", name, statement, [f for f in facts if f != rules.text_line(kind, name, full=True, game=game)
+                                               or rules.entry(kind, name, game).get("desc")], plain=statement, typed=typed)
 
 
 def solve_learn(plan, dex, game):

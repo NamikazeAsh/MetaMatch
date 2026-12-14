@@ -8,6 +8,7 @@ from metamatch.engine import preview as pv
 from metamatch.tabs.tab_threats import STYLE, _cards, _grid
 from metamatch.team import readTeam
 from metamatch.sprites import get_sprite
+from metamatch.engine.calc import CalcUnavailable
 
 EXAMPLE = "Samurott-Hisui, Slowking-Galar, Dragapult, Golisopod-Mega, Aegislash, Rillaboom"
 BRING_STYLE = """
@@ -231,6 +232,8 @@ def _six_leads(team, data, format_id):
         rates = meta_trends.lead_rates(format_id, mine)
         leads = guide._leads(members, len(data), None, None, rates, against=f"their {len(data)}")
         theirs = meta_trends.lead_rates(format_id, [r["name"] for r in data])
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception as e:   # a bonus panel: never let it break the page
         print(f"Preview leads failed: {e}")
         return ""

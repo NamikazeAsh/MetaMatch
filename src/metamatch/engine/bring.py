@@ -20,6 +20,7 @@ from functools import lru_cache
 from itertools import combinations
 
 from metamatch import config
+from metamatch.engine.calc import CalcUnavailable
 
 ANSWER, SECOND, THREAT = 1.0, 0.25, 0.5
 # Weights below were judged on the newer half of 1,500 high rated Reg M-C games after tuning on the older half
@@ -71,6 +72,8 @@ def _safe(cell):
     ex = getattr(cell, "exchange", None)
     try:
         return bool(ex) and safe_switch(cell_numbers(ex))
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception:
         return False
 
@@ -603,7 +606,12 @@ def meta_threes(team, fmt, rows=None, corpus=None, prev=None, min_known=5):
     members = {m: {"chance": chance[m] / used,
                    "instead": (instead.get(m) or Counter()).most_common(1)[0][0] if instead.get(m) else None,
                    "beats": [t for t in _top_names(fmt) if t in b.win[m]]} for m in b.members}
+    # How often each stone holder is the one to Mega Evolve, over every pick (the Mega slot advisor reads it)
+    megas = Counter()
+    for c in megas_by.values():
+        megas.update(c)
     return {"n": teams, "main": main, "modes": modes, "cut": cut, "members": members,
+            "megas": {m: c / used for m, c in megas.items()},
             "answers": _answers(b, main["trio"], fmt, main["mega"])}
 
 

@@ -8,6 +8,7 @@ Leftovers' sixteenth, Assault Vest and Eviolite's 1.5x, and who can't be burned 
 from metamatch import config
 from metamatch.engine import threat_board as tb
 from metamatch.engine.moves import RECOVERY, STATUS_MOVES, category
+from metamatch.engine.calc import CalcUnavailable
 
 DEFENDER_ROLES = {"Wall", "Tank", "Special Tank"}
 REGENERATOR = 1 / 3
@@ -102,6 +103,8 @@ def bulk(p, game):
     moves = [m["name"] for m in p.get("Moves", []) if m.get("name")]
     try:
         stats = _stats(game, user_spec(p, game), moves[0] if moves else "Tackle")
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception:
         stats = None
     if not stats:
@@ -147,7 +150,7 @@ def status_lines(p, rows, kinds, format_id):
     the most used physical threats it doesn't already wall (recalculated), who poison wears down while it stalls,
     and who can't be burned or poisoned, or is helped by it."""
     from metamatch.engine.dex import dex_for_format
-    from metamatch.logic_engine import best_hits
+    from metamatch.engine.briefing import best_hits
     mine = [m["name"] for m in p.get("Moves", []) if m.get("name")]
     burns = [(m, STATUS_MOVES[m][1]) for m in mine if STATUS_MOVES.get(m, ("",))[0] == "brn"
              and STATUS_MOVES[m][1] >= MIN_BURN]
@@ -224,6 +227,8 @@ def card(p, rows, format_id):
             groups[kind].append({"name": r["name"], "tip": _tip(r["name"], n, kind, rec)})
     try:
         status = status_lines(p, rows, kinds, format_id)
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception as e:   # a bonus line: never let it break the card
         print(f"Status lines failed for {name}: {e}")
         status = []

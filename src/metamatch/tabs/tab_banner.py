@@ -11,6 +11,7 @@ import streamlit as st
 
 from metamatch import config
 from metamatch.sprites import get_item_icon, get_sprite, get_tera_icon, get_type_icon
+from metamatch.engine.calc import CalcUnavailable
 
 TYPES = ["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground",
          "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"]
@@ -76,6 +77,7 @@ STYLE = """
   background:linear-gradient(90deg, #ffffff 0%, #9cf1ff 55%, #00ffcc 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
   filter:drop-shadow(0 0 18px rgba(0,212,255,0.25)); }
 .bn-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.bn-chips.bn-acts { margin-top:8px; }
 .bn-chip { font-size:0.74rem; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid; }
 .bn-chip.ok { color:#5fd38d; background:rgba(95,211,141,0.12); border-color:rgba(95,211,141,0.28); }
 .bn-chip.no { color:#ffd866; background:rgba(255,216,102,0.10); border-color:rgba(255,216,102,0.28); }
@@ -88,8 +90,12 @@ STYLE = """
   -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2013a5%205%200%200%200%207.54.54l3-3a5%205%200%200%200-7.07-7.07l-1.72%201.71%22/%3E%3Cpath%20d%3D%22M14%2011a5%205%200%200%200-7.54-.54l-3%203a5%205%200%200%200%207.07%207.07l1.71-1.71%22/%3E%3C/svg%3E") center / contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%2013a5%205%200%200%200%207.54.54l3-3a5%205%200%200%200-7.07-7.07l-1.72%201.71%22/%3E%3Cpath%20d%3D%22M14%2011a5%205%200%200%200-7.54-.54l-3%203a5%205%200%200%200%207.07%207.07l1.71-1.71%22/%3E%3C/svg%3E") center / contain no-repeat; }
 .bn-share.done { color:#5fd38d; background:rgba(95,211,141,0.12); border-color:rgba(95,211,141,0.45); }
+.bn-pp { display:inline-flex; margin:0; }
+.bn-share.bn-copy i { -webkit-mask-image:var(--ic-copy); mask-image:var(--ic-copy); }
+.bn-share.bn-paste i { -webkit-mask-image:var(--ic-out); mask-image:var(--ic-out); }
 .bn-team { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; padding:4px 22px 16px; }
-.bn-tile { position:relative; display:grid; grid-template-columns:88px minmax(0, 1fr); gap:14px; align-items:stretch; border-radius:18px;
+.bn-tile { position:relative; display:grid; grid-template-columns:88px minmax(0, 1fr); grid-template-rows:1fr auto; gap:10px 14px;
+  align-items:stretch; border-radius:18px;
   padding:14px 14px 12px; min-width:0; outline:none;
   background:radial-gradient(circle at 12% 30%, var(--tc33), transparent 46%), linear-gradient(145deg, #1c2232, #141924);
   border:1px solid rgba(255,255,255,0.06);
@@ -140,6 +146,8 @@ STYLE = """
 .bn-moves { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:4px; margin-top:auto; padding-top:10px; }
 .bn-mv { font-size:0.72rem; color:#e6eaf2; padding:4px 8px; border-radius:8px; background:rgba(255,255,255,0.045);
   border:1px solid rgba(255,255,255,0.06); border-left:3px solid var(--mc); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+/* The moves run under both the sprite and the name, so each name has room for one line */
+.bn-tile > .bn-moves { grid-column:1 / -1; padding-top:0; margin-top:0; }
 .bn-hover { position:absolute; left:14px; right:14px; top:calc(100% + 8px); z-index:30; padding:12px 14px; border-radius:14px;
   background:linear-gradient(160deg, color-mix(in srgb, var(--tcx) 16%, #141a26), #141a26 60%);
   border:1px solid color-mix(in srgb, var(--tcx) 50%, transparent); box-shadow:0 14px 32px rgba(0,0,0,0.6);
@@ -154,6 +162,11 @@ STYLE = """
 .bn-names { display:flex; flex-wrap:wrap; gap:4px; margin:4px 0 8px; }
 .bn-names span { font-size:0.7rem; padding:2px 8px; border-radius:999px; background:rgba(95,211,141,0.12); color:#8ff0b5; border:1px solid rgba(95,211,141,0.25); }
 .bn-names.bad span { background:rgba(255,123,123,0.10); color:#ffb0b0; border-color:rgba(255,123,123,0.25); }
+.bn-sls { display:grid; gap:4px; margin:4px 0 8px; }
+.bn-sl { display:flex; align-items:center; gap:7px; font-size:0.78rem; color:#d6dbe6; line-height:1.3; }
+.bn-sl .sp-ic { font-family:'Material Symbols Rounded'; font-style:normal; font-weight:normal; font-feature-settings:'liga';
+  flex-shrink:0; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+  font-size:13px; line-height:1; color:var(--k); background:color-mix(in srgb, var(--k) 16%, transparent); }
 .bn-stats { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; padding:4px 22px 22px; }
 .bn-stat { padding:16px 18px; display:flex; gap:14px; align-items:center; min-width:0; border-radius:16px;
   background:linear-gradient(145deg, #1b2130, #141924); border:1px solid rgba(255,255,255,0.06);
@@ -268,12 +281,17 @@ def _score_ring(score):
     the most points to gain scored what they did."""
     if not score:
         return ""
-    total = score["total"]
-    if score["percentile"] is not None:
-        where = f"Higher than {score['percentile'] * 100:.0f}% of {score['sample']} ladder teams"
+    total, pct, n = score["total"], score["percentile"], score["sample"]
+    # The colour follows where the team stands among ladder teams, the same thing the line under it says, so a 75
+    # that most ladder teams beat never shows green
+    if pct is not None:
+        where = (f"Better than all {n} ladder teams" if pct >= 0.995 else
+                 f"Below all {n} ladder teams" if pct < 0.005 else
+                 f"Better than {pct * 100:.0f}% of {n} ladder teams")
+        color = _score_color(pct)
     else:
-        where = "Out of 100"
-    return (f'<div class="bn-score" tabindex="0" style="--sc:{_score_color(total / 100)}"><div class="bn-gauge" style="--p:{total:.0f}">'
+        where, color = "Out of 100", _score_color(total / 100)
+    return (f'<div class="bn-score" tabindex="0" style="--sc:{color}"><div class="bn-gauge" style="--p:{total:.0f}">'
             f'<span><b>{total:.0f}</b><small>/ 100</small></span></div>'
             f'<div><div class="bn-lbl">Team score</div><div class="bn-txt">{escape(where)}</div>'
             f'<div class="bn-hint">Hover or tap for the breakdown</div></div>{_score_pop(score)}</div>')
@@ -301,6 +319,9 @@ def _score_pop(score):
         out += (f'<div class="bn-g {cls}"><div class="bn-gh"><span class="bn-gi"></span><span class="bn-gt">{escape(title)}</span>'
                 f'<span class="bn-gp">{got:.1f}<small> / {out_of}</small></span></div>{rows}</div>')
     notes = " ".join(score["notes"])
+    if score["percentile"] is not None:
+        notes = (f"Compared with {score['sample']} recent ladder teams of every rating, each member on its usual set. "
+                 + notes).strip()
     return f'<div class="bn-pop">{out}<div class="bn-pn">{escape(notes)}</div></div>'
 
 
@@ -317,7 +338,7 @@ def _spread(p, game):
     return ", ".join(f"{v} {k}" for k, v in raw.items() if v)
 
 
-def _tile(p, facts, type_map, game):
+def _tile(p, facts, type_map, game, spread=""):
     name = p["Pokemon"]
     color = type_map.get((p.get("Type") or ["Normal"])[0], {}).get("color", "#00d4ff")
     item_icon = get_item_icon(p.get("Item"))
@@ -327,7 +348,7 @@ def _tile(p, facts, type_map, game):
     tera_icon = get_tera_icon(tera_type)
     tera = (f'<span class="bn-sep"></span><span class="bn-ico bn-tera" tabindex="0" style="--c:{type_map.get(tera_type, {}).get("color", "#777")}">'
             f'<img src="{escape(tera_icon)}" alt=""><span class="bn-tip">Tera {escape(tera_type)}</span></span>') if tera_icon else ""
-    moves = "".join(f'<span class="bn-mv" style="--mc:{type_map.get(m.get("type"), {}).get("color", "#5a6375")}">{escape(m["name"])}</span>'
+    moves = "".join(f'<span class="bn-mv" title="{escape(m["name"])}" style="--mc:{type_map.get(m.get("type"), {}).get("color", "#5a6375")}">{escape(m["name"])}</span>'
                     for m in p.get("Moves", []))
     from metamatch.engine.guide import JOB_ORDER
     jobs = [j for j in JOB_ORDER if j in p.get("Roles", [])][:2] or p.get("Roles", [])[:2]
@@ -337,6 +358,7 @@ def _tile(p, facts, type_map, game):
     set_line = " · ".join(escape(x) for x in (p.get("Item"), p.get("Nature"), _spread(p, game)) if x)
     hover = (f'<div class="bn-hover" role="tooltip"><div class="bn-hk">Set</div>'
              f'<div class="bn-hl">{set_line}<br><span style="color:#7fe6ff">{escape(" · ".join(jobs))}</span></div>'
+             + spread +
              f'<div class="bn-hk">Against the {facts["n"]} most used</div><div class="bn-hl">Beats <b>{len(facts["beats"])}</b> one on one</div>'
              + (f'<div class="bn-names">{beats}</div>' if beats else "")
              + (f'<div class="bn-hk">Loses to</div><div class="bn-names bad">{lose_html}</div>' if loses else "")
@@ -347,7 +369,7 @@ def _tile(p, facts, type_map, game):
             f'<div class="bn-body"><div class="bn-nm">{escape(name)}</div>'
             f'<div class="bn-icons">{"".join(_type_icon(t, type_map) for t in p.get("Type") or [])}{tera}</div>'
             + _ability_pill(p.get("Ability"))
-            + f'<div class="bn-moves">{moves}</div></div>{hover}</div>')
+            + f'</div><div class="bn-moves">{moves}</div>{hover}</div>')
 
 
 def _ability_pill(ability):
@@ -416,28 +438,63 @@ export default function () {
   g.on = true
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest && ev.target.closest(".bn-share")
-    if (!b) return
-    const link = b.dataset.link, label = b.querySelector("span")
+    if (!b || !b.dataset.link) return
+    const text = b.dataset.link, label = b.querySelector("span")
     const done = () => {
-      b.classList.add("done"); label.textContent = "Link copied"
-      setTimeout(() => { b.classList.remove("done"); label.textContent = "Share" }, 2000)
+      b.classList.add("done"); label.textContent = b.dataset.done || "Copied"
+      setTimeout(() => { b.classList.remove("done"); label.textContent = b.dataset.label || "Share" }, 2000)
     }
-    const copy = navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()
-    copy.then(done).catch(() => window.prompt("Copy this link", link))
+    // Where the clipboard API is blocked, copy through a hidden text box (keeps a paste's line breaks)
+    const fallback = () => {
+      const t = document.createElement("textarea")
+      t.value = text; t.style.position = "fixed"; t.style.opacity = "0"
+      document.body.appendChild(t); t.select()
+      const ok = document.execCommand && document.execCommand("copy")
+      t.remove()
+      if (ok) done(); else window.prompt("Copy this", text)
+    }
+    const copy = navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()
+    copy.then(done).catch(fallback)
   })
 }
 """
 _COPY = None
 
 
+def _svg_mask(body):
+    """A CSS url() of a 24px stroked icon, for the pills' mask images."""
+    from urllib.parse import quote
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2.4" '
+           f'stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
+    return f'url("data:image/svg+xml,{quote(svg)}")'
+
+
+_COPY_SVG = "<rect x='9' y='9' width='12' height='12' rx='2'/><path d='M5 15V5a2 2 0 0 1 2-2h10'/>"
+_OUT_SVG = ("<path d='M14 4h6v6'/><path d='M10 14 20 4'/>"
+            "<path d='M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5'/>")
+_ICONS = f"--ic-copy:{_svg_mask(_COPY_SVG)};--ic-out:{_svg_mask(_OUT_SVG)}"
+
+
 def _share_pill(format_id):
-    """The Share pill: a link that opens this team and its analysis for anyone (share.py)."""
+    """The team's action pills: Share (a link that opens this team and its analysis for anyone, share.py), Copy
+    for Showdown (the paste, ready for the teambuilder's Import from text) and PokéPaste (a new pokepast.es link)."""
     from metamatch import share
     paste = st.session_state.get("pokemon_data")
     if not paste:
         return ""
-    return (f'<button type="button" class="bn-share" data-link="{escape(share.link(paste, format_id))}">'
-            f'<i></i><span>Share</span></button>')
+    pill = lambda cls, data, label, done, tip: (
+        f'<button type="button" class="bn-share{cls}" title="{tip}" data-link="{escape(data)}" data-label="{label}" '
+        f'data-done="{done}"><i></i><span>{label}</span></button>')
+    # The browser posts the team to PokéPaste itself, as Showdown's own upload does, and opens the new link in a tab
+    paste_form = ('<form class="bn-pp" action="https://pokepast.es/create" method="post" target="_blank">'
+                  f'<input type="hidden" name="paste" value="{escape(paste)}"><input type="hidden" name="author" value="">'
+                  '<button type="submit" class="bn-share bn-paste" title="Open this team as a new PokéPaste">'
+                  '<i></i><span>PokéPaste</span></button></form>')
+    return (f'<style>.bn-chips {{ {_ICONS} }}</style>'
+            + pill("", share.link(paste, format_id), "Share", "Link copied", "Copy a link that opens this team")
+            + pill(" bn-copy", paste.strip() + "\n", "Copy for Showdown", "Copied",
+                   "Copy the team, then use Import from text in Showdown")
+            + paste_form)
 
 
 def _mount_copy():
@@ -464,14 +521,26 @@ def render(team, coverage, weakness, type_map, team_name=None):
         rows, facts = _facts(team_json, format_id, _stats_month())
         try:
             score = _score(team_json, format_id, _stats_month())
+        except CalcUnavailable:
+            raise   # a passing calc outage: fail the whole section so nothing half done is cached
         except Exception as e:   # the score is a summary: never let it break the banner
             print(f"Team score failed: {e}")
             score = None
+        from metamatch.tabs import tab_spreads
+        try:
+            spreads = tab_spreads.reads(team_json, format_id, _stats_month())
+        except CalcUnavailable:
+            raise   # a passing calc outage: fail the whole section so nothing half done is cached
+        except Exception as e:   # the spread lines are extra: never let them break the banner
+            print(f"Spread reads failed: {e}")
+            spreads = {}
     by_name = {f["name"]: dict(f, n=len(rows)) for f in facts}
     roles = {r for p in team.values() for r in p.get("Roles", [])}
     chips = "".join(f'<span class="bn-chip ok">✓ {label}</span>' for role, label in ROLE_CHIPS if role in roles)
     chips += "".join(f'<span class="bn-chip no">! No {label.lower()}</span>' for role, label in ROLE_CHIPS
                      if role in CORE and role not in roles)
+    from metamatch.tabs import reg_brief   # Champions: the live regulation's newcomer this team answers worst
+    chips += reg_brief.banner_chip(team, format_id, rows)
     label = config.format_info(format_id)["label"]
     kicker = f"{label} team" + (f" · saved as {team_name}" if team_name else "")
     from metamatch.tabs import edit_member
@@ -483,14 +552,15 @@ def render(team, coverage, weakness, type_map, team_name=None):
     editing = st.session_state.pop(EDIT, None)
     with st.container(key="bn_wrap"):
         st.html(STYLE + f'<div class="bn-top"><div><div class="bn-k">{escape(kicker)}</div>'
-                        f'<div class="bn-t">{escape(archetype(team))}</div><div class="bn-chips">{chips}{_share_pill(format_id)}</div></div>'
+                        f'<div class="bn-t">{escape(archetype(team))}</div><div class="bn-chips">{chips}</div><div class="bn-chips bn-acts">{_share_pill(format_id)}</div></div>'
                         f'{_score_ring(score)}</div>')
         _mount_copy()
         with st.container(key="bn_grid"):
             for i, p in enumerate(team.values()):
                 with st.container(key=f"bn_cell_{i}"):
                     st.html(_tile(p, by_name.get(p["Pokemon"], {"beats": [], "loses": [], "speed": p.get("Speed", 0),
-                                                                "outspeeds": 0, "n": len(rows)}), type_map, game))
+                                                                "outspeeds": 0, "n": len(rows)}), type_map, game,
+                                  tab_spreads.banner_html(spreads.get(p["Pokemon"]))))
                     st.button(":material/edit:", key=f"bn_edit_{i}", on_click=_edit, args=(p["Pokemon"],))
             if len(team) < 6:
                 st.button("Add a Pokémon", icon=":material/add:", key="bn_add", on_click=_edit, args=("",))

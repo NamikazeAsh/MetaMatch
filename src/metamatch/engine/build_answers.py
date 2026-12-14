@@ -248,7 +248,7 @@ def solve_compare(plan, dex, game):
         if any(kind == "item" and to_id(n) == to_id(held) for kind, n in options):
             said += f" Your {_user_name(member)} already holds {held}."
     for kind, name in options:
-        line = rules.text_line(kind, name)
+        line = rules.text_line(kind, name, game=game)
         if line:
             typed.append(Fact("rule", line, {"source": "Showdown"}))
     answer = options[0][1] if shares.get(options[0][1], 0) >= max(shares.values()) else options[-1][1]

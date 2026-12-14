@@ -119,8 +119,57 @@ def current_month():
         return None
 
 
-SMALL_SAMPLE = 5000   # fewer battles than this in a month: the numbers move a lot on a few players' teams
+MIN_STORY_TEAMS = 300   # teams a Pokemon needs behind it at the rating cutoff before its moves or set changes make a story
+SMALL_SAMPLE = 3000     # fewer teams than this at the cutoff: only Pokemon on 10%+ of teams clear MIN_STORY_TEAMS
 _BATTLES = re.compile(rb'"number of battles"\s*:\s*(\d+)')
+_TEAMS_CACHE = {}
+
+
+def effective_teams(format_id):
+    """
+    About how many teams this month's stats at the format's rating cutoff (1825+, 1760+) rest on, or None.
+
+    "number of battles" counts every battle in the format, at any rating. The cutoff's numbers instead weight each
+    team by how likely its player's rating is above the cutoff (a 1300 player's team counts about 0, a settled 1900
+    player's about 1), so the sample behind them is the sum of those weights. Smogon writes usage as a Pokemon's
+    weighted count over that sum / 6 (six slots a team; the usage column adds up to 6), and every team lists each
+    member's ability, so sum(Abilities) is a Pokemon's weighted count and the total over all Pokemon / 6 is the
+    weighted team count. It matches battles x 2 x the usage table's "Avg. weight/team" (rounded there to 3 places, so
+    too coarse to use). A player who plays many games counts once per game, so this is team appearances: an upper
+    bound on how many different players are behind the numbers. Cached by file version; rank only formats have no
+    weights (None).
+    """
+    if rank_only(format_id):
+        return None
+    import os
+    from metamatch.auditor import load_chaos_data
+    path = config.STATS_DIR / (config.format_info(format_id)["stats"] + ".json")
+    try:
+        key = (str(path), os.path.getmtime(path))
+    except OSError:
+        return None
+    if key not in _TEAMS_CACHE:
+        _TEAMS_CACHE[key] = weighted_teams(load_chaos_data(format_id) or {})
+    return _TEAMS_CACHE[key]
+
+
+def weighted_teams(data):
+    """The weighted team count of a chaos file's "data" block (see effective_teams), or None when it has none."""
+    total = sum(sum((entry.get("Abilities") or {}).values()) for entry in data.values())
+    return total / 6 if total > 0 else None
+
+
+def teams_label(teams):
+    """'7,800' for 7,808 weighted teams: rounded, since the count is an estimate (to 10 below 1,000)."""
+    step = 100 if teams >= 1000 else 10
+    return f"{max(int(round(teams / step)) * step, step):,}"
+
+
+def pts(delta, plus=False):
+    """A change between two percentages, in percentage points: 18.2% to 24.6% is '6.4 pts' (not 6.4%, which would
+    mean 6.4% of 18.2). Always the size of the change; the caller says which way with an arrow or a word, since a
+    minus sign would read as a dash. plus: '+6.4 pts' for a gain."""
+    return ("+" if plus and delta > 0 else "") + f"{abs(delta):.1f} pts"
 
 
 def battles(format_id):
@@ -259,11 +308,11 @@ def _headline(card, label, period="month"):
     if kind == "riser":
         if prev_rank and prev_rank - rank >= 3:
             return f"Climbs {prev_rank - rank} ranks to #{rank}"
-        return f"On {card['delta']:.1f}% more teams than last month"
+        return f"Usage up {pts(card['delta'])} since last month"
     if kind == "faller":
         if prev_rank and rank and rank - prev_rank >= 3:
             return f"Slides {rank - prev_rank} ranks to #{rank}"
-        return f"On {abs(card['delta']):.1f}% fewer teams than last month"
+        return f"Usage down {pts(card['delta'])} since last month"
     if kind == "newcomer":
         return f"Breaks into the top {NEWCOMER_TOP}" + (f", up from #{prev_rank}" if prev_rank else "")
     if kind == "fastest":
@@ -290,13 +339,27 @@ BADGES = {
 }
 
 
-def pulse(format_id, n=8, history=None, month=None, with_sets=True):
+def solid(usages, teams):
+    """True when a story about a Pokemon rests on at least MIN_STORY_TEAMS teams: `usages` are its usage % in the
+    months the story compares (None for a month it was unlisted), `teams` the format's effective_teams (None:
+    unknown, so nothing is held back). Past months use the current file's count: the ladder's size changes little
+    from one month to the next, and the stats files of earlier months aren't kept."""
+    if not teams:
+        return True
+    return max((u or 0.0) for u in usages) * teams / 100 >= MIN_STORY_TEAMS
+
+
+def pulse(format_id, n=8, history=None, month=None, with_sets=True, teams=None):
     """
     Story cards for MetaFlash, most newsworthy first. Each card is a dict with name, kind,
     badge, rank, usage, prev_rank, prev_usage, delta (usage points vs last month, None without
     history), series [(month, usage %)] for the sparkline, headline, and the standard set fields.
+    teams: the effective team count that holds back movers on too few teams (default: this month's file; 0 for none).
+    A mover counts once either month has MIN_STORY_TEAMS behind it: a jump from 230 to 1,800 teams is no fluke,
+    one from 40 to 150 can be a couple of players.
     """
     history = load_history() if history is None else history
+    teams = effective_teams(format_id) if teams is None else teams
     month = month or current_edition(format_id)
     months = _months(history, format_id, month)
     if not months:
@@ -333,12 +396,14 @@ def pulse(format_id, n=8, history=None, month=None, with_sets=True):
         deltas = {nm: now[nm][1] - prev[nm][1] for nm in now if nm in prev}
         # A Pokemon that just entered the top 30 is a newcomer, not a riser, so riser slots go to established names
         prev_top = {nm for nm, (r, _) in prev.items() if r <= NEWCOMER_TOP}
+        ok = lambda nm: solid((now[nm][1], prev.get(nm, (None, None))[1]), teams)
         newcomers = [nm for nm in ranked[:NEWCOMER_TOP] if nm not in prev_top]
-        risers = sorted((nm for nm in deltas if deltas[nm] > 0 and now[nm][1] >= RISER_FLOOR and nm not in newcomers),
-                        key=lambda nm: deltas[nm], reverse=True)
+        risers = sorted((nm for nm in deltas if deltas[nm] > 0 and now[nm][1] >= RISER_FLOOR and nm not in newcomers
+                         and ok(nm)), key=lambda nm: deltas[nm], reverse=True)
+        newcomers = [nm for nm in newcomers if ok(nm)]
         for nm in risers[:2]:
             add(nm, "riser")
-        fallers = sorted((nm for nm in deltas if deltas[nm] < 0 and prev[nm][1] >= RISER_FLOOR),
+        fallers = sorted((nm for nm in deltas if deltas[nm] < 0 and prev[nm][1] >= RISER_FLOOR and ok(nm)),
                          key=lambda nm: deltas[nm])
         for nm in fallers[:1]:
             add(nm, "faller")

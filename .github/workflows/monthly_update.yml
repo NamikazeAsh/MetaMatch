@@ -29,13 +29,30 @@ jobs:
     - name: Run Update Script
       run: python scripts/update_meta.py
 
+    - name: Set up Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Rebuild the team score table
+      # Team scores are placed against ladder teams scored on this month's threats, so the table is rebuilt
+      # whenever a new month arrives (it needs the app's dependencies and the damage calc)
+      run: |
+        if git diff --quiet -- data/stats/manifest.json; then
+          echo "No new month: team score table unchanged"
+        else
+          pip install -r requirements.txt
+          npm ci --prefix src/metamatch/engine
+          python scripts/build_team_score_table.py --teams 300
+        fi
+
     - name: Commit and Push if Changed
       run: |
         git config user.name "MetaMatch Bot"
         git config user.email "bot@metamatch.ai"
         # data/stats/ is gitignored, so force add; topPoke and speed tiers are already tracked
         git add -f data/stats/
-        git add data/json/topPoke.json data/json/meta_speeds.json data/json/meta_speeds_champions.json data/json/usage_history.json data/json/leads_history.json data/json/sets_history.json data/json/wide_usage_history.json data/json/archetypes.json data/json/ingame_curves.json
+        git add data/json/topPoke.json data/json/meta_speeds.json data/json/meta_speeds_champions.json data/json/usage_history.json data/json/leads_history.json data/json/sets_history.json data/json/wide_usage_history.json data/json/archetypes.json data/json/ingame_curves.json data/json/team_score_ladder.json
         git commit -m "Update Smogon stats [skip ci]" || exit 0
         git pull --rebase
         git push

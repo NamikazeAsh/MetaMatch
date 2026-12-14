@@ -10,10 +10,14 @@ from metamatch import config
 from metamatch.auditor import load_chaos_data
 from metamatch.engine.briefing import _reason, _verdict, exchange
 from metamatch.engine.dex import dex_for_format, to_id
-from metamatch.engine.sets import likely_set
+from metamatch.engine.sets import chaos_entry, likely_set
 
 # A Checks and Counters entry counts once it has enough encounters and usually KOs or forces the threat out
 CC_MIN_N, CC_MIN_P = 10, 0.5
+# "What if" reruns: the threat at +1 in its attacking stat, your team after Stealth Rock, the threat Tera'd
+WHAT_IFS = ("boost", "rocks", "tera")
+# A threat's second most common item is shown as its own set once this share of its sets runs it
+ALT_ITEM_MIN = 0.2
 
 
 @dataclass
@@ -139,20 +143,61 @@ def member_names(team):
     return [p.get("Pokemon") for p in team.values()]
 
 
-def threat_row(team, name, format_id, usage=None):
+def threat_row(team, name, format_id, usage=None, what_ifs=(), field=None):
     """One row of the board: every member against `name`'s most common set. None without usage data or the calc."""
-    return row_for_set(team, likely_set(name, format_id), format_id, usage)
+    return row_for_set(team, likely_set(name, format_id), format_id, usage, field=field, what_ifs=what_ifs)
 
 
-def row_for_set(team, opp_set, format_id, usage=None, field=None):
-    """A board row for any opponent set shaped like sets.likely_set (a pasted set works too)."""
+def attack_stat(opp_set, dex):
+    """'atk' or 'spa': the stat a boosting move would raise, by the categories of the set's attacks (usage weighted),
+    the higher base stat on a tie."""
+    weight = {"Physical": 0.0, "Special": 0.0}
+    for move, share in opp_set.get("moves") or []:
+        cat = (dex.move(move) or {}).get("category")
+        if cat in weight:
+            weight[cat] += share or 0.0
+    if weight["Physical"] == weight["Special"]:
+        base = (dex.species(opp_set["name"]) or {}).get("baseStats", {})
+        return "atk" if base.get("atk", 0) >= base.get("spa", 0) else "spa"
+    return "atk" if weight["Physical"] > weight["Special"] else "spa"
+
+
+def tera_allowed(format_id):
+    return bool(config.format_info(format_id).get("tera"))
+
+
+def with_what_ifs(opp_set, what_ifs, format_id, dex):
+    """The opponent set with the threat side what ifs applied: +1 in its attacking stat, Tera'd to its most common
+    Tera type (formats with Tera only)."""
+    s = dict(opp_set)
+    if "boost" in what_ifs:
+        s["boosts"] = {**(s.get("boosts") or {}), attack_stat(s, dex): 1}
+    if "tera" in what_ifs and tera_allowed(format_id) and s.get("tera"):
+        s["teraType"] = s["tera"][0]
+    return s
+
+
+def rocks_chip(p):
+    """Calc options for a member that switched in on Stealth Rock ({'hpPercent': 75.0} for a Rock weak one), or None
+    when it takes nothing (Heavy-Duty Boots, Magic Guard)."""
+    from metamatch.engine.hazards import member_hazards
+    chip = member_hazards(p)["rocks"]
+    return {"hpPercent": round(100 - chip, 2)} if chip > 0 else None
+
+
+def row_for_set(team, opp_set, format_id, usage=None, field=None, what_ifs=()):
+    """A board row for any opponent set shaped like sets.likely_set (a pasted set works too). `what_ifs`: any of
+    WHAT_IFS."""
     dex = dex_for_format(format_id)
     if not opp_set or not dex:
         return None
     game = config.format_game(format_id)
     row = ThreatRow(opp_set["name"], round((usage if usage is not None else opp_set.get("usage", 0)) * 100, 1))
+    if what_ifs:
+        opp_set = with_what_ifs(opp_set, what_ifs, format_id, dex)
     for p in team.values():
-        x = exchange(p, opp_set, game, dex, field=field)
+        extra = rocks_chip(p) if "rocks" in what_ifs else None
+        x = exchange(p, opp_set, game, dex, field=field, mine_extra=extra)
         if x is None:
             continue
         row.cells[p["Pokemon"]] = Cell(_verdict(x), _reason(x), x)
@@ -162,12 +207,12 @@ def row_for_set(team, opp_set, format_id, usage=None, field=None):
     return row
 
 
-def threat_board(team, n=12, format_id=None):
+def threat_board(team, n=12, format_id=None, what_ifs=()):
     """Rows for the format's top `n` threats (team members excluded), most used first."""
     format_id = format_id or config.team_format(team)
     rows = []
     for name, usage in top_threats(format_id, exclude=member_names(team) + [p.get("Forme") for p in team.values()], n=n):
-        row = threat_row(team, name, format_id, usage)
+        row = threat_row(team, name, format_id, usage, what_ifs=what_ifs)
         if row:
             rows.append(row)
     return rows
@@ -180,3 +225,37 @@ def coverage(rows):
     answered = [r for r in rows if r.answers]
     total_usage = sum(r.usage for r in rows) or 1
     return len(answered), len(rows), sum(r.usage for r in answered) / total_usage
+
+
+def alternate_item(name, format_id, min_share=ALT_ITEM_MIN):
+    """(item, share of sets) for a threat's second most common item when at least `min_share` of its sets hold it,
+    else None. Ladder shares only: it lists a common set, it says nothing about one opponent."""
+    _, entry = chaos_entry(name, format_id)
+    if not entry:
+        return None
+    total = sum((entry.get("Abilities") or {}).values()) or 1
+    items = sorted(((k, v / total) for k, v in (entry.get("Items") or {}).items() if k and k != "nothing"),
+                   key=lambda kv: -kv[1])
+    if len(items) < 2 or items[1][1] < min_share:
+        return None
+    dex = dex_for_format(format_id)
+    return (dex.item_name(items[1][0]) if dex else None) or items[1][0], min(items[1][1], 1.0)
+
+
+def item_flips(team, format_id, base, n=12):
+    """{threat: {'item', 'share', 'cells': {member: verdict}}} for the cells of the first `n` threats whose verdict
+    changes when the threat holds its second most common item (alternate_item). `base` is {threat: {member: verdict}}
+    from the default board; one extra row per threat at most."""
+    out = {}
+    for name in list(base)[:n]:
+        alt = alternate_item(name, format_id)
+        if not alt:
+            continue
+        s = likely_set(name, format_id, known={"item": alt[0]})
+        row = row_for_set(team, s, format_id) if s else None
+        if not row:
+            continue
+        cells = {m: c.verdict for m, c in row.cells.items() if m in base[name] and c.verdict != base[name][m]}
+        if cells:
+            out[name] = {"item": alt[0], "share": alt[1], "cells": cells}
+    return out

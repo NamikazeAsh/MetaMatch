@@ -1,19 +1,13 @@
 """
-Engine facts for strategy answers. A 3B model can't reliably reason over a damage table, so the
-engine also draws the conclusions: which team members win a one on one against a named opponent
-or a top meta threat, which lose, and which members are the team's likely win conditions.
-Oak gets this so his advice is built on computed verdicts instead of the model's memory.
+One on one exchanges between a team member and an opposing set, from the damage calc: the best hits each way, the
+hits to KO (Sturdy, Sash and Disguise aware), the finishing priority and who wins. The chat solvers, Threat Board,
+Team Completer and build answers all read them from here, along with the team's shared weaknesses.
 """
 import math
-from dataclasses import dataclass, field
 
-from metamatch import config
-from metamatch.engine.dex import dex_for_format
-from metamatch.engine import mechanics
-from metamatch.engine.sets import calc_spec, likely_set
+from metamatch.engine import calc, mechanics
+from metamatch.engine.sets import calc_spec
 from metamatch.engine.solvers import user_spec
-from metamatch.logic_engine import best_hits
-from metamatch.suggestions import compute_threats
 from metamatch.type_chart import TYPE_CHART
 
 
@@ -37,6 +31,53 @@ def team_weaknesses(team):
     return lines
 
 
+def best_hits(user_pokemon, opp_set, game, dex, n=2, field=None, mine_extra=None):
+    """
+    (dealt, taken): the user's and the opponent's n strongest damaging moves as (move, calc result)
+    pairs, strongest first. None when the calc is unavailable. `field`: calc field such as {"weather": "Rain"}.
+    `mine_extra`: calc options laid over the member's spec, such as {"hpPercent": 87.5} after Stealth Rock.
+    """
+    mine = {**user_spec(user_pokemon, game), **(mine_extra or {})}
+    opp_spec = calc_spec(opp_set)
+    user_moves = [m['name'] for m in user_pokemon.get('Moves', []) if m.get('category') not in (None, 'Status')]
+    opp_moves = [m for m, _ in opp_set['moves'] if (dex.move(m) or {}).get('category') not in (None, 'Status')]
+
+    extra = {"field": field} if field else {}
+    requests = ([{"game": game, "attacker": mine, "defender": opp_spec, "move": m, **extra} for m in user_moves]
+                + [{"game": game, "attacker": opp_spec, "defender": mine, "move": m, **extra} for m in opp_moves])
+    results = calc.calculate_many(requests)
+    if not any(results):
+        return None
+
+    def best(pairs, defender_name):
+        pairs = list(pairs)
+        hits = [(m, r) for m, r in pairs if r and r['range'][1] > 0]
+        # The calc can't run moves that take half the target's HP (Ruination, Super Fang, Nature's Madness): add them
+        # as chip worth half of full HP, using the defender's HP from any other result in the same direction
+        stats = next((r for _, r in pairs if r and r.get("defender_stats")), None)
+        for m, r in pairs:
+            if m in HALF_HP_MOVES and stats and not (r and r['range'][1] > 0) and _half_hp_lands(m, defender_name, dex):
+                hp = stats["defender_stats"]["hp"]
+                hits.append((m, {"range": [hp // 2, hp // 2], "percent": [50.0, 50.0], "ko": "",
+                                 "desc": f"{m} takes half of the target's current HP", "half_hp": True,
+                                 "defender_stats": stats["defender_stats"], "attacker_speed": stats.get("attacker_speed")}))
+        return sorted(hits, key=lambda x: x[1]['percent'][1], reverse=True)[:n]
+
+    return (best(zip(user_moves, results[:len(user_moves)]), opp_spec["name"]),
+            best(zip(opp_moves, results[len(user_moves):]), mine["name"]))
+
+
+HALF_HP_MOVES = {"Ruination", "Super Fang", "Nature's Madness"}
+
+
+def _half_hp_lands(move, defender_name, dex):
+    """Super Fang is a Normal move, so Ghosts are immune; Ruination and Nature's Madness hit everything."""
+    if move != "Super Fang":
+        return True
+    species = dex.species(defender_name) if dex else None
+    return "Ghost" not in (species or {}).get("types", [])
+
+
 def _hits_to_ko(result):
     """Hits needed at the lowest roll, or None when the move does no damage."""
     lo = result["percent"][0] if result else 0
@@ -48,8 +89,8 @@ def _kill_priority(pairs, k, attacker, defender, dex):
     if not pairs or k is None:
         return 0, None
     best = pairs[0][1]
-    hp = best["defender_stats"]["hp"]
-    effect = mechanics.survival_effect(best, attacker, defender, pairs[0][0])
+    hp = best.get("defender_cur_hp") or best["defender_stats"]["hp"]
+    effect = mechanics.survival_effect(best, attacker, defender, pairs[0][0], full_hp=hp >= best["defender_stats"]["hp"])
     before = mechanics._total(best, k - 1, effect)[0] if k > 1 else 0
     top = (0, None)
     for move, r in pairs:
@@ -74,7 +115,7 @@ def _race(pairs, attacker, defender, game, roll=0, field=None):
     move, best = plain
     n = mechanics.hits_to_ko(best, attacker, defender, move, game=game, roll=roll, field=field)
     if any(r.get("half_hp") for _, r in pairs) and best["range"][roll] > 0:
-        hp = best["defender_stats"]["hp"]
+        hp = best.get("defender_cur_hp") or best["defender_stats"]["hp"]
         combo = 1 + math.ceil((hp - hp // 2) / best["range"][roll])
         n = min(n, combo) if n else combo
     return n
@@ -85,17 +126,17 @@ def _plain(pairs):
     return next(((m, r) for m, r in pairs or [] if not r.get("half_hp")), None)
 
 
-def exchange(p, opp_set, game, dex, field=None):
+def exchange(p, opp_set, game, dex, field=None, mine_extra=None):
     """
     One on one numbers for a team member vs an opponent set: speed share (Choice Scarf mixed in at its
     usage share), best hit each way, hits to KO each way (Sturdy, Sash and Disguise aware) and the
     priority each side can finish with. None when the calc is unavailable.
     """
-    hits = best_hits(p, opp_set, game, dex, n=4, field=field)
+    hits = best_hits(p, opp_set, game, dex, n=4, field=field, mine_extra=mine_extra)
     if hits is None:
         return None
     dealt, taken = hits
-    mine, theirs = user_spec(p, game), calc_spec(opp_set)
+    mine, theirs = {**user_spec(p, game), **(mine_extra or {})}, calc_spec(opp_set)
     speeds = opp_set.get("speeds") or []
     # A weather Speed ability (Swift Swim in rain, Chlorophyll in sun...) doubles the opponent's Speed under its weather
     if field and WEATHER_SPEED.get((opp_set.get("ability") or "", (field or {}).get("weather"))):
@@ -167,159 +208,3 @@ def _reason(x):
     dealt = f"{_hit(x['dealt'])} ({_hko(x['to_ko'])})" if x["dealt"] else "no damaging move"
     taken = f"takes {_hit(x['taken'])} ({_hko(x['to_be_koed'])})" if x["taken"] else "takes no damage"
     return f"{speed}; {dealt}; {taken}"
-
-
-@dataclass
-class Matchup:
-    """One on one verdicts for the whole team vs one opponent's likely set."""
-    opponent: str
-    wins: list = field(default_factory=list)     # exchange dicts, strongest answer first
-    losses: list = field(default_factory=list)   # exchange dicts, worst loss first
-
-    def fact_lines(self, max_losses=6):
-        lines = [f"Best answers to {self.opponent}: "
-                 + ("; ".join(f"{x['name']} ({_reason(x)})" for x in self.wins) or "none one on one")]
-        if self.losses:
-            lines.append(f"Loses to {self.opponent}: "
-                         + "; ".join(f"{x['name']} ({_reason(x)})" for x in self.losses[:max_losses]))
-        return lines
-
-    def summary(self, max_losses=3):
-        """'answer Corviknight, Garchomp; loses: Dragapult (OHKO'd by Sucker Punch), Venusaur'"""
-        answers = ", ".join(x["name"] for x in self.wins) or "no one on one answer"
-        losers = [x["name"] + (f" (OHKO'd by {x['taken'][0]})" if x["to_be_koed"] == 1 else "")
-                  for x in self.losses[:max_losses]]
-        return f"answers: {answers}" + (f"; loses: {', '.join(losers)}" if losers else "")
-
-
-def matchup_verdicts(team, opponent, format_id):
-    """Matchup for `opponent`'s likely set, or None without usage data or the calc."""
-    opp_set = likely_set(opponent, format_id)
-    dex = dex_for_format(format_id)
-    if not opp_set or not dex:
-        return None
-    game = config.format_game(format_id)
-    rows = [x for x in (exchange(p, opp_set, game, dex) for p in team.values()) if x]
-    if not rows:
-        return None
-    wins = [x for x in rows if _verdict(x) == "win"]
-    losses = [x for x in rows if _verdict(x) == "lose"]
-    # Strongest answers first: fewest hits to KO it, then most hits it needs; worst losses first
-    wins.sort(key=lambda x: (x["to_ko"] or 99, -(x["to_be_koed"] or 99)))
-    losses.sort(key=lambda x: (x["to_be_koed"] or 99, -(x["to_ko"] or 99)))
-    return Matchup(opp_set["name"], wins, losses)
-
-
-def win_conditions(team):
-    """Setup sweepers and weather abusers backed by a setter on the same team."""
-    roles = {p["Pokemon"]: set(p.get("Roles", [])) for p in team.values()}
-    has_setter = any("Weather Setter" in r for r in roles.values())
-    return [name for name, r in roles.items()
-            if "Setup Sweeper" in r or ("Weather Abuser" in r and has_setter)]
-
-
-def _engine_facts(team, format_id, per_engine=3):
-    """Plain lines about each team engine for the coach's facts block; [] without the calc or a core."""
-    from metamatch.engine import synergy
-    try:
-        engines = synergy.team_engines(team, format_id)
-    except Exception:
-        return []
-    lines = []
-    for e in engines[:3]:
-        lines.append(synergy.describe(e))
-        detail = [f"{u.name}: {pt}" for u in e.users if u.major for pt in u.points[:2]][:per_engine]
-        detail += e.drawbacks[:2]
-        if e.partners:
-            detail.append(f"Ladder players pair it with {', '.join(e.partners)}")
-        lines += [f"  {d}" for d in detail]
-    return lines
-
-
-@dataclass
-class Briefing:
-    facts: str = ""                                  # ENGINE FACTS block for the LLM prompt
-    summary: str = ""                                # markdown verdicts shown to the user
-    matchups: list = field(default_factory=list)     # Matchup per named opponent or top threat
-    typed: list = field(default_factory=list)        # the same facts as packet facts (engine/packet.py)
-
-
-def strategy_briefing(team, opponents=(), n_threats=3):
-    """Engine facts and a short user facing summary for a strategy question about `team`."""
-    if not team:
-        return Briefing()
-    format_id = config.team_format(team)
-    sections, bullets, matchups = [], [], []
-
-    for opponent in list(opponents)[:2]:
-        m = matchup_verdicts(team, opponent, format_id)
-        if m:
-            matchups.append(m)
-            sections.append(f"Vs {m.opponent} (its most common set, one on one):\n"
-                            + "\n".join(f"- {l}" for l in m.fact_lines()))
-            bullets.append(f"**Vs {m.opponent}** {m.summary()}")
-
-    wincons = win_conditions(team)
-    if wincons:
-        sections.append("Likely win conditions (setup sweepers and weather abusers): " + ", ".join(wincons) + ".")
-        bullets.append(f"**Likely win conditions:** {', '.join(wincons)}")
-
-    # The cores the team is built around (sun, rain, Trick Room...), measured with the calc
-    engine_lines = _engine_facts(team, format_id)
-    if engine_lines:
-        sections.append("Team engines:\n" + "\n".join(f"  - {l.strip()}" if l.startswith("  ") else f"- {l}" for l in engine_lines))
-        bullets.append("**Team engines:** " + "; ".join(l for l in engine_lines if not l.startswith("  ")))
-
-    # Threat verdicts only when no opponent was named, to keep the prompt short
-    if not opponents:
-        for t in compute_threats(team, format_id, top_n=n_threats):
-            m = matchup_verdicts(team, t["pokemon"], format_id)
-            head = f"Top meta threat {t['pokemon']}: {t['explanation']}"
-            if m:
-                matchups.append(m)
-                head += "\n" + "\n".join(f"- {l}" for l in m.fact_lines(max_losses=3))
-                bullets.append(f"**Threat {m.opponent}** {m.summary()}")
-            sections.append(head)
-
-    weak = team_weaknesses(team)
-    if weak:
-        sections.append("Shared weaknesses:\n" + "\n".join(f"- {w}" for w in weak))
-        bullets.append("**Shared weaknesses:** " + ", ".join(w.split(":")[0] for w in weak))
-
-    if not sections:
-        return Briefing()
-    facts = ("### ENGINE FACTS (computed by MetaMatch; trust these over your own memory)\n"
-             + "\n\n".join(sections) + "\n")
-    summary = "**Engine check** (most common sets, one on one)\n" + "\n".join(f"* {b}" for b in bullets)
-    return Briefing(facts, summary, matchups, _typed(matchups, wincons, engine_lines, weak))
-
-
-def _typed(matchups, wincons, engine_lines, weak):
-    """The briefing as packet facts: one claim each, owner words on every Pokemon."""
-    from metamatch.engine.facts import exchange_facts
-    from metamatch.engine.packet import Fact, cap, join, mon, plainify
-    out = []
-    for m in matchups:
-        if m.wins:
-            out.append(Fact("matchup", f"{cap(join(mon(x['name'], True) for x in m.wins))} "
-                                       f"{'beats' if len(m.wins) == 1 else 'beat'} {mon(m.opponent, False)} one on one.",
-                            {"opponent": m.opponent, "answers": [x["name"] for x in m.wins]}))
-            hit = [f for f in exchange_facts(m.wins[0], m.wins[0]["name"], m.opponent) if f.kind == "damage"]
-            out += hit[:1]
-        else:
-            out.append(Fact("matchup", f"Nobody on your team beats {mon(m.opponent, False)} one on one.",
-                            {"opponent": m.opponent, "answers": []}))
-        ohko = [x["name"] for x in m.losses if x.get("to_be_koed") == 1]
-        if ohko:
-            out.append(Fact("matchup", f"{cap(mon(m.opponent, False))} knocks out {join(mon(n, True) for n in ohko)} "
-                                       "in one hit.", {"opponent": m.opponent, "ohko": ohko}))
-    if wincons:
-        out.append(Fact("role", f"{cap(join(mon(n, True) for n in wincons))} "
-                                f"{'is a likely win condition' if len(wincons) == 1 else 'are likely win conditions'}: "
-                                "they set up or use the team's weather.", {"wincons": wincons}))
-    for line in engine_lines:
-        if not line.startswith("  "):
-            out.append(Fact("engine", plainify(line.strip()), {}))
-    for w in weak:
-        out.append(Fact("type", plainify(w), {}))
-    return out

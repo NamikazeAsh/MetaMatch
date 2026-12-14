@@ -15,6 +15,8 @@ secondaryBackgroundColor = "#1a2030"
 
 [client]
 toolbarMode = "minimal"
+# Visitors see only the error type, never a traceback with server paths. The full trace still goes to the log
+showErrorDetails = "type"
 
 [server]
 enableStaticServing = true

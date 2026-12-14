@@ -10,7 +10,8 @@ const {getFinalSpeed, getQPBoostedStat} = require('@smogon/calc/dist/mechanics/u
 
 // Champions falls back to Gen 9 for what the newest regulation added (champions_additions.js). The calc's
 // Champions mechanics (0.12.0) skip Choice Band, Choice Specs, Assault Vest, Transistor and more, so Champions
-// calcs run on Gen 9 mechanics over the Champions data (see champions_additions.asGen9)
+// calcs run on Gen 9 mechanics over the Champions data (see champions_additions.asGen9), with the game's own rule
+// changes patched in (Toxic Boost 2x, Special Order; see champions_additions.calculate)
 const additions = require('./champions_additions');
 const SV = calc.Generations.get(9);
 const CHAMPIONS = additions.extend(calc.Generations.get(0), SV);
@@ -59,7 +60,7 @@ function run(req) {
   const defender = makePokemon(gen, req.defender);
   const move = new calc.Move(gen, req.move, req.moveOptions || {});
   const field = new calc.Field(req.field || {});
-  const result = calc.calculate(gen, attacker, defender, move, field);
+  const result = (gen.champions ? additions.calculate : calc.calculate)(gen, attacker, defender, move, field);
   const [lo, hi] = result.range();
   const hp = defender.maxHP();
   let ko = '', desc = '';

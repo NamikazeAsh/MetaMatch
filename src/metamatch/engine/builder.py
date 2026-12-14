@@ -12,8 +12,19 @@ LADDER = "Most common on the ladder"
 
 
 def paste_species(name):
-    """The name a paste uses: a Mega forme ('Charizard-Mega-Y') is written as its base species holding the stone."""
-    return name.split("-Mega")[0] if is_mega(name) else name
+    """The name a paste uses: a Mega forme ('Charizard-Mega-Y') is written as its base species holding the stone.
+    A forme with no species of its own is written as the species it comes from: Tatsugiri-Curly-Mega is a plain
+    Tatsugiri holding Tatsugirinite, since Curly is Tatsugiri's default forme."""
+    if not is_mega(name):
+        return name
+    base = name.split("-Mega")[0]
+    from metamatch.engine.dex import get_dex
+    dex = get_dex("champions") or get_dex("sv")
+    if dex and not dex.species(base):
+        forme = dex.species(name) or {}
+        if forme.get("baseSpecies") and dex.species(forme["baseSpecies"]):
+            return forme["baseSpecies"]
+    return base
 
 
 def _first(x):

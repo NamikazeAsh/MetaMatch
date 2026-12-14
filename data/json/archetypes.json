@@ -1,7 +1,7 @@
 {
  "gen9ou": {
   "month": "2026-11",
-  "source": "gen9ou-1500",
+  "source": "gen9ou",
   "rain": {
    "weather": "Rain",
    "setters": [
@@ -169,6 +169,613 @@
      "Gliscor",
      11.26,
      1.45
+    ]
+   ]
+  }
+ },
+ "gen9uu": {
+  "month": "2026-11",
+  "source": "gen9uu",
+  "rain": {
+   "weather": "Rain",
+   "setters": [
+    [
+     "Politoed",
+     2.87
+    ]
+   ],
+   "partners": [
+    [
+     "Barraskewda",
+     0.666,
+     29.4
+    ],
+    [
+     "Basculegion-F",
+     0.376,
+     8.6
+    ],
+    [
+     "Tinkaton",
+     0.266,
+     2.6
+    ],
+    [
+     "Iron Jugulis",
+     0.254,
+     6.6
+    ],
+    [
+     "Medicham",
+     0.2,
+     31.7
+    ],
+    [
+     "Toxicroak",
+     0.141,
+     29.0
+    ]
+   ]
+  },
+  "sun": {
+   "weather": "Sun",
+   "setters": [
+    [
+     "Ninetales",
+     2.28
+    ],
+    [
+     "Torkoal",
+     1.78
+    ]
+   ],
+   "partners": [
+    [
+     "Slither Wing",
+     0.644,
+     6.5
+    ],
+    [
+     "Venusaur",
+     0.632,
+     24.2
+    ],
+    [
+     "Arcanine-Hisui",
+     0.475,
+     3.8
+    ],
+    [
+     "Lilligant-Hisui",
+     0.251,
+     12.9
+    ],
+    [
+     "Sandy Shocks",
+     0.148,
+     2.4
+    ]
+   ]
+  },
+  "sand": {
+   "weather": "Sand",
+   "setters": [
+    [
+     "Tyranitar",
+     11.75
+    ],
+    [
+     "Hippowdon",
+     6.04
+    ]
+   ],
+   "partners": []
+  },
+  "stall": {
+   "walls": [
+    [
+     "Blissey",
+     4.69,
+     2.65
+    ],
+    [
+     "Clodsire",
+     13.78,
+     1.9
+    ],
+    [
+     "Quagsire",
+     0.81,
+     1.81
+    ],
+    [
+     "Gastrodon",
+     3.55,
+     1.7
+    ],
+    [
+     "Slowbro",
+     1.25,
+     1.67
+    ],
+    [
+     "Toxapex",
+     5.98,
+     1.67
+    ],
+    [
+     "Hippowdon",
+     6.04,
+     1.62
+    ],
+    [
+     "Skeledirge",
+     12.45,
+     1.58
+    ]
+   ]
+  }
+ },
+ "gen9natdex": {
+  "month": "2026-11",
+  "source": "gen9natdex",
+  "rain": {
+   "weather": "Rain",
+   "setters": [
+    [
+     "Pelipper",
+     4.76
+    ]
+   ],
+   "partners": [
+    [
+     "Swampert-Mega",
+     0.724,
+     18.3
+    ],
+    [
+     "Archaludon",
+     0.402,
+     15.9
+    ],
+    [
+     "Ferrothorn",
+     0.321,
+     3.1
+    ],
+    [
+     "Zapdos",
+     0.249,
+     2.1
+    ],
+    [
+     "Barraskewda",
+     0.223,
+     19.1
+    ],
+    [
+     "Kingdra",
+     0.162,
+     18.1
+    ]
+   ]
+  },
+  "sun": {
+   "weather": "Sun",
+   "setters": [
+    [
+     "Charizard-Mega-Y",
+     6.79
+    ],
+    [
+     "Torkoal",
+     2.19
+    ],
+    [
+     "Ninetales",
+     0.95
+    ]
+   ],
+   "partners": [
+    [
+     "Great Tusk",
+     0.452,
+     2.9
+    ],
+    [
+     "Raging Bolt",
+     0.338,
+     3.1
+    ],
+    [
+     "Venusaur",
+     0.221,
+     12.1
+    ],
+    [
+     "Hatterene",
+     0.219,
+     2.5
+    ]
+   ]
+  },
+  "sand": {
+   "weather": "Sand",
+   "setters": [
+    [
+     "Tyranitar-Mega",
+     4.7
+    ],
+    [
+     "Tyranitar",
+     4.13
+    ],
+    [
+     "Hippowdon",
+     1.55
+    ]
+   ],
+   "partners": [
+    [
+     "Excadrill",
+     0.296,
+     8.2
+    ],
+    [
+     "Skarmory",
+     0.115,
+     5.3
+    ],
+    [
+     "Nidoking",
+     0.095,
+     6.4
+    ]
+   ]
+  },
+  "stall": {
+   "walls": [
+    [
+     "Dondozo",
+     1.89,
+     2.4
+    ],
+    [
+     "Sableye-Mega",
+     2.64,
+     1.99
+    ],
+    [
+     "Blissey",
+     2.64,
+     1.94
+    ],
+    [
+     "Chansey",
+     1.69,
+     1.82
+    ],
+    [
+     "Clodsire",
+     4.66,
+     1.79
+    ],
+    [
+     "Toxapex",
+     5.17,
+     1.35
+    ],
+    [
+     "Skarmory",
+     2.18,
+     1.25
+    ],
+    [
+     "Latias-Mega",
+     0.81,
+     1.2
+    ]
+   ]
+  }
+ },
+ "gen9championsou": {
+  "month": "2026-11",
+  "source": "gen9championsou",
+  "rain": {
+   "weather": "Rain",
+   "setters": [
+    [
+     "Pelipper",
+     6.69
+    ],
+    [
+     "Politoed",
+     0.53
+    ]
+   ],
+   "partners": [
+    [
+     "Archaludon",
+     0.627,
+     8.1
+    ],
+    [
+     "Golisopod-Mega",
+     0.407,
+     3.0
+    ],
+    [
+     "Basculegion",
+     0.371,
+     10.4
+    ],
+    [
+     "Quaquaval",
+     0.272,
+     3.6
+    ],
+    [
+     "Swampert-Mega",
+     0.227,
+     14.2
+    ],
+    [
+     "Dragonite-Mega",
+     0.084,
+     3.7
+    ]
+   ]
+  },
+  "sun": {
+   "weather": "Sun",
+   "setters": [
+    [
+     "Charizard-Mega-Y",
+     2.97
+    ],
+    [
+     "Torkoal",
+     1.42
+    ],
+    [
+     "Ninetales",
+     0.63
+    ]
+   ],
+   "partners": [
+    [
+     "Venusaur",
+     0.328,
+     18.8
+    ],
+    [
+     "Hatterene",
+     0.267,
+     2.1
+    ]
+   ]
+  },
+  "sand": {
+   "weather": "Sand",
+   "setters": [
+    [
+     "Hippowdon",
+     3.94
+    ],
+    [
+     "Tyranitar",
+     2.7
+    ],
+    [
+     "Tyranitar-Mega",
+     0.49
+    ]
+   ],
+   "partners": [
+    [
+     "Houndstone",
+     0.092,
+     11.2
+    ],
+    [
+     "Dragalge-Mega",
+     0.088,
+     4.1
+    ],
+    [
+     "Skarmory",
+     0.081,
+     4.4
+    ]
+   ]
+  },
+  "stall": {
+   "walls": [
+    [
+     "Sableye-Mega",
+     0.94,
+     2.98
+    ],
+    [
+     "Talonflame",
+     0.83,
+     2.48
+    ],
+    [
+     "Umbreon",
+     1.48,
+     1.88
+    ],
+    [
+     "Venusaur-Mega",
+     0.93,
+     1.6
+    ],
+    [
+     "Toxapex",
+     7.22,
+     1.53
+    ],
+    [
+     "Hippowdon",
+     3.94,
+     1.47
+    ],
+    [
+     "Garganacl",
+     0.5,
+     1.27
+    ],
+    [
+     "Snorlax",
+     0.62,
+     1.15
+    ]
+   ]
+  }
+ },
+ "championsranked": {
+  "month": "2026-11",
+  "source": "championsranked",
+  "rain": {
+   "weather": "Rain",
+   "setters": [
+    [
+     "Pelipper",
+     5.01
+    ],
+    [
+     "Politoed",
+     1.75
+    ]
+   ],
+   "partners": [
+    [
+     "Archaludon",
+     0.487,
+     3.0
+    ],
+    [
+     "Swampert-Mega",
+     0.473,
+     13.3
+    ],
+    [
+     "Golisopod-Mega",
+     0.366,
+     2.2
+    ],
+    [
+     "Venusaur",
+     0.223,
+     10.2
+    ],
+    [
+     "Greninja",
+     0.217,
+     6.2
+    ],
+    [
+     "Emboar-Mega",
+     0.207,
+     12.4
+    ]
+   ]
+  },
+  "sun": {
+   "weather": "Sun",
+   "setters": [
+    [
+     "Charizard-Mega-Y",
+     11.14
+    ],
+    [
+     "Torkoal",
+     2.07
+    ]
+   ],
+   "partners": [
+    [
+     "Venusaur",
+     0.145,
+     6.6
+    ],
+    [
+     "Greninja",
+     0.138,
+     3.9
+    ],
+    [
+     "Hatterene",
+     0.11,
+     2.2
+    ],
+    [
+     "Emboar-Mega",
+     0.105,
+     6.3
+    ]
+   ]
+  },
+  "sand": {
+   "weather": "Sand",
+   "setters": [
+    [
+     "Hippowdon",
+     19.09
+    ],
+    [
+     "Tyranitar-Mega",
+     3.99
+    ],
+    [
+     "Tyranitar",
+     3.8
+    ]
+   ],
+   "partners": []
+  },
+  "stall": {
+   "walls": [
+    [
+     "Slowbro",
+     0.61,
+     1.38
+    ],
+    [
+     "Slowbro-Mega",
+     0.43,
+     1.1
+    ],
+    [
+     "Venusaur-Mega",
+     3.21,
+     0.98
+    ],
+    [
+     "Toxapex",
+     4.29,
+     0.95
+    ],
+    [
+     "Bellibolt",
+     1.64,
+     0.9
+    ],
+    [
+     "Skeledirge",
+     4.63,
+     0.78
+    ],
+    [
+     "Vaporeon",
+     0.78,
+     0.73
+    ],
+    [
+     "Umbreon",
+     5.95,
+     0.7
     ]
    ]
   }

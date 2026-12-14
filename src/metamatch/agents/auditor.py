@@ -1,19 +1,14 @@
 """
 Brock, the building agent: sets, items, moves, Tera, spreads and teammates, answered from ladder usage.
 
-The model gets a short list of labelled facts and nothing else: whose Pokemon each line is about, the member's own set,
-what ladder players run with percentages, and Team Completer picks marked as not on the team. In the 2026 11 14
-ablations this took Brock from 1 of 15 correct drafts to 14 of 15; the old prompt (usage tables for all six members,
-rule text, a retrieved passage, "guide the trainer on what's effective in the meta") invited him to name Pokemon, moves
-and items nobody had given him. Every Pokemon, move, item and ability he names, and every number, must appear in the
-facts; one retry, then the facts are shown on their own.
+The facts are short labelled lines: the member's own set, what ladder players run with percentages, and Team Completer
+picks marked as not on the team. They become a numbered packet; Brock picks the ones that answer the question and adds
+an opener (agents/voice.py), and the facts are shown word for word, so he never states a number himself.
 """
 import re
 
-from .client import chat, ollama_available
-from .grounded import FACTS_MARK, FREE_NUMBERS, _numbers
+from .grounded import FACTS_MARK
 from metamatch import auditor, config
-from metamatch.engine import rules
 from metamatch.engine.dex import dex_for_format
 from metamatch.engine.names import find_pokemon
 from metamatch.engine.sets import chaos_entry, spread_label
@@ -23,15 +18,6 @@ TEAMMATE_RE = re.compile(r"\b(?:teammates?|partners?|add|addition|slot|wallbreak
                          r"replace\w*|swap\w*|instead of|fill|missing|need|recommend\w* (?:a|an|another|some)\b|"
                          r"suggest\w* (?:a|an|another|some)\b|who (?:should|could|can) i)", re.I)
 REPLACE_RE = re.compile(r"\b(?:replace\w*|swap\w*|instead of|drop|cut)\b", re.I)
-SYSTEM = ("You are Brock, a calm, friendly Pokemon breeder who knows what ladder players really run.\n"
-          "Answer in 2 to 4 sentences of plain prose, no lists.\n"
-          "Use only the facts you are given. Percentages are the share of ladder sets that use that option.\n"
-          "Suggest only options that appear in the facts. Never add a move, item, ability, type, number, stat or Pokemon "
-          "the facts do not state. If the facts do not settle the question, say what they do show.")
-OFFLINE = "_Brock is offline (Ollama isn't running), so here is the ladder data on its own._"
-# The shared web version has no model to start, so visitors get a plain line instead of setup advice
-SHARED = "_Brock's own advice is in the version you run on your computer. Here is the ladder data._"
-UNCHECKED = "_Brock's answer didn't pass the fact check this time, so here is the ladder data on its own._"
 
 
 def _pct(x):
@@ -158,86 +144,11 @@ def facts_for(query, team, plan=None):
     return facts
 
 
-def verify(text, facts):
-    """Why Brock's answer can't be shown, or None. Every number, Pokemon, move, item and ability must be in the facts."""
-    known = " ".join(facts)
-    unknown = _numbers(text) - _numbers(known) - FREE_NUMBERS
-    if unknown:
-        return f"numbers not in the facts: {', '.join(sorted(unknown))}"
-    low = known.lower()
-    invented = [n for n in find_pokemon(text) if n.lower() not in low]
-    if invented:
-        return f"Pokemon that are not in the facts: {', '.join(invented)}"
-    named = [name for kind, name in rules.find_named(text) if kind in ("move", "item", "ability") and name.lower() not in low]
-    if named:
-        return f"moves, items or abilities that are not in the facts: {', '.join(named)}"
-    return share_clash(text, facts) or comparison_clash(text, facts)
-
-
-# Numbers bound to options. The bag of numbers check above let "50% run Choice Specs, the same share as Heavy-Duty
-# Boots" through (Boots is 24%): every number was somewhere in the facts, just not next to the option it was given to.
-SHARE = re.compile(r"([A-Z][\w'\- ]*?[a-z0-9]) (\d+(?:\.\d+)?)%")
-PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
-MORE = re.compile(r"\b(?:more|higher|ahead of|over|greater|bigger|beats|above|outnumbers)\b", re.I)
-LESS = re.compile(r"\b(?:less|fewer|lower|behind|below|smaller|trails|rarer)\b", re.I)
-SAME = re.compile(r"\b(?:same|equal\w*|identical|matches|as (?:many|common|popular|often) as|just as)\b", re.I)
-
-
-def _shares(facts):
-    """{option lowercased: {shares}} from fact lines like 'items: Choice Specs 50%, Heavy-Duty Boots 24%'."""
-    out = {}
-    for line in facts:
-        for name, pct in SHARE.findall(line.split(":", 1)[-1]):
-            out.setdefault(name.strip().lower(), set()).add(float(pct))
-    return out
-
-
-def share_clash(text, facts):
-    """A percentage given to the wrong option: in a sentence naming options from the facts, every percentage must be
-    the share of one of them."""
-    table = _shares(facts)
-    for sentence in re.split(r"(?<=[.!?])\s+", text):
-        low = sentence.lower()
-        named = {name: shares for name, shares in table.items() if name in low}
-        if not named:
-            continue
-        for pct in PCT.findall(sentence):
-            if not any(abs(float(pct) - v) < 0.6 for shares in named.values() for v in shares):
-                return f"{pct}% given to {', '.join(named)}, which the facts give other shares"
-    return None
-
-
-def comparison_clash(text, facts):
-    """Two options ranked against each other the wrong way round, or unequal shares called the same."""
-    table = {name: next(iter(v)) for name, v in _shares(facts).items() if len(v) == 1}
-    for sentence in re.split(r"(?<=[.!?])\s+", text):
-        low = sentence.lower()
-        found = sorted((low.find(name), name) for name in table if low.find(name) >= 0)
-        if len(found) < 2:
-            continue
-        (pa, a), (pb, b) = found[0], found[1]
-        between = sentence[pa:pb + len(b)]
-        if SAME.search(sentence) and abs(table[a] - table[b]) >= 2:
-            return f"a claim that {a} and {b} are equally common ({table[a]:g}% and {table[b]:g}%)"
-        if MORE.search(between) and table[a] < table[b]:
-            return f"a claim that {a} is more common than {b} ({table[a]:g}% vs {table[b]:g}%)"
-        if LESS.search(between) and table[a] > table[b]:
-            return f"a claim that {a} is less common than {b} ({table[a]:g}% vs {table[b]:g}%)"
-    return None
-
-
 class AuditorAgent:
-    def __init__(self, model_name=None):
-        self.model = model_name
-
     def run(self, query: str, team_context: dict, plan=None, state=None, meta=None):
         """Yields the answer for a building question the engine has no single answer for: Brock's labelled ladder
         facts become a numbered packet, Brock picks the ones that answer it and adds an opener, and the facts are shown
-        word for word. METAMATCH_VOICE=legacy keeps the old checked free text until the final measurement."""
-        from .grounded import voice_mode
-        if voice_mode() == "legacy":
-            yield from self._legacy_run(query, team_context, plan)
-            return
+        word for word."""
         from metamatch.engine.packet import Fact, Packet
         from .voice import pick
         lines = facts_for(query, team_context, plan)[1:]   # the first line only told the model whose team it is
@@ -256,26 +167,3 @@ class AuditorAgent:
         shown = "\n".join(f"* {packet.fact(i).text}" for i in ids if packet.fact(i))
         from .suggest import marker, suggestions
         yield f"*{opener}*\n\n{shown}" + marker(suggestions(query, plan, team_context)) + FACTS_MARK + block
-
-    def _legacy_run(self, query: str, team_context: dict, plan=None):
-        """The pre restructure path: Brock's checked free text (kept switchable until the final measurement)."""
-        facts = facts_for(query, team_context, plan)
-        block = "\n".join(f"* {f}" for f in facts)
-        if not ollama_available():
-            yield (OFFLINE if config.LOCAL_MODE else SHARED) + "\n\n" + block
-            return
-        user = "Facts:\n" + "\n".join(f"- {f}" for f in facts) + f"\n\nQuestion: {query}"
-        feedback = None
-        for _ in range(2):
-            system = SYSTEM + (f"\nYour previous answer was rejected because it had {feedback}. Fix that." if feedback else "")
-            try:
-                text = chat([{"role": "system", "content": system}, {"role": "user", "content": user}],
-                            temperature=0.2, max_tokens=250, model=self.model)
-            except Exception as e:
-                print(f"Brock failed: {e}")
-                break
-            feedback = verify(text, facts)
-            if feedback is None:
-                yield text + FACTS_MARK + block
-                return
-        yield UNCHECKED + "\n\n" + block

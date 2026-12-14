@@ -33,7 +33,7 @@ class TestMetaPulse(unittest.TestCase):
         self.assertEqual(len({c["name"] for c in cards}), len(cards))  # no duplicates
         b = next(c for c in cards if c["name"] == "B")
         self.assertEqual((b["rank"], b["prev_rank"], b["delta"]), (2, 4, 12.0))
-        self.assertEqual(b["headline"], "On 12.0% more teams than last month")  # only 2 ranks, so the share reads better
+        self.assertEqual(b["headline"], "Usage up 12.0 pts since last month")  # only 2 ranks, so the share reads better
         self.assertEqual(next(c for c in cards if c["name"] == "A")["headline"], "Holds onto the #1 spot")
 
     def test_single_month_has_no_deltas(self):
@@ -78,6 +78,52 @@ class TestMagazine(unittest.TestCase):
     def test_ordinals(self):
         self.assertEqual([mp._ordinal(n) for n in (3, 7, 11, 12, 13, 21, 22, 23, 101, 111)],
                          ["third", "7th", "11th", "12th", "13th", "21st", "22nd", "23rd", "101st", "111th"])
+
+    def test_weighted_teams_is_a_sixth_of_all_ability_weight(self):
+        # Two weighted teams of six: every member lists its ability, so the weights add up to 12
+        data = {"A": {"Abilities": {"x": 1.5, "y": 0.5}}, "B": {"Abilities": {"z": 2.0}}, "C": {"Abilities": {"w": 8.0}}}
+        self.assertEqual(mp.weighted_teams(data), 2.0)
+        self.assertIsNone(mp.weighted_teams({}))
+        self.assertIsNone(mp.weighted_teams({"A": {"Abilities": {}}}))
+
+    def test_effective_teams_is_far_below_the_battle_count(self):
+        teams, n = mp.effective_teams("gen9ou"), mp.battles("gen9ou")
+        if teams is None or n is None:
+            self.skipTest("no stats file on disk")
+        # The cutoff weights out most of the ladder: well under the two teams every battle has
+        self.assertGreater(teams, 0)
+        self.assertLess(teams, n)
+        self.assertIsNone(mp.effective_teams("championsranked"))
+
+    def test_teams_label_rounds(self):
+        self.assertEqual(mp.teams_label(7808.4), "7,800")
+        self.assertEqual(mp.teams_label(19333), "19,300")
+        self.assertEqual(mp.teams_label(286), "290")
+        self.assertEqual(mp.teams_label(3), "10")
+
+    def test_percentage_changes_read_as_points(self):
+        self.assertEqual(mp.pts(24.621 - 18.205), "6.4 pts")
+        self.assertEqual(mp.pts(-4.64), "4.6 pts")
+        self.assertEqual(mp.pts(10.2, plus=True), "+10.2 pts")
+        self.assertEqual(mp.pts(-10.2, plus=True), "10.2 pts")
+        card = {"rank": 5, "prev_rank": 6, "kind": "faller", "delta": -4.64}
+        self.assertEqual(mp._headline({**card, "rank": 6, "prev_rank": 5}, "OU"), "Usage down 4.6 pts since last month")
+        self.assertNotIn("%", mp._headline({**card, "kind": "riser", "delta": 6.4}, "OU"))
+
+    def test_movers_on_few_teams_are_held_back(self):
+        # With 2,500 teams in all, E goes from 25 to 225 teams: too few for a story. B (250 to 550) and D (375 to 100)
+        # had 300 in one of the two months, so their moves stand
+        cards = mp.pulse("gen9ou", n=6, history=_history(), month="2026-10", with_sets=False, teams=2500)
+        kinds = {c["name"]: c["kind"] for c in cards}
+        self.assertEqual((kinds["B"], kinds["D"]), ("riser", "faller"))
+        self.assertNotEqual(kinds.get("E"), "newcomer")
+        # Held back with 1,000 teams: B tops out at 220
+        kinds = {c["name"]: c["kind"] for c in mp.pulse("gen9ou", n=6, history=_history(), month="2026-10",
+                                                          with_sets=False, teams=1000)}
+        self.assertNotEqual(kinds.get("B"), "riser")
+        self.assertTrue(mp.solid((31.0, 30.0), 1000))
+        self.assertFalse(mp.solid((22.0, None), 1000))
+        self.assertTrue(mp.solid((1.0,), None))   # unknown sample: nothing held back
 
     def test_battle_count_from_the_stats_file_head(self):
         n = mp.battles("gen9ou")

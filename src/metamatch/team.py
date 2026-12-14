@@ -1,3 +1,4 @@
+import re
 import json
 from .utils import fetch_pokemon_data, calculate_speed, fetch_move_data, sp_to_ev, parse_header
 from .type_chart import TYPE_CHART
@@ -21,6 +22,12 @@ ABILITY_SCALES = {
     'fluffy': {'fire': 2.0},
 }
 
+# One "252 Atk" piece of an EVs or IVs line. Tolerates stray symbols ("252+ Atk", "252 Atk+") and extra spaces,
+# so a hand edited paste never crashes the page
+EV_PART = re.compile(r'\s*(\d+)\D*?\s+([A-Za-z]+)')
+STAT_ALIASES = {'hp': 'HP', 'atk': 'Atk', 'def': 'Def', 'spa': 'SpA', 'spd': 'SpD', 'spe': 'Spe'}
+
+
 def get_move_metadata(move_name):
     return fetch_move_data(move_name)
 
@@ -42,7 +49,8 @@ def readTeam(teamRaw, format_id=config.DEFAULT_FORMAT):
     team = {}
     game = config.format_game(format_id)
     dex = dex_for_format(format_id)
-    teamRaw = teamRaw.replace('\r\n', '\n').strip().split('\n\n')
+    # Blocks are split on blank lines (whitespace only lines count)
+    teamRaw = [b for b in re.split(r'\n[ \t]*\n', teamRaw.replace('\r\n', '\n').strip()) if b.strip()]
     
     types = ["normal", "fire", "water", "electric", "grass", "ice","fighting", "poison", "ground", "flying", "psychic", "bug","rock", "ghost", "dragon", "dark", "steel", "fairy"]
     team_weakness = {t: {"weak": 0, "resist": 0, "immune": 0, "pokemon": []} for t in types}
@@ -85,12 +93,10 @@ def readTeam(teamRaw, format_id=config.DEFAULT_FORMAT):
             elif line.startswith('Tera Type:'):
                 poke_data['Tera Type'] = line.split('Tera Type:')[1].strip()
             elif line.startswith('EVs:'):
-                evs = line.split('EVs:')[1].strip().split('/')
-                for ev in evs:
-                    parts = ev.strip().split(' ')
-                    if len(parts) >= 2:
-                        val = int(parts[0])
-                        stat = parts[1]
+                for ev in line.split('EVs:')[1].split('/'):
+                    m = EV_PART.match(ev)
+                    if m:
+                        val, stat = min(int(m.group(1)), 255), STAT_ALIASES.get(m.group(2).lower(), m.group(2))
                         if game == "champions":
                             # Champions exports keep the 'EVs:' label but the values are stat points
                             poke_data['SP'][stat] = val
@@ -98,10 +104,10 @@ def readTeam(teamRaw, format_id=config.DEFAULT_FORMAT):
                         else:
                             poke_data['EVs'][stat] = val
             elif line.startswith('IVs:') and game != "champions":
-                for iv in line.split('IVs:')[1].strip().split('/'):
-                    parts = iv.strip().split(' ')
-                    if len(parts) >= 2 and parts[0].isdigit():
-                        poke_data['IVs'][parts[1]] = int(parts[0])
+                for iv in line.split('IVs:')[1].split('/'):
+                    m = EV_PART.match(iv)
+                    if m:
+                        poke_data['IVs'][STAT_ALIASES.get(m.group(2).lower(), m.group(2))] = min(int(m.group(1)), 31)
             elif line.endswith('Nature'):
                 poke_data['Nature'] = line.replace('Nature', '').strip()
             elif line.startswith('-'):

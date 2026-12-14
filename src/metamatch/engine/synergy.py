@@ -15,6 +15,7 @@ from metamatch import config
 from metamatch.engine import calc, mechanics
 from metamatch.engine.constraints import SETUP_MOVES
 from metamatch.engine.dex import dex_for_format
+from metamatch.engine.calc import CalcUnavailable
 
 N_THREATS = 12
 N_SPEED = 25
@@ -672,6 +673,8 @@ def field_speeds(team, format_id=None):
         return []
     try:
         engines = team_engines(team, format_id)
+    except CalcUnavailable:
+        raise   # a passing calc outage: fail the whole section so nothing half done is cached
     except Exception as e:
         print(f"Field speed failed: {e}")
         return []

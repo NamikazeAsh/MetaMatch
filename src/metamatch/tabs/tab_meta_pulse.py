@@ -71,7 +71,10 @@ CSS = """
 .mp-row-name { font-size:0.84rem; color:#e6eaf2; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .mp-bar { height:4px; border-radius:4px; margin-top:4px; background:var(--tc); box-shadow:0 0 8px -2px var(--tc); opacity:0.85; }
 .mp-row-usage { font-size:0.8rem; color:#fff; font-weight:700; text-align:right; }
-.mp-row-item { display:inline-block; max-width:9.5em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+/* The ranked ladder shows the usual item where usage would go, so that column gets room for the longest names */
+.mp-row.rk { grid-template-columns:22px 30px minmax(0, 1fr) 30px 32px; }
+.mp-row-icon { width:24px; height:24px; object-fit:contain; display:block; margin-left:auto; image-rendering:pixelated; }
+.mp-row-item { display:inline-block; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   font-size:0.74rem; font-weight:600; color:#aab3c5; vertical-align:middle; }
 /* The ranked ladder's featured story: its usual stat point spread as six bars */
 .mp-sp { padding:4px 2px; }
@@ -439,8 +442,9 @@ def _points(series, w, h, pad_x, pad_top, pad_bottom, zero_based=False):
 
 
 def _sparkline(series, color, w=92, h=28, what="usage"):
-    """Small trend line for a story card; months without data are skipped."""
-    coords = _points(series, w, h, 2, 3, 3, zero_based=True)
+    """Small trend line for a story card; months without data are skipped. Ranks come in negated (higher is
+    better), so they scale between their own lowest and highest: a zero baseline would put every point off the box."""
+    coords = _points(series, w, h, 2, 3, 3, zero_based=what != "rank")
     if not coords:
         return ""
     line = " ".join(f"{x:.1f},{y:.1f}" for x, y, _ in coords)
@@ -528,9 +532,9 @@ def _delta(card):
         cls, arrow = ("mp-up", "▲") if d > 0 else ("mp-down", "▼")
         return f'<div class="mp-delta {cls}">{arrow} {abs(d)}</div>'
     if abs(d) < 0.05:
-        return '<div class="mp-delta mp-flat">±0.0</div>'
+        return '<div class="mp-delta mp-flat">±0.0 pts</div>'
     cls, arrow = ("mp-up", "▲") if d > 0 else ("mp-down", "▼")
-    return f'<div class="mp-delta {cls}">{arrow} {abs(d):.1f}</div>'
+    return f'<div class="mp-delta {cls}" title="Usage change since last month">{arrow} {meta_pulse.pts(d)}</div>'
 
 
 def _set_bits(card):
@@ -598,8 +602,8 @@ def _feature(card, type_map, label_fmt="", format_id=None):
         if abs(card["delta"]) < 0.05:
             pills.append('<span class="mp-pill"><b>Same</b>usage as last month</span>')
         else:
-            more = "more" if card["delta"] > 0 else "fewer"
-            pills.append(f'<span class="mp-pill"><b>{abs(card["delta"]):.1f}%</b>{more} teams than last month</span>')
+            way = "Up" if card["delta"] > 0 else "Down"
+            pills.append(f'<span class="mp-pill"><b>{way} {meta_pulse.pts(card["delta"])}</b>since last month</span>')
     if card.get("speed"):
         pills.append(f'<span class="mp-pill"><b>{card["speed"]}</b>Speed</span>')
     if card.get("lead"):
@@ -646,14 +650,14 @@ def _board(rows, type_map, label=""):
         elif r["prev_rank"] < r["rank"]:
             move = f'<span class="mp-down">▼{r["rank"] - r["prev_rank"]}</span>'
         else:
-            move = '<span class="mp-flat">–</span>'
+            move = '<span class="mp-flat">·</span>'
         items.append(
-            f'<div class="mp-row" style="{_vars(color)}"><span class="mp-row-rank">{r["rank"]}</span>'
+            f'<div class="mp-row{" rk" if by_rank else ""}" style="{_vars(color)}"><span class="mp-row-rank">{r["rank"]}</span>'
             f'{_partner(r.get("info") or r["name"], type_map, label)}'
             f'<div style="min-width:0"><div class="mp-row-name">{escape(r["name"])}</div>'
             f'<div class="mp-bar" style="width:{_bar(r, top, len(rows), by_rank):.0f}%"></div></div>'
             f'<span class="mp-row-usage">{_board_value(r, by_rank)}</span><span class="mp-row-move">{move}</span></div>')
-    title = (f'Top {len(rows)} on the ranked ladder<span>rank change vs last week</span>' if by_rank else
+    title = (f'Top {len(rows)} this week<span>rank change vs last week</span>' if by_rank else
              f'Top {len(rows)} by usage<span>rank change vs last month</span>')
     return (f'<div class="mp-panel mp-list"><div class="mp-board-title">{title}</div>'
             f'<div>{"".join(items)}</div></div>')
@@ -671,7 +675,13 @@ def _board_value(r, by_rank):
     if not by_rank:
         return f'{r["usage"]:.1f}%'
     item = (r.get("info") or {}).get("item")
-    return f'<span class="mp-row-item">{escape(item)}</span>' if item else ""
+    if not item:
+        return ""
+    from metamatch.sprites import get_item_icon
+    icon = get_item_icon(item)
+    # The icon with its name on hover, like the team cards; the name itself where no icon exists
+    return (f'<img class="mp-row-icon" src="{escape(icon)}" alt="{escape(item)}" title="{escape(item)}">' if icon
+            else f'<span class="mp-row-item" title="{escape(item)}">{escape(item)}</span>')
 
 
 def _card(card, type_map, label_fmt=""):
@@ -781,8 +791,8 @@ def _favorites_panel(rows, types, type_map, rating, info=None, label=""):
         f'<div style="min-width:0"><div class="mp-row-name">{escape(r["name"])}</div><div class="mp-fav-bars">'
         f'<div class="mp-fav-bar mp-fav-top"><span style="width:{max(r["top"] / scale * 100, 3) * 0.7:.0f}%"></span>{r["top"]:.1f}%</div>'
         f'<div class="mp-fav-bar mp-fav-wide"><span style="width:{max(r["wide"] / scale * 100, 3) * 0.7:.0f}%"></span>{r["wide"]:.1f}%</div>'
-        f'</div></div><span class="mp-gap" title="On {r["gap"]:.1f}% more top player teams than across the ladder">'
-        f'+{r["gap"]:.1f}%</span></div>'
+        f'</div></div><span class="mp-gap" title="Usage {meta_pulse.pts(r["gap"])} higher among top players than across the ladder">'
+        f'{meta_pulse.pts(r["gap"], plus=True)}</span></div>'
         for r in rows)
     legend = (f'<span class="mp-legend"><span title="Rated {rating}+"><i style="background:#00d4ff"></i>Top players</span>'
               f'<span title="Rated 1500+"><i style="background:rgba(170,180,200,0.5)"></i>Everyone</span></span>')
@@ -798,7 +808,7 @@ def _trend_card(t, types, type_map):
     option = f"Tera {t['option']}" if t["category"] == "tera" else t["option"]
     share = f"&lt;{max(t['share'], 1):.0f}%" if t.get("gone") else f"{t['share']:.0f}%"
     up = t["delta"] > 0
-    delta = f'<span class="mp-delta {"mp-up" if up else "mp-down"}">{"▲" if up else "▼"} {abs(t["delta"]):.0f}</span>'
+    delta = f'<span class="mp-delta {"mp-up" if up else "mp-down"}">{"▲" if up else "▼"} {abs(t["delta"]):.0f} pts</span>'
     spark = _sparkline([(m, v) for m, v in t["series"]], color, w=84, h=26, what="share of sets")
     return (f'<div class="mp-trend" style="{_vars(color)}"><div class="mp-trend-top">'
             f'<div class="mp-sprite" style="{_sprite_bg(t["name"])}"></div><div style="min-width:0">'
@@ -819,7 +829,7 @@ def _core_card(c, types, type_map):
             f'<div class="mp-sprite" style="{_sprite_bg(b)};filter:drop-shadow(0 0 8px {cb}88)"></div></div>'
             f'</div><div class="mp-core-names"><div>{escape(a)}</div><div><span>+</span>{escape(b)}</div></div>'
             f'<div class="mp-core-stat"><b>{c["share"]:.1f}%</b><small>of teams</small>'
-            f'<span class="mp-delta mp-up">▲ {c["delta"]:.1f}</span></div>'
+            f'<span class="mp-delta mp-up">▲ {meta_pulse.pts(c["delta"])}</span></div>'
             f'<div class="mp-trend-foot"><span class="mp-trend-text">{escape(since)}</span>{spark}</div></div>')
 
 
@@ -1131,14 +1141,26 @@ def _teams_section(format_id, month, team_page=None):
         teams = [t for t in storage.recent_teams(6) if t.get("format") == format_id][:3]
     if not teams:
         return
+    from metamatch import since_visit
+    from metamatch.tabs import tab_since_visit
+    # The Since your last visit cards at the top of Home already show these teams against this edition
+    if tab_since_visit.covers(t["id"] for t in teams):
+        return
     st.html(_sec("Run the gauntlet", "Can your teams handle this month's top 12?"))
     key = f"mf_teams_{format_id}_{month}"
-    if not st.session_state.get(key):
+    # Teams those cards already ran this edition show straight away, without the button
+    done = [since_visit.ready(t["raw_text"], format_id, month) for t in teams]
+    if not st.session_state.get(key) and not all(done):
         st.button("Check my teams against this month", icon=":material/shield:", key=f"btn_{key}",
                   on_click=lambda: st.session_state.update({key: True}))
         return
-    with st.spinner("Running each team against this month's top threats..."):
-        reports = [_team_report(t["raw_text"], format_id, month) for t in teams]
+    if all(done):
+        reports = done
+    else:
+        with st.spinner("Running each team against this month's top threats..."):
+            reports = [_team_report(t["raw_text"], format_id, month) for t in teams]
+    # Each run is the baseline the next edition's Since your last visit card compares with
+    tab_since_visit.remember(teams, reports, [month] * len(teams))
     if team_page is None:
         st.html(f'<div class="mp-teams">{"".join(_team_card(t, r) for t, r in zip(teams, reports))}</div>')
         return
@@ -1178,8 +1200,9 @@ def render(format_id, type_map, team_page=None):
     cards, rows = _section(format_id, month)
     if not cards:
         return
-    # How many battles the month rests on (known for the month the stats files are from); a small one is flagged
-    count = meta_pulse.battles(format_id) if month == meta_pulse.current_month() and not by_rank else None
+    # How many teams the rating cutoff's numbers rest on (known for the month the stats files are from); a small
+    # sample is flagged. Not the format's battle count: that includes every rating, the cutoff weights most of it out
+    count = meta_pulse.effective_teams(format_id) if month == meta_pulse.current_month() and not by_rank else None
     # The month itself is in the picker beside them, so the chips don't repeat it
     chips = ['<span class="mp-chip"><span class="mp-live"></span><b>Live</b></span>'] if month == latest else []
     if by_rank:
@@ -1189,10 +1212,11 @@ def render(format_id, type_map, team_page=None):
         chips.append(f'<span class="mp-chip" title="Stats from players rated {rating} and up on the Showdown ladder">'
                      f'<b>{rating}+</b> Elo</span>')
     if count:
-        chips.append(f'<span class="mp-chip"><b>{count:,}</b> battles</span>')
+        chips.append(f'<span class="mp-chip" title="About {meta_pulse.teams_label(count)} teams from players rated {rating} '
+                     f'and up this month">about <b>{meta_pulse.teams_label(count)}</b> teams</span>')
         if count < meta_pulse.SMALL_SAMPLE:
-            chips.append('<span class="mp-chip mp-chip-warn" title="Few battles, so a handful of players can swing these '
-                         'numbers">Small sample</span>')
+            chips.append('<span class="mp-chip mp-chip-warn" title="Few teams at this rating, so a handful of players can '
+                         'swing these numbers">Small sample</span>')
     # The format MetaFlash is showing sits beside its title as a badge, so it's clear the Home picker drives it
     shown = ("Gen 9 " if config.format_game(format_id) == "sv" else "") + fmt["label"]
     style = ('<style>.mp-titlerow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}'
@@ -1229,7 +1253,9 @@ def render(format_id, type_map, team_page=None):
                   '<span>Unofficial, not affiliated with The Pokémon Company</span></span></div>')
     trio_html = (_trios_section(format_id, type_map) + _brings_section(format_id, type_map)
                  if by_rank and month == latest else "")
-    st.html(CSS + mag + grid + trio_html
+    from metamatch.tabs import reg_brief   # Champions: what the live regulation added and who climbed since
+    reg_html = reg_brief.section(format_id, month, type_map) if by_rank and month == latest else ""
+    st.html(CSS + mag + grid + reg_html + trio_html
             + _trend_sections(_trends(format_id, month), format_id, month, type_map, _extras(format_id, month)) + credit)
     from metamatch import storage
     if storage.enabled() and month == latest:

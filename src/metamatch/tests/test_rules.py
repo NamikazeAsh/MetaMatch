@@ -5,7 +5,6 @@ import unittest
 from pathlib import Path
 
 from metamatch.agents import claims
-from metamatch.agents.grounded import verify_voice
 from metamatch.engine.planner import plan_query
 from metamatch.engine.solvers import Verdict, solve
 from metamatch.team import readTeam
@@ -77,27 +76,6 @@ class TestVoiceChecks(unittest.TestCase):
         no = Verdict("rules", "no", "No. Sharpness does not affect Knock Off, because Knock Off is not a slicing move.")
         self.assertIsNotNone(claims.yes_no_clash("Sharpness boosts Knock Off nicely.", no))
         self.assertIsNone(claims.yes_no_clash("Sharpness won't help Knock Off, since it isn't a slicing move.", no))
-
-    def test_voice_must_say_the_result_and_add_nobody(self):
-        self.assertIsNotNone(verify_voice("Venusaur, Dragapult and Alomomola resist Water, like Toxapex does.", self.water, self.team))
-        self.assertIsNotNone(verify_voice("Venusaur and Dragapult resist Water.", self.water, self.team))
-        self.assertIsNone(verify_voice("Venusaur, Dragapult and Alomomola resist Water, so lean on Alomomola.", self.water, self.team))
-
-
-class TestVoiceTrim(unittest.TestCase):
-    """Real voiced answers from the probes: the claim in the later sentence was wrong each time."""
-    def test_later_sentences_only_stay_when_they_claim_nothing(self):
-        from metamatch.agents.grounded import _trim_voice
-        self.assertEqual(_trim_voice("Garganacl and Gholdengo are weak to Ground. Garganacl is weak to Ground because "
-                                     "it's a dual Ice/Ground type."), "Garganacl and Gholdengo are weak to Ground.")
-        self.assertEqual(_trim_voice("Multiscale halves the damage taken from attacks if your Dragonite is at full HP. "
-                                     "It's a pretty straightforward mechanic, really."),
-                         "Multiscale halves the damage taken from attacks if your Dragonite is at full HP. "
-                         "It's a pretty straightforward mechanic, really.")
-        self.assertEqual(_trim_voice("Yes. Mold Breaker ignores Levitate. So Ground moves hit for 100 damage."),
-                         "Yes. Mold Breaker ignores Levitate.")
-        self.assertEqual(_trim_voice("Corviknight is immune to Ground attacks. I think the battle engine's already "
-                                     "figured out the details."), "Corviknight is immune to Ground attacks.")
 
 
 class TestExampleGaps(unittest.TestCase):
