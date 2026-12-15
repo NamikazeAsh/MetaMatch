@@ -1,6 +1,6 @@
 {
  "championsranked": {
-  "2026-10-21": [
+  "2026-10-27": [
    [
     "Garchomp",
     1
@@ -22,11 +22,11 @@
     5
    ],
    [
-    "Lucario",
+    "Charizard",
     6
    ],
    [
-    "Charizard",
+    "Lucario",
     7
    ],
    [
@@ -42,11 +42,11 @@
     10
    ],
    [
-    "Dragonite",
+    "Corviknight",
     11
    ],
    [
-    "Corviknight",
+    "Dragonite",
     12
    ],
    [
@@ -54,11 +54,11 @@
     13
    ],
    [
-    "Salamence",
+    "Metagross",
     14
    ],
    [
-    "Metagross",
+    "Salamence",
     15
    ],
    [
@@ -66,11 +66,11 @@
     16
    ],
    [
-    "Glimmora",
+    "Meowscarada",
     17
    ],
    [
-    "Meowscarada",
+    "Glimmora",
     18
    ],
    [
@@ -94,27 +94,27 @@
     23
    ],
    [
-    "Umbreon",
+    "Sneasler",
     24
    ],
    [
-    "Sneasler",
+    "Umbreon",
     25
    ],
    [
-    "Greninja",
+    "Rotom-Heat",
     26
    ],
    [
-    "Rotom-Heat",
+    "Greninja",
     27
    ],
    [
-    "Aegislash",
+    "Rotom-Wash",
     28
    ],
    [
-    "Blastoise",
+    "Hydreigon",
     29
    ],
    [
@@ -122,23 +122,23 @@
     30
    ],
    [
-    "Toxapex",
+    "Aegislash",
     31
    ],
    [
-    "Rotom-Wash",
+    "Toxapex",
     32
    ],
    [
-    "Floette-Eternal",
+    "Swampert",
     33
    ],
    [
-    "Swampert",
+    "Blastoise",
     34
    ],
    [
-    "Hydreigon",
+    "Floette-Eternal",
     35
    ],
    [
@@ -146,11 +146,11 @@
     36
    ],
    [
-    "Pawmot",
+    "Scizor",
     37
    ],
    [
-    "Scizor",
+    "Pawmot",
     38
    ],
    [
@@ -158,11 +158,11 @@
     39
    ],
    [
-    "Samurott-Hisui",
+    "Blaziken",
     40
    ],
    [
-    "Blaziken",
+    "Samurott-Hisui",
     41
    ],
    [
@@ -170,11 +170,11 @@
     42
    ],
    [
-    "Tyranitar",
+    "Empoleon",
     43
    ],
    [
-    "Empoleon",
+    "Tyranitar",
     44
    ],
    [
@@ -182,11 +182,11 @@
     45
    ],
    [
-    "Delphox",
+    "Staraptor",
     46
    ],
    [
-    "Staraptor",
+    "Delphox",
     47
    ],
    [
@@ -202,11 +202,11 @@
     50
    ],
    [
-    "Mawile",
+    "Venusaur",
     51
    ],
    [
-    "Venusaur",
+    "Grimmsnarl",
     52
    ],
    [
@@ -218,51 +218,51 @@
     54
    ],
    [
-    "Grimmsnarl",
+    "Mawile",
     55
    ],
    [
-    "Vanilluxe",
+    "Milotic",
     56
    ],
    [
-    "Milotic",
+    "Vanilluxe",
     57
    ],
    [
-    "Banette",
+    "Starmie",
     58
    ],
    [
-    "Absol",
+    "Ceruledge",
     59
    ],
    [
-    "Meganium",
+    "Banette",
     60
    ],
    [
-    "Ceruledge",
+    "Meganium",
     61
    ],
    [
-    "Ditto",
+    "Dragapult",
     62
    ],
    [
-    "Starmie",
+    "Ditto",
     63
    ],
    [
-    "Dragapult",
+    "Absol",
     64
    ],
    [
-    "Espathra",
+    "Scovillain",
     65
    ],
    [
-    "Mamoswine",
+    "Espathra",
     66
    ],
    [
@@ -270,27 +270,27 @@
     67
    ],
    [
-    "Gardevoir",
+    "Excadrill",
     68
    ],
    [
-    "Snorlax",
+    "Mamoswine",
     69
    ],
    [
-    "Skarmory",
+    "Snorlax",
     70
    ],
    [
-    "Scovillain",
+    "Gardevoir",
     71
    ],
    [
-    "Excadrill",
+    "Slowking-Galar",
     72
    ],
    [
-    "Kangaskhan",
+    "Skarmory",
     73
    ],
    [
@@ -298,7 +298,7 @@
     74
    ],
    [
-    "Slowking-Galar",
+    "Kangaskhan",
     75
    ],
    [
@@ -318,51 +318,51 @@
     79
    ],
    [
-    "Gallade",
+    "Annihilape",
     80
    ],
    [
-    "Froslass",
+    "Sableye",
     81
    ],
    [
-    "Annihilape",
+    "Gallade",
     82
    ],
    [
-    "Sableye",
+    "Froslass",
     83
    ],
    [
-    "Whimsicott",
+    "Arcanine-Hisui",
     84
    ],
    [
-    "Arcanine-Hisui",
+    "Whimsicott",
     85
    ],
    [
-    "Scolipede",
+    "Polteageist",
     86
    ],
    [
-    "Dragalge",
+    "Scolipede",
     87
    ],
    [
-    "Azumarill",
+    "Dragalge",
     88
    ],
    [
-    "Arboliva",
+    "Tinkaton",
     89
    ],
    [
-    "Polteageist",
+    "Azumarill",
     90
    ],
    [
-    "Tinkaton",
+    "Arboliva",
     91
    ],
    [
@@ -378,27 +378,27 @@
     94
    ],
    [
-    "Reuniclus",
+    "Maushold-Four",
     95
    ],
    [
-    "Slurpuff",
+    "Overqwil",
     96
    ],
    [
-    "Sceptile",
+    "Serperior",
     97
    ],
    [
-    "Aggron",
+    "Slowbro-Galar",
     98
    ],
    [
-    "Serperior",
+    "Sceptile",
     99
    ],
    [
-    "Toxtricity",
+    "Aggron",
     100
    ],
    [
@@ -406,31 +406,31 @@
     101
    ],
    [
-    "Orthworm",
+    "Chandelure",
     102
    ],
    [
-    "Maushold-Four",
+    "Heracross",
     103
    ],
    [
-    "Overqwil",
+    "Orthworm",
     104
    ],
    [
-    "Slowbro-Galar",
+    "Reuniclus",
     105
    ],
    [
-    "Heracross",
+    "Sirfetch\u2019d",
     106
    ],
    [
-    "Alakazam",
+    "Toxtricity",
     107
    ],
    [
-    "Chandelure",
+    "Slurpuff",
     108
    ],
    [
@@ -438,51 +438,51 @@
     109
    ],
    [
-    "Sirfetch\u2019d",
+    "Politoed",
     110
    ],
    [
-    "Indeedee-F",
+    "Sinistcha",
     111
    ],
    [
-    "Sinistcha",
+    "Houndstone",
     112
    ],
    [
-    "Politoed",
+    "Alakazam",
     113
    ],
    [
-    "Torkoal",
+    "Eelektross",
     114
    ],
    [
-    "Basculegion-F",
+    "Indeedee-F",
     115
    ],
    [
-    "Infernape",
+    "Basculegion-F",
     116
    ],
    [
-    "Gliscor",
+    "Inteleon",
     117
    ],
    [
-    "Houndstone",
+    "Torkoal",
     118
    ],
    [
-    "Inteleon",
+    "Gliscor",
     119
    ],
    [
-    "Pyroar",
+    "Vaporeon",
     120
    ],
    [
-    "Eelektross",
+    "Infernape",
     121
    ],
    [
@@ -490,7 +490,7 @@
     122
    ],
    [
-    "Vaporeon",
+    "Pyroar",
     123
    ],
    [
@@ -502,11 +502,11 @@
     125
    ],
    [
-    "Toxtricity-Low-Key",
+    "Weavile",
     126
    ],
    [
-    "Weavile",
+    "Altaria",
     127
    ],
    [
@@ -514,15 +514,15 @@
     128
    ],
    [
-    "Tauros-Paldea-Blaze",
+    "Salazzle",
     129
    ],
    [
-    "Altaria",
+    "Toxtricity-Low-Key",
     130
    ],
    [
-    "Salazzle",
+    "Tauros-Paldea-Blaze",
     131
    ],
    [
@@ -546,63 +546,63 @@
     136
    ],
    [
-    "Persian-Alola",
+    "Kommo-o",
     137
    ],
    [
-    "Chimecho",
+    "Vileplume",
     138
    ],
    [
-    "Feraligatr",
+    "Lycanroc-Dusk",
     139
    ],
    [
-    "Kommo-o",
+    "Scrafty",
     140
    ],
    [
-    "Lycanroc-Dusk",
+    "Feraligatr",
     141
    ],
    [
-    "Vileplume",
+    "Chimecho",
     142
    ],
    [
-    "Scrafty",
+    "Persian-Alola",
     143
    ],
    [
-    "Ampharos",
+    "Glalie",
     144
    ],
    [
-    "Slowking",
+    "Glaceon",
     145
    ],
    [
-    "Pincurchin",
+    "Ampharos",
     146
    ],
    [
-    "Typhlosion-Hisui",
+    "Aerodactyl",
     147
    ],
    [
-    "Glalie",
+    "Slowking",
     148
    ],
    [
-    "Glaceon",
+    "Pincurchin",
     149
    ],
    [
-    "Aerodactyl",
+    "Typhlosion-Hisui",
     150
    ],
    [
-    "Roserade",
+    "Decidueye-Hisui",
     151
    ],
    [
@@ -610,15 +610,15 @@
     152
    ],
    [
-    "Decidueye-Hisui",
+    "Runerigus",
     153
    ],
    [
-    "Runerigus",
+    "Talonflame",
     154
    ],
    [
-    "Talonflame",
+    "Roserade",
     155
    ],
    [
@@ -630,7 +630,7 @@
     157
    ],
    [
-    "Chesnaught",
+    "Medicham",
     158
    ],
    [
@@ -638,39 +638,39 @@
     159
    ],
    [
-    "Spiritomb",
+    "Beedrill",
     160
    ],
    [
-    "Klefki",
+    "Jolteon",
     161
    ],
    [
-    "Beedrill",
+    "Chesnaught",
     162
    ],
    [
-    "Medicham",
+    "Spiritomb",
     163
    ],
    [
-    "Torterra",
+    "Klefki",
     164
    ],
    [
-    "Steelix",
+    "Morpeko",
     165
    ],
    [
-    "Mudsdale",
+    "Torterra",
     166
    ],
    [
-    "Morpeko",
+    "Mudsdale",
     167
    ],
    [
-    "Zoroark",
+    "Pinsir",
     168
    ],
    [
@@ -678,35 +678,35 @@
     169
    ],
    [
-    "Jolteon",
+    "Steelix",
     170
    ],
    [
-    "Pinsir",
+    "Forretress",
     171
    ],
    [
-    "Pidgeot",
+    "Emboar",
     172
    ],
    [
-    "Crabominable",
+    "Zoroark",
     173
    ],
    [
-    "Forretress",
+    "Pidgeot",
     174
    ],
    [
-    "Abomasnow",
+    "Ninetales",
     175
    ],
    [
-    "Emboar",
+    "Houndoom",
     176
    ],
    [
-    "Houndoom",
+    "Abomasnow",
     177
    ],
    [
@@ -714,7 +714,7 @@
     178
    ],
    [
-    "Ninetales",
+    "Crabominable",
     179
    ],
    [
@@ -722,7 +722,7 @@
     180
    ],
    [
-    "Rhyperior",
+    "Garganacl",
     181
    ],
    [
@@ -730,19 +730,19 @@
     182
    ],
    [
-    "Garganacl",
+    "Rhyperior",
     183
    ],
    [
-    "Drampa",
+    "Goodra",
     184
    ],
    [
-    "Goodra",
+    "Manectric",
     185
    ],
    [
-    "Manectric",
+    "Machamp",
     186
    ],
    [
@@ -754,23 +754,23 @@
     188
    ],
    [
-    "Machamp",
+    "Golurk",
     189
    ],
    [
-    "Tsareena",
+    "Drampa",
     190
    ],
    [
-    "Golurk",
+    "Bastiodon",
     191
    ],
    [
-    "Florges",
+    "Tsareena",
     192
    ],
    [
-    "Audino",
+    "Hydrapple",
     193
    ],
    [
@@ -778,27 +778,27 @@
     194
    ],
    [
-    "Swalot",
+    "Ariados",
     195
    ],
    [
-    "Bastiodon",
+    "Florges",
     196
    ],
    [
-    "Ariados",
+    "Avalugg",
     197
    ],
    [
-    "Avalugg",
+    "Audino",
     198
    ],
    [
-    "Farigiraf",
+    "Liepard",
     199
    ],
    [
-    "Hydrapple",
+    "Swalot",
     200
    ],
    [
@@ -806,47 +806,47 @@
     201
    ],
    [
-    "Wigglytuff",
+    "Trevenant",
     202
    ],
    [
-    "Stunfisk",
+    "Wigglytuff",
     203
    ],
    [
-    "Avalugg-Hisui",
+    "Sandaconda",
     204
    ],
    [
-    "Musharna",
+    "Meowstic",
     205
    ],
    [
-    "Camerupt",
+    "Avalugg-Hisui",
     206
    ],
    [
-    "Beartic",
+    "Farigiraf",
     207
    ],
    [
-    "Mabosstiff",
+    "Camerupt",
     208
    ],
    [
-    "Trevenant",
+    "Stunfisk",
     209
    ],
    [
-    "Sandaconda",
+    "Pangoro",
     210
    ],
    [
-    "Pangoro",
+    "Beartic",
     211
    ],
    [
-    "Meowstic",
+    "Flareon",
     212
    ],
    [
@@ -854,91 +854,91 @@
     213
    ],
    [
-    "Stunfisk-Galar",
+    "Musharna",
     214
    ],
    [
-    "Liepard",
+    "Raichu-Alola",
     215
    ],
    [
-    "Rotom-Frost",
+    "Mabosstiff",
     216
    ],
    [
-    "Tauros-Paldea-Aqua",
+    "Tyrantrum",
     217
    ],
    [
-    "Flareon",
+    "Rotom-Frost",
     218
    ],
    [
-    "Raichu-Alola",
+    "Tauros-Paldea-Aqua",
     219
    ],
    [
-    "Tyrantrum",
+    "Leafeon",
     220
    ],
    [
-    "Gourgeist-Super",
+    "Stunfisk-Galar",
     221
    ],
    [
-    "Leafeon",
+    "Arbok",
     222
    ],
    [
-    "Wyrdeer",
+    "Mr. Rime",
     223
    ],
    [
-    "Arbok",
+    "Toxicroak",
     224
    ],
    [
-    "Furfrou",
+    "Rampardos",
     225
    ],
    [
-    "Rampardos",
+    "Furfrou",
     226
    ],
    [
-    "Mr. Rime",
+    "Wyrdeer",
     227
    ],
    [
-    "Toxicroak",
+    "Decidueye",
     228
    ],
    [
-    "Squawkabilly",
+    "Gourgeist-Super",
     229
    ],
    [
-    "Garbodor",
+    "Falinks",
     230
    ],
    [
-    "Meowstic-F",
+    "Squawkabilly",
     231
    ],
    [
-    "Dedenne",
+    "Qwilfish",
     232
    ],
    [
-    "Falinks",
+    "Meowstic-F",
     233
    ],
    [
-    "Decidueye",
+    "Dedenne",
     234
    ],
    [
-    "Qwilfish",
+    "Garbodor",
     235
    ],
    [
@@ -954,27 +954,27 @@
     238
    ],
    [
-    "Tauros",
+    "Appletun",
     239
    ],
    [
-    "Thievul",
+    "Samurott",
     240
    ],
    [
-    "Samurott",
+    "Tauros",
     241
    ],
    [
-    "Appletun",
+    "Thievul",
     242
    ],
    [
-    "Persian",
+    "Flapple",
     243
    ],
    [
-    "Watchog",
+    "Persian",
     244
    ],
    [
@@ -982,23 +982,23 @@
     245
    ],
    [
-    "Simisear",
+    "Watchog",
     246
    ],
    [
-    "Farfetch\u2019d",
+    "Perrserker",
     247
    ],
    [
-    "Castform",
+    "Simipour",
     248
    ],
    [
-    "Flapple",
+    "Castform",
     249
    ],
    [
-    "Perrserker",
+    "Farfetch\u2019d",
     250
    ],
    [
@@ -1006,7 +1006,7 @@
     251
    ],
    [
-    "Simipour",
+    "Lycanroc-Midnight",
     252
    ],
    [
@@ -1014,15 +1014,15 @@
     253
    ],
    [
-    "Rotom",
+    "Simisear",
     254
    ],
    [
-    "Simisage",
+    "Rotom",
     255
    ],
    [
-    "Lycanroc-Midnight",
+    "Simisage",
     256
    ],
    [
@@ -1030,11 +1030,11 @@
     257
    ],
    [
-    "Gourgeist-Small",
+    "Gourgeist",
     258
    ],
    [
-    "Gourgeist",
+    "Gourgeist-Small",
     259
    ],
    [
@@ -1050,7 +1050,7 @@
     262
    ]
   ],
-  "2026-10-28": [
+  "2026-11-03": [
    [
     "Garchomp",
     1
@@ -1100,11 +1100,11 @@
     12
    ],
    [
-    "Baxcalibur",
+    "Metagross",
     13
    ],
    [
-    "Metagross",
+    "Baxcalibur",
     14
    ],
    [
@@ -1112,11 +1112,11 @@
     15
    ],
    [
-    "Indeedee",
+    "Meowscarada",
     16
    ],
    [
-    "Meowscarada",
+    "Indeedee",
     17
    ],
    [
@@ -1136,11 +1136,11 @@
     21
    ],
    [
-    "Raichu",
+    "Gengar",
     22
    ],
    [
-    "Gengar",
+    "Raichu",
     23
    ],
    [
@@ -1168,15 +1168,15 @@
     29
    ],
    [
-    "Ninetales-Alola",
+    "Aegislash",
     30
    ],
    [
-    "Aegislash",
+    "Pawmot",
     31
    ],
    [
-    "Toxapex",
+    "Ninetales-Alola",
     32
    ],
    [
@@ -1184,27 +1184,27 @@
     33
    ],
    [
-    "Swampert",
+    "Toxapex",
     34
    ],
    [
-    "Blastoise",
+    "Swampert",
     35
    ],
    [
-    "Floette-Eternal",
+    "Kingambit",
     36
    ],
    [
-    "Scizor",
+    "Floette-Eternal",
     37
    ],
    [
-    "Pawmot",
+    "Scizor",
     38
    ],
    [
-    "Kingambit",
+    "Blastoise",
     39
    ],
    [
@@ -1216,7 +1216,7 @@
     41
    ],
    [
-    "Skeledirge",
+    "Clefable",
     42
    ],
    [
@@ -1224,15 +1224,15 @@
     43
    ],
    [
-    "Empoleon",
+    "Skeledirge",
     44
    ],
    [
-    "Clefable",
+    "Staraptor",
     45
    ],
    [
-    "Staraptor",
+    "Empoleon",
     46
    ],
    [
@@ -1244,7 +1244,7 @@
     48
    ],
    [
-    "Hatterene",
+    "Venusaur",
     49
    ],
    [
@@ -1252,15 +1252,15 @@
     50
    ],
    [
-    "Venusaur",
+    "Hatterene",
     51
    ],
    [
-    "Goodra-Hisui",
+    "Grimmsnarl",
     52
    ],
    [
-    "Grimmsnarl",
+    "Goodra-Hisui",
     53
    ],
    [
@@ -1268,23 +1268,23 @@
     54
    ],
    [
-    "Mawile",
+    "Starmie",
     55
    ],
    [
-    "Milotic",
+    "Ceruledge",
     56
    ],
    [
-    "Starmie",
+    "Mawile",
     57
    ],
    [
-    "Vanilluxe",
+    "Milotic",
     58
    ],
    [
-    "Ceruledge",
+    "Vanilluxe",
     59
    ],
    [
@@ -1300,35 +1300,35 @@
     62
    ],
    [
-    "Ditto",
+    "Scovillain",
     63
    ],
    [
-    "Absol",
+    "Ditto",
     64
    ],
    [
-    "Scovillain",
+    "Absol",
     65
    ],
    [
-    "Espathra",
+    "Excadrill",
     66
    ],
    [
-    "Lopunny",
+    "Snorlax",
     67
    ],
    [
-    "Excadrill",
+    "Espathra",
     68
    ],
    [
-    "Snorlax",
+    "Lopunny",
     69
    ],
    [
-    "Mamoswine",
+    "Slowking-Galar",
     70
    ],
    [
@@ -1336,51 +1336,51 @@
     71
    ],
    [
-    "Slowking-Galar",
+    "Mamoswine",
     72
    ],
    [
-    "Skarmory",
+    "Zoroark-Hisui",
     73
    ],
    [
-    "Zoroark-Hisui",
+    "Skarmory",
     74
    ],
    [
-    "Kangaskhan",
+    "Kleavor",
     75
    ],
    [
-    "Kleavor",
+    "Kangaskhan",
     76
    ],
    [
-    "Armarouge",
+    "Araquanid",
     77
    ],
    [
-    "Victreebel",
+    "Annihilape",
     78
    ],
    [
-    "Araquanid",
+    "Armarouge",
     79
    ],
    [
-    "Annihilape",
+    "Victreebel",
     80
    ],
    [
-    "Sableye",
+    "Froslass",
     81
    ],
    [
-    "Gallade",
+    "Sableye",
     82
    ],
    [
-    "Froslass",
+    "Gallade",
     83
    ],
    [
@@ -1404,23 +1404,23 @@
     88
    ],
    [
-    "Tinkaton",
+    "Azumarill",
     89
    ],
    [
-    "Azumarill",
+    "Tinkaton",
     90
    ],
    [
-    "Arboliva",
+    "Incineroar",
     91
    ],
    [
-    "Incineroar",
+    "Arboliva",
     92
    ],
    [
-    "Espeon",
+    "Maushold-Four",
     93
    ],
    [
@@ -1428,19 +1428,19 @@
     94
    ],
    [
-    "Maushold-Four",
+    "Espeon",
     95
    ],
    [
-    "Overqwil",
+    "Politoed",
     96
    ],
    [
-    "Serperior",
+    "Overqwil",
     97
    ],
    [
-    "Slowbro-Galar",
+    "Serperior",
     98
    ],
    [
@@ -1448,71 +1448,71 @@
     99
    ],
    [
-    "Aggron",
+    "Slowbro-Galar",
     100
    ],
    [
-    "Sceptile",
+    "Vivillon-Fancy",
     101
    ],
    [
-    "Slowbro",
+    "Sirfetch\u2019d",
     102
    ],
    [
-    "Heracross",
+    "Sceptile",
     103
    ],
    [
-    "Sirfetch\u2019d",
+    "Aggron",
     104
    ],
    [
-    "Orthworm",
+    "Slowbro",
     105
    ],
    [
-    "Politoed",
+    "Heracross",
     106
    ],
    [
-    "Toxtricity",
+    "Orthworm",
     107
    ],
    [
-    "Vivillon-Fancy",
+    "Sinistcha",
     108
    ],
    [
-    "Reuniclus",
+    "Eelektross",
     109
    ],
    [
-    "Slurpuff",
+    "Toxtricity",
     110
    ],
    [
-    "Sinistcha",
+    "Houndstone",
     111
    ],
    [
-    "Eelektross",
+    "Reuniclus",
     112
    ],
    [
-    "Houndstone",
+    "Slurpuff",
     113
    ],
    [
-    "Alakazam",
+    "Inteleon",
     114
    ],
    [
-    "Inteleon",
+    "Altaria",
     115
    ],
    [
-    "Basculegion-F",
+    "Alakazam",
     116
    ],
    [
@@ -1520,7 +1520,7 @@
     117
    ],
    [
-    "Indeedee-F",
+    "Basculegion-F",
     118
    ],
    [
@@ -1528,11 +1528,11 @@
     119
    ],
    [
-    "Vaporeon",
+    "Indeedee-F",
     120
    ],
    [
-    "Infernape",
+    "Vaporeon",
     121
    ],
    [
@@ -1544,11 +1544,11 @@
     123
    ],
    [
-    "Diggersby",
+    "Infernape",
     124
    ],
    [
-    "Altaria",
+    "Diggersby",
     125
    ],
    [
@@ -1568,15 +1568,15 @@
     129
    ],
    [
-    "Toxtricity-Low-Key",
+    "Hawlucha",
     130
    ],
    [
-    "Hawlucha",
+    "Tauros-Paldea-Blaze",
     131
    ],
    [
-    "Tauros-Paldea-Blaze",
+    "Quaquaval",
     132
    ],
    [
@@ -1584,11 +1584,11 @@
     133
    ],
    [
-    "Palafin",
+    "Toxtricity-Low-Key",
     134
    ],
    [
-    "Quaquaval",
+    "Palafin",
     135
    ],
    [
@@ -1596,43 +1596,43 @@
     136
    ],
    [
-    "Kommo-o",
+    "Vileplume",
     137
    ],
    [
-    "Vileplume",
+    "Kommo-o",
     138
    ],
    [
-    "Lycanroc-Dusk",
+    "Scrafty",
     139
    ],
    [
-    "Scrafty",
+    "Glalie",
     140
    ],
    [
-    "Feraligatr",
+    "Lycanroc-Dusk",
     141
    ],
    [
-    "Chimecho",
+    "Aerodactyl",
     142
    ],
    [
-    "Glalie",
+    "Glaceon",
     143
    ],
    [
-    "Persian-Alola",
+    "Feraligatr",
     144
    ],
    [
-    "Glaceon",
+    "Chimecho",
     145
    ],
    [
-    "Aerodactyl",
+    "Persian-Alola",
     146
    ],
    [
@@ -1640,35 +1640,35 @@
     147
    ],
    [
-    "Slowking",
+    "Typhlosion-Hisui",
     148
    ],
    [
-    "Typhlosion-Hisui",
+    "Decidueye-Hisui",
     149
    ],
    [
-    "Pincurchin",
+    "Cofagrigus",
     150
    ],
    [
-    "Decidueye-Hisui",
+    "Slowking",
     151
    ],
    [
-    "Cofagrigus",
+    "Pincurchin",
     152
    ],
    [
-    "Runerigus",
+    "Talonflame",
     153
    ],
    [
-    "Talonflame",
+    "Jolteon",
     154
    ],
    [
-    "Roserade",
+    "Runerigus",
     155
    ],
    [
@@ -1676,7 +1676,7 @@
     156
    ],
    [
-    "Barbaracle",
+    "Krookodile",
     157
    ],
    [
@@ -1684,15 +1684,15 @@
     158
    ],
    [
-    "Krookodile",
+    "Beedrill",
     159
    ],
    [
-    "Jolteon",
+    "Roserade",
     160
    ],
    [
-    "Beedrill",
+    "Barbaracle",
     161
    ],
    [
@@ -1704,43 +1704,43 @@
     163
    ],
    [
-    "Klefki",
+    "Forretress",
     164
    ],
    [
-    "Morpeko",
+    "Mudsdale",
     165
    ],
    [
-    "Torterra",
+    "Noivern",
     166
    ],
    [
-    "Mudsdale",
+    "Klefki",
     167
    ],
    [
-    "Noivern",
+    "Morpeko",
     168
    ],
    [
-    "Forretress",
+    "Steelix",
     169
    ],
    [
-    "Pinsir",
+    "Torterra",
     170
    ],
    [
-    "Steelix",
+    "Pinsir",
     171
    ],
    [
-    "Emboar",
+    "Pidgeot",
     172
    ],
    [
-    "Pidgeot",
+    "Emboar",
     173
    ],
    [
@@ -1756,23 +1756,23 @@
     176
    ],
    [
-    "Abomasnow",
+    "Aurorus",
     177
    ],
    [
-    "Aurorus",
+    "Abomasnow",
     178
    ],
    [
-    "Crabominable",
+    "Garganacl",
     179
    ],
    [
-    "Pikachu",
+    "Crabominable",
     180
    ],
    [
-    "Garganacl",
+    "Pikachu",
     181
    ],
    [
@@ -1788,35 +1788,35 @@
     184
    ],
    [
-    "Manectric",
+    "Machamp",
     185
    ],
    [
-    "Machamp",
+    "Bastiodon",
     186
    ],
    [
-    "Alcremie",
+    "Manectric",
     187
    ],
    [
-    "Bastiodon",
+    "Emolga",
     188
    ],
    [
-    "Rotom-Mow",
+    "Alcremie",
     189
    ],
    [
-    "Golurk",
+    "Tsareena",
     190
    ],
    [
-    "Drampa",
+    "Golurk",
     191
    ],
    [
-    "Tsareena",
+    "Drampa",
     192
    ],
    [
@@ -1828,23 +1828,23 @@
     194
    ],
    [
-    "Ariados",
+    "Rotom-Mow",
     195
    ],
    [
-    "Audino",
+    "Ariados",
     196
    ],
    [
-    "Florges",
+    "Audino",
     197
    ],
    [
-    "Avalugg",
+    "Liepard",
     198
    ],
    [
-    "Liepard",
+    "Trevenant",
     199
    ],
    [
@@ -1852,23 +1852,23 @@
     200
    ],
    [
-    "Trevenant",
+    "Avalugg",
     201
    ],
    [
-    "Wigglytuff",
+    "Florges",
     202
    ],
    [
-    "Luxray",
+    "Sandaconda",
     203
    ],
    [
-    "Sandaconda",
+    "Flareon",
     204
    ],
    [
-    "Farigiraf",
+    "Luxray",
     205
    ],
    [
@@ -1876,35 +1876,35 @@
     206
    ],
    [
-    "Avalugg-Hisui",
+    "Farigiraf",
     207
    ],
    [
-    "Camerupt",
+    "Avalugg-Hisui",
     208
    ],
    [
-    "Stunfisk",
+    "Wigglytuff",
     209
    ],
    [
-    "Flareon",
+    "Camerupt",
     210
    ],
    [
-    "Pangoro",
+    "Stunfisk",
     211
    ],
    [
-    "Beartic",
+    "Pangoro",
     212
    ],
    [
-    "Emolga",
+    "Raichu-Alola",
     213
    ],
    [
-    "Musharna",
+    "Beartic",
     214
    ],
    [
@@ -1912,67 +1912,67 @@
     215
    ],
    [
-    "Raichu-Alola",
+    "Tyrantrum",
     216
    ],
    [
-    "Tyrantrum",
+    "Arbok",
     217
    ],
    [
-    "Mabosstiff",
+    "Rotom-Frost",
     218
    ],
    [
-    "Rotom-Frost",
+    "Tauros-Paldea-Aqua",
     219
    ],
    [
-    "Tauros-Paldea-Aqua",
+    "Musharna",
     220
    ],
    [
-    "Arbok",
+    "Mabosstiff",
     221
    ],
    [
-    "Stunfisk-Galar",
+    "Toxicroak",
     222
    ],
    [
-    "Toxicroak",
+    "Rampardos",
     223
    ],
    [
-    "Rampardos",
+    "Mr. Rime",
     224
    ],
    [
-    "Mr. Rime",
+    "Furfrou",
     225
    ],
    [
-    "Furfrou",
+    "Decidueye",
     226
    ],
    [
-    "Wyrdeer",
+    "Gourgeist-Super",
     227
    ],
    [
-    "Decidueye",
+    "Stunfisk-Galar",
     228
    ],
    [
-    "Gourgeist-Super",
+    "Falinks",
     229
    ],
    [
-    "Falinks",
+    "Squawkabilly",
     230
    ],
    [
-    "Squawkabilly",
+    "Wyrdeer",
     231
    ],
    [
@@ -1984,15 +1984,15 @@
     233
    ],
    [
-    "Meowstic-F",
+    "Squawkabilly-Yellow",
     234
    ],
    [
-    "Dedenne",
+    "Meowstic-F",
     235
    ],
    [
-    "Squawkabilly-Yellow",
+    "Dedenne",
     236
    ],
    [
@@ -2004,27 +2004,27 @@
     238
    ],
    [
-    "Tauros",
+    "Appletun",
     239
    ],
    [
-    "Samurott",
+    "Tauros",
     240
    ],
    [
-    "Appletun",
+    "Samurott",
     241
    ],
    [
-    "Thievul",
+    "Flapple",
     242
    ],
    [
-    "Flapple",
+    "Thievul",
     243
    ],
    [
-    "Gogoat",
+    "Perrserker",
     244
    ],
    [
@@ -2036,19 +2036,19 @@
     246
    ],
    [
-    "Perrserker",
+    "Simipour",
     247
    ],
    [
-    "Simipour",
+    "Gogoat",
     248
    ],
    [
-    "Castform",
+    "Farfetch\u2019d",
     249
    ],
    [
-    "Farfetch\u2019d",
+    "Castform",
     250
    ],
    [
@@ -2100,7 +2100,7 @@
     262
    ]
   ],
-  "2026-11-04": [
+  "2026-11-10": [
    [
     "Garchomp",
     1
@@ -2110,19 +2110,19 @@
     2
    ],
    [
-    "Basculegion",
+    "Hippowdon",
     3
    ],
    [
-    "Mimikyu",
+    "Archaludon",
     4
    ],
    [
-    "Archaludon",
+    "Lucario",
     5
    ],
    [
-    "Hippowdon",
+    "Mimikyu",
     6
    ],
    [
@@ -2130,147 +2130,147 @@
     7
    ],
    [
-    "Lucario",
+    "Golisopod",
     8
    ],
    [
-    "Dragonite",
+    "Basculegion",
     9
    ],
    [
-    "Golisopod",
+    "Gholdengo",
     10
    ],
    [
-    "Aegislash",
+    "Salamence",
     11
    ],
    [
-    "Pawmot",
+    "Meowscarada",
     12
    ],
    [
-    "Salamence",
+    "Dragonite",
     13
    ],
    [
-    "Raichu",
+    "Corviknight",
     14
    ],
    [
-    "Indeedee",
+    "Rillaboom",
     15
    ],
    [
-    "Corviknight",
+    "Metagross",
     16
    ],
    [
-    "Gholdengo",
+    "Indeedee",
     17
    ],
    [
-    "Gengar",
+    "Glimmora",
     18
    ],
    [
-    "Metagross",
+    "Baxcalibur",
     19
    ],
    [
-    "Scizor",
+    "Gyarados",
     20
    ],
    [
-    "Kingambit",
+    "Umbreon",
     21
    ],
    [
-    "Samurott-Hisui",
+    "Gengar",
     22
    ],
    [
-    "Greninja",
+    "Cinderace",
     23
    ],
    [
-    "Meowscarada",
+    "Rotom-Heat",
     24
    ],
    [
-    "Glimmora",
+    "Rotom-Wash",
     25
    ],
    [
-    "Rillaboom",
+    "Floette-Eternal",
     26
    ],
    [
-    "Clefable",
+    "Greninja",
     27
    ],
    [
-    "Tyranitar",
+    "Pawmot",
     28
    ],
    [
-    "Blaziken",
+    "Kingambit",
     29
    ],
    [
-    "Banette",
+    "Blaziken",
     30
    ],
    [
-    "Cinderace",
+    "Swampert",
     31
    ],
    [
-    "Floette-Eternal",
+    "Raichu",
     32
    ],
    [
-    "Starmie",
+    "Aegislash",
     33
    ],
    [
-    "Baxcalibur",
+    "Volcarona",
     34
    ],
    [
-    "Volcarona",
+    "Tyranitar",
     35
    ],
    [
-    "Sneasler",
+    "Clefable",
     36
    ],
    [
-    "Umbreon",
+    "Sneasler",
     37
    ],
    [
-    "Gyarados",
+    "Ninetales-Alola",
     38
    ],
    [
-    "Ceruledge",
+    "Samurott-Hisui",
     39
    ],
    [
-    "Ninetales-Alola",
+    "Hydreigon",
     40
    ],
    [
-    "Absol",
+    "Blastoise",
     41
    ],
    [
-    "Venusaur",
+    "Toxapex",
     42
    ],
    [
-    "Rotom-Wash",
+    "Scizor",
     43
    ],
    [
@@ -2282,107 +2282,107 @@
     45
    ],
    [
-    "Rotom-Heat",
+    "Skeledirge",
     46
    ],
    [
-    "Gardevoir",
+    "Starmie",
     47
    ],
    [
-    "Zoroark-Hisui",
+    "Pelipper",
     48
    ],
    [
-    "Hydreigon",
+    "Scovillain",
     49
    ],
    [
-    "Delphox",
+    "Grimmsnarl",
     50
    ],
    [
-    "Gliscor",
+    "Ceruledge",
     51
    ],
    [
-    "Mawile",
+    "Delphox",
     52
    ],
    [
-    "Grimmsnarl",
+    "Venusaur",
     53
    ],
    [
-    "Blastoise",
+    "Gardevoir",
     54
    ],
    [
-    "Victreebel",
+    "Excadrill",
     55
    ],
    [
-    "Gallade",
+    "Hatterene",
     56
    ],
    [
-    "Empoleon",
+    "Goodra-Hisui",
     57
    ],
    [
-    "Scovillain",
+    "Mawile",
     58
    ],
    [
-    "Sylveon",
+    "Empoleon",
     59
    ],
    [
-    "Milotic",
+    "Meganium",
     60
    ],
    [
-    "Lopunny",
+    "Ditto",
     61
    ],
    [
-    "Armarouge",
+    "Sylveon",
     62
    ],
    [
-    "Toxapex",
+    "Vanilluxe",
     63
    ],
    [
-    "Meganium",
+    "Banette",
     64
    ],
    [
-    "Bellibolt",
+    "Dragapult",
     65
    ],
    [
-    "Swampert",
+    "Snorlax",
     66
    ],
    [
-    "Araquanid",
+    "Kleavor",
     67
    ],
    [
-    "Tinkaton",
+    "Zoroark-Hisui",
     68
    ],
    [
-    "Snorlax",
+    "Bellibolt",
     69
    ],
    [
-    "Pelipper",
+    "Lopunny",
     70
    ],
    [
-    "Ditto",
+    "Espathra",
     71
    ],
    [
@@ -2390,35 +2390,35 @@
     72
    ],
    [
-    "Vaporeon",
+    "Milotic",
     73
    ],
    [
-    "Reuniclus",
+    "Absol",
     74
    ],
    [
-    "Annihilape",
+    "Gallade",
     75
    ],
    [
-    "Leafeon",
+    "Victreebel",
     76
    ],
    [
-    "Vanilluxe",
+    "Skarmory",
     77
    ],
    [
-    "Polteageist",
+    "Politoed",
     78
    ],
    [
-    "Hatterene",
+    "Polteageist",
     79
    ],
    [
-    "Dragapult",
+    "Toucannon",
     80
    ],
    [
@@ -2426,1349 +2426,299 @@
     81
    ],
    [
-    "Goodra-Hisui",
+    "Annihilape",
     82
    ],
    [
-    "Skeledirge",
+    "Araquanid",
     83
    ],
    [
-    "Arcanine-Hisui",
+    "Kangaskhan",
     84
-   ],
-   [
-    "Slowbro",
-    84
-   ],
-   [
-    "Skarmory",
-    85
    ],
    [
     "Froslass",
-    86
-   ],
-   [
-    "Chandelure",
-    87
-   ],
-   [
-    "Arboliva",
-    88
-   ],
-   [
-    "Espathra",
-    89
-   ],
-   [
-    "Ampharos",
-    90
-   ],
-   [
-    "Altaria",
-    91
-   ],
-   [
-    "Excadrill",
-    92
-   ],
-   [
-    "Vivillon-Fancy",
-    93
-   ],
-   [
-    "Indeedee-F",
-    94
-   ],
-   [
-    "Espeon",
-    95
-   ],
-   [
-    "Garganacl",
-    95
-   ],
-   [
-    "Tauros-Paldea-Blaze",
-    96
-   ],
-   [
-    "Overqwil",
-    97
-   ],
-   [
-    "Wigglytuff",
-    97
-   ],
-   [
-    "Kangaskhan",
-    98
-   ],
-   [
-    "Serperior",
-    98
-   ],
-   [
-    "Torkoal",
-    99
-   ],
-   [
-    "Eelektross",
-    100
-   ],
-   [
-    "Mudsdale",
-    101
-   ],
-   [
-    "Kleavor",
-    102
-   ],
-   [
-    "Sirfetch\u2019d",
-    102
-   ],
-   [
-    "Slurpuff",
-    103
-   ],
-   [
-    "Hawlucha",
-    104
-   ],
-   [
-    "Gourgeist-Super",
-    105
-   ],
-   [
-    "Houndstone",
-    106
-   ],
-   [
-    "Slowbro-Galar",
-    107
-   ],
-   [
-    "Politoed",
-    108
-   ],
-   [
-    "Sinistcha",
-    108
-   ],
-   [
-    "Camerupt",
-    109
-   ],
-   [
-    "Scolipede",
-    110
-   ],
-   [
-    "Maushold-Four",
-    111
-   ],
-   [
-    "Hydrapple",
-    112
-   ],
-   [
-    "Typhlosion",
-    113
-   ],
-   [
-    "Azumarill",
-    114
-   ],
-   [
-    "Inteleon",
-    114
-   ],
-   [
-    "Steelix",
-    115
-   ],
-   [
-    "Heracross",
-    116
-   ],
-   [
-    "Torterra",
-    117
+    85
    ],
    [
     "Whimsicott",
-    118
+    86
    ],
    [
-    "Diggersby",
-    119
+    "Arcanine-Hisui",
+    87
    ],
    [
-    "Clawitzer",
-    120
+    "Armarouge",
+    88
    ],
    [
-    "Heliolisk",
-    121
+    "Vivillon-Fancy",
+    89
    ],
    [
-    "Klefki",
-    122
-   ],
-   [
-    "Incineroar",
-    123
-   ],
-   [
-    "Pyroar",
-    123
-   ],
-   [
-    "Infernape",
-    124
-   ],
-   [
-    "Toxtricity",
-    124
-   ],
-   [
-    "Runerigus",
-    125
-   ],
-   [
-    "Beedrill",
-    126
-   ],
-   [
-    "Pidgeot",
-    127
-   ],
-   [
-    "Weavile",
-    127
-   ],
-   [
-    "Sharpedo",
-    128
-   ],
-   [
-    "Vileplume",
-    128
-   ],
-   [
-    "Alakazam",
-    129
-   ],
-   [
-    "Salazzle",
-    129
-   ],
-   [
-    "Feraligatr",
-    130
-   ],
-   [
-    "Sceptile",
-    131
-   ],
-   [
-    "Aggron",
-    132
-   ],
-   [
-    "Quaquaval",
-    132
-   ],
-   [
-    "Arcanine",
-    133
-   ],
-   [
-    "Medicham",
-    133
-   ],
-   [
-    "Simisear",
-    134
-   ],
-   [
-    "Toxtricity-Low-Key",
-    134
-   ],
-   [
-    "Audino",
-    135
-   ],
-   [
-    "Palafin",
-    135
-   ],
-   [
-    "Conkeldurr",
-    136
-   ],
-   [
-    "Stunfisk",
-    137
-   ],
-   [
-    "Kommo-o",
-    138
-   ],
-   [
-    "Talonflame",
-    138
-   ],
-   [
-    "Florges",
-    139
-   ],
-   [
-    "Scrafty",
-    139
-   ],
-   [
-    "Furfrou",
-    140
-   ],
-   [
-    "Glalie",
-    140
-   ],
-   [
-    "Barbaracle",
-    141
-   ],
-   [
-    "Lycanroc-Dusk",
-    141
-   ],
-   [
-    "Aerodactyl",
-    142
+    "Scolipede",
+    90
    ],
    [
     "Dragalge",
-    142
+    91
    ],
    [
-    "Decidueye-Hisui",
-    143
+    "Tinkaton",
+    92
    ],
    [
-    "Glaceon",
-    143
+    "Heracross",
+    93
    ],
    [
-    "Toucannon",
-    144
+    "Azumarill",
+    94
    ],
    [
-    "Chimecho",
-    145
+    "Houndstone",
+    95
    ],
    [
-    "Grapploct",
-    145
+    "Incineroar",
+    96
    ],
    [
-    "Mr. Rime",
-    146
+    "Arboliva",
+    97
    ],
    [
-    "Persian-Alola",
-    146
+    "Overqwil",
+    98
    ],
    [
-    "Morpeko",
-    147
+    "Vaporeon",
+    99
    ],
    [
-    "Basculegion-F",
-    148
+    "Espeon",
+    100
    ],
    [
-    "Typhlosion-Hisui",
-    148
+    "Inteleon",
+    101
    ],
    [
     "Orthworm",
-    149
+    102
    ],
    [
-    "Cofagrigus",
-    150
+    "Maushold-Four",
+    103
+   ],
+   [
+    "Serperior",
+    104
+   ],
+   [
+    "Sceptile",
+    105
+   ],
+   [
+    "Basculegion-F",
+    106
+   ],
+   [
+    "Chandelure",
+    107
+   ],
+   [
+    "Torkoal",
+    108
+   ],
+   [
+    "Slowbro",
+    109
+   ],
+   [
+    "Slowbro-Galar",
+    110
+   ],
+   [
+    "Altaria",
+    111
+   ],
+   [
+    "Aggron",
+    112
+   ],
+   [
+    "Gliscor",
+    113
+   ],
+   [
+    "Diggersby",
+    114
+   ],
+   [
+    "Pyroar",
+    115
+   ],
+   [
+    "Slurpuff",
+    116
+   ],
+   [
+    "Sinistcha",
+    117
+   ],
+   [
+    "Tauros-Paldea-Blaze",
+    118
+   ],
+   [
+    "Toxtricity",
+    119
+   ],
+   [
+    "Eelektross",
+    120
+   ],
+   [
+    "Reuniclus",
+    121
+   ],
+   [
+    "Indeedee-F",
+    122
+   ],
+   [
+    "Heliolisk",
+    123
    ],
    [
     "Slowking",
-    151
+    124
    ],
    [
-    "Pincurchin",
-    152
+    "Conkeldurr",
+    125
    ],
    [
-    "Jolteon",
-    154
+    "Infernape",
+    126
    ],
    [
-    "Malamar",
-    156
+    "Sharpedo",
+    127
+   ],
+   [
+    "Sirfetch\u2019d",
+    128
+   ],
+   [
+    "Hawlucha",
+    129
+   ],
+   [
+    "Alakazam",
+    130
+   ],
+   [
+    "Arcanine",
+    131
+   ],
+   [
+    "Kommo-o",
+    132
+   ],
+   [
+    "Weavile",
+    133
+   ],
+   [
+    "Palafin",
+    134
+   ],
+   [
+    "Glalie",
+    135
+   ],
+   [
+    "Barbaracle",
+    136
+   ],
+   [
+    "Quaquaval",
+    137
+   ],
+   [
+    "Vileplume",
+    138
+   ],
+   [
+    "Chimecho",
+    139
+   ],
+   [
+    "Grapploct",
+    140
+   ],
+   [
+    "Ampharos",
+    141
+   ],
+   [
+    "Scrafty",
+    142
+   ],
+   [
+    "Medicham",
+    143
+   ],
+   [
+    "Salazzle",
+    144
+   ],
+   [
+    "Persian-Alola",
+    145
+   ],
+   [
+    "Feraligatr",
+    146
+   ],
+   [
+    "Aerodactyl",
+    147
+   ],
+   [
+    "Pidgeot",
+    148
+   ],
+   [
+    "Decidueye-Hisui",
+    149
+   ],
+   [
+    "Glaceon",
+    150
    ],
    [
     "Krookodile",
-    157
-   ],
-   [
-    "Roserade",
-    160
+    151
    ],
    [
     "Chesnaught",
-    162
-   ],
-   [
-    "Spiritomb",
-    163
-   ],
-   [
-    "Forretress",
-    164
-   ],
-   [
-    "Noivern",
-    166
-   ],
-   [
-    "Pinsir",
-    171
-   ],
-   [
-    "Emboar",
-    173
-   ],
-   [
-    "Zoroark",
-    174
-   ],
-   [
-    "Houndoom",
-    175
-   ],
-   [
-    "Ninetales",
-    176
-   ],
-   [
-    "Aurorus",
-    177
-   ],
-   [
-    "Abomasnow",
-    178
-   ],
-   [
-    "Crabominable",
-    180
-   ],
-   [
-    "Pikachu",
-    181
-   ],
-   [
-    "Rhyperior",
-    183
-   ],
-   [
-    "Goodra",
-    184
-   ],
-   [
-    "Machamp",
-    185
-   ],
-   [
-    "Bastiodon",
-    186
-   ],
-   [
-    "Manectric",
-    187
+    152
    ],
    [
     "Emolga",
-    188
-   ],
-   [
-    "Alcremie",
-    189
-   ],
-   [
-    "Tsareena",
-    190
-   ],
-   [
-    "Golurk",
-    191
-   ],
-   [
-    "Drampa",
-    192
-   ],
-   [
-    "Rotom-Mow",
-    195
-   ],
-   [
-    "Ariados",
-    196
-   ],
-   [
-    "Liepard",
-    198
-   ],
-   [
-    "Trevenant",
-    199
-   ],
-   [
-    "Swalot",
-    200
-   ],
-   [
-    "Avalugg",
-    201
-   ],
-   [
-    "Sandaconda",
-    203
-   ],
-   [
-    "Flareon",
-    204
-   ],
-   [
-    "Luxray",
-    205
-   ],
-   [
-    "Meowstic",
-    206
-   ],
-   [
-    "Farigiraf",
-    207
-   ],
-   [
-    "Avalugg-Hisui",
-    208
-   ],
-   [
-    "Pangoro",
-    212
-   ],
-   [
-    "Raichu-Alola",
-    213
-   ],
-   [
-    "Beartic",
-    214
-   ],
-   [
-    "Tyrantrum",
-    216
-   ],
-   [
-    "Arbok",
-    217
-   ],
-   [
-    "Rotom-Frost",
-    218
-   ],
-   [
-    "Tauros-Paldea-Aqua",
-    219
-   ],
-   [
-    "Musharna",
-    220
-   ],
-   [
-    "Mabosstiff",
-    221
-   ],
-   [
-    "Toxicroak",
-    222
-   ],
-   [
-    "Rampardos",
-    223
-   ],
-   [
-    "Decidueye",
-    226
-   ],
-   [
-    "Stunfisk-Galar",
-    228
-   ],
-   [
-    "Falinks",
-    229
-   ],
-   [
-    "Squawkabilly",
-    230
-   ],
-   [
-    "Wyrdeer",
-    231
-   ],
-   [
-    "Qwilfish",
-    232
-   ],
-   [
-    "Garbodor",
-    233
-   ],
-   [
-    "Squawkabilly-Yellow",
-    234
-   ],
-   [
-    "Meowstic-F",
-    235
-   ],
-   [
-    "Dedenne",
-    236
-   ],
-   [
-    "Mr. Mime",
-    237
-   ],
-   [
-    "Rotom-Fan",
-    238
-   ],
-   [
-    "Appletun",
-    239
-   ],
-   [
-    "Tauros",
-    240
-   ],
-   [
-    "Samurott",
-    241
-   ],
-   [
-    "Flapple",
-    242
-   ],
-   [
-    "Thievul",
-    243
-   ],
-   [
-    "Perrserker",
-    244
-   ],
-   [
-    "Persian",
-    245
-   ],
-   [
-    "Watchog",
-    246
-   ],
-   [
-    "Simipour",
-    247
-   ],
-   [
-    "Gogoat",
-    248
-   ],
-   [
-    "Farfetch\u2019d",
-    249
-   ],
-   [
-    "Castform",
-    250
-   ],
-   [
-    "Lycanroc",
-    251
-   ],
-   [
-    "Lycanroc-Midnight",
-    252
-   ],
-   [
-    "Aromatisse",
-    253
-   ],
-   [
-    "Simisage",
-    254
-   ],
-   [
-    "Rotom",
-    256
-   ],
-   [
-    "Gourgeist",
-    257
-   ],
-   [
-    "Oranguru",
-    258
-   ],
-   [
-    "Gourgeist-Small",
-    259
-   ],
-   [
-    "Passimian",
-    260
-   ],
-   [
-    "Gourgeist-Large",
-    261
-   ],
-   [
-    "Tauros-Paldea-Combat",
-    262
-   ]
-  ],
-  "2026-11-11": [
-   [
-    "Garchomp",
-    1
-   ],
-   [
-    "Primarina",
-    2
-   ],
-   [
-    "Hippowdon",
-    3
-   ],
-   [
-    "Archaludon",
-    4
-   ],
-   [
-    "Lucario",
-    5
-   ],
-   [
-    "Mimikyu",
-    6
-   ],
-   [
-    "Charizard",
-    7
-   ],
-   [
-    "Golisopod",
-    8
-   ],
-   [
-    "Basculegion",
-    9
-   ],
-   [
-    "Salamence",
-    10
-   ],
-   [
-    "Gholdengo",
-    11
-   ],
-   [
-    "Meowscarada",
-    12
-   ],
-   [
-    "Dragonite",
-    13
-   ],
-   [
-    "Corviknight",
-    14
-   ],
-   [
-    "Rillaboom",
-    15
-   ],
-   [
-    "Metagross",
-    16
-   ],
-   [
-    "Indeedee",
-    17
-   ],
-   [
-    "Glimmora",
-    18
-   ],
-   [
-    "Baxcalibur",
-    19
-   ],
-   [
-    "Gyarados",
-    20
-   ],
-   [
-    "Cinderace",
-    21
-   ],
-   [
-    "Umbreon",
-    22
-   ],
-   [
-    "Gengar",
-    23
-   ],
-   [
-    "Rotom-Heat",
-    24
-   ],
-   [
-    "Rotom-Wash",
-    25
-   ],
-   [
-    "Greninja",
-    26
-   ],
-   [
-    "Kingambit",
-    27
-   ],
-   [
-    "Floette-Eternal",
-    28
-   ],
-   [
-    "Blaziken",
-    29
-   ],
-   [
-    "Pawmot",
-    30
-   ],
-   [
-    "Swampert",
-    31
-   ],
-   [
-    "Raichu",
-    32
-   ],
-   [
-    "Tyranitar",
-    33
-   ],
-   [
-    "Volcarona",
-    34
-   ],
-   [
-    "Aegislash",
-    35
-   ],
-   [
-    "Sneasler",
-    36
-   ],
-   [
-    "Ninetales-Alola",
-    37
-   ],
-   [
-    "Clefable",
-    38
-   ],
-   [
-    "Samurott-Hisui",
-    39
-   ],
-   [
-    "Hydreigon",
-    40
-   ],
-   [
-    "Toxapex",
-    41
-   ],
-   [
-    "Blastoise",
-    42
-   ],
-   [
-    "Scizor",
-    43
-   ],
-   [
-    "Staraptor",
-    44
-   ],
-   [
-    "Slowking-Galar",
-    45
-   ],
-   [
-    "Skeledirge",
-    46
-   ],
-   [
-    "Starmie",
-    47
-   ],
-   [
-    "Pelipper",
-    48
-   ],
-   [
-    "Scovillain",
-    49
-   ],
-   [
-    "Ceruledge",
-    50
-   ],
-   [
-    "Grimmsnarl",
-    51
-   ],
-   [
-    "Delphox",
-    52
-   ],
-   [
-    "Venusaur",
-    53
-   ],
-   [
-    "Excadrill",
-    54
-   ],
-   [
-    "Gardevoir",
-    55
-   ],
-   [
-    "Hatterene",
-    56
-   ],
-   [
-    "Goodra-Hisui",
-    57
-   ],
-   [
-    "Mawile",
-    58
-   ],
-   [
-    "Empoleon",
-    59
-   ],
-   [
-    "Meganium",
-    60
-   ],
-   [
-    "Sylveon",
-    61
-   ],
-   [
-    "Ditto",
-    62
-   ],
-   [
-    "Vanilluxe",
-    63
-   ],
-   [
-    "Dragapult",
-    64
-   ],
-   [
-    "Banette",
-    65
-   ],
-   [
-    "Snorlax",
-    66
-   ],
-   [
-    "Bellibolt",
-    67
-   ],
-   [
-    "Kleavor",
-    68
-   ],
-   [
-    "Lopunny",
-    69
-   ],
-   [
-    "Zoroark-Hisui",
-    70
-   ],
-   [
-    "Espathra",
-    71
-   ],
-   [
-    "Mamoswine",
-    72
-   ],
-   [
-    "Milotic",
-    73
-   ],
-   [
-    "Absol",
-    74
-   ],
-   [
-    "Gallade",
-    75
-   ],
-   [
-    "Skarmory",
-    76
-   ],
-   [
-    "Politoed",
-    77
-   ],
-   [
-    "Victreebel",
-    78
-   ],
-   [
-    "Polteageist",
-    79
-   ],
-   [
-    "Sableye",
-    80
-   ],
-   [
-    "Toucannon",
-    81
-   ],
-   [
-    "Annihilape",
-    82
-   ],
-   [
-    "Araquanid",
-    83
-   ],
-   [
-    "Kangaskhan",
-    84
-   ],
-   [
-    "Froslass",
-    85
-   ],
-   [
-    "Whimsicott",
-    86
-   ],
-   [
-    "Arcanine-Hisui",
-    87
-   ],
-   [
-    "Armarouge",
-    88
-   ],
-   [
-    "Houndstone",
-    89
-   ],
-   [
-    "Scolipede",
-    90
-   ],
-   [
-    "Vivillon-Fancy",
-    91
-   ],
-   [
-    "Dragalge",
-    92
-   ],
-   [
-    "Tinkaton",
-    93
-   ],
-   [
-    "Heracross",
-    94
-   ],
-   [
-    "Azumarill",
-    95
-   ],
-   [
-    "Incineroar",
-    96
-   ],
-   [
-    "Arboliva",
-    97
-   ],
-   [
-    "Overqwil",
-    98
-   ],
-   [
-    "Inteleon",
-    99
-   ],
-   [
-    "Espeon",
-    100
-   ],
-   [
-    "Vaporeon",
-    101
-   ],
-   [
-    "Orthworm",
-    102
-   ],
-   [
-    "Maushold-Four",
-    103
-   ],
-   [
-    "Serperior",
-    104
-   ],
-   [
-    "Chandelure",
-    105
-   ],
-   [
-    "Sceptile",
-    106
-   ],
-   [
-    "Basculegion-F",
-    107
-   ],
-   [
-    "Slowbro",
-    108
-   ],
-   [
-    "Torkoal",
-    109
-   ],
-   [
-    "Slowbro-Galar",
-    110
-   ],
-   [
-    "Aggron",
-    111
-   ],
-   [
-    "Gliscor",
-    112
-   ],
-   [
-    "Altaria",
-    113
-   ],
-   [
-    "Pyroar",
-    114
-   ],
-   [
-    "Slurpuff",
-    115
-   ],
-   [
-    "Tauros-Paldea-Blaze",
-    116
-   ],
-   [
-    "Diggersby",
-    117
-   ],
-   [
-    "Sinistcha",
-    118
-   ],
-   [
-    "Toxtricity",
-    119
-   ],
-   [
-    "Eelektross",
-    120
-   ],
-   [
-    "Indeedee-F",
-    121
-   ],
-   [
-    "Reuniclus",
-    122
-   ],
-   [
-    "Heliolisk",
-    123
-   ],
-   [
-    "Conkeldurr",
-    124
-   ],
-   [
-    "Slowking",
-    125
-   ],
-   [
-    "Sharpedo",
-    126
-   ],
-   [
-    "Sirfetch\u2019d",
-    127
-   ],
-   [
-    "Hawlucha",
-    128
-   ],
-   [
-    "Infernape",
-    129
-   ],
-   [
-    "Arcanine",
-    130
-   ],
-   [
-    "Alakazam",
-    131
-   ],
-   [
-    "Kommo-o",
-    132
-   ],
-   [
-    "Barbaracle",
-    133
-   ],
-   [
-    "Palafin",
-    134
-   ],
-   [
-    "Weavile",
-    135
-   ],
-   [
-    "Quaquaval",
-    136
-   ],
-   [
-    "Glalie",
-    137
-   ],
-   [
-    "Vileplume",
-    138
-   ],
-   [
-    "Chimecho",
-    139
-   ],
-   [
-    "Feraligatr",
-    140
-   ],
-   [
-    "Ampharos",
-    141
-   ],
-   [
-    "Scrafty",
-    142
-   ],
-   [
-    "Grapploct",
-    143
-   ],
-   [
-    "Salazzle",
-    144
-   ],
-   [
-    "Persian-Alola",
-    145
-   ],
-   [
-    "Aerodactyl",
-    146
-   ],
-   [
-    "Medicham",
-    147
-   ],
-   [
-    "Pidgeot",
-    148
-   ],
-   [
-    "Decidueye-Hisui",
-    149
-   ],
-   [
-    "Glaceon",
-    150
-   ],
-   [
-    "Talonflame",
-    151
-   ],
-   [
-    "Chesnaught",
-    152
-   ],
-   [
-    "Krookodile",
     153
    ],
    [
-    "Emolga",
+    "Talonflame",
     154
    ],
    [
-    "Toxtricity-Low-Key",
+    "Audino",
     155
    ],
    [
@@ -3776,19 +2726,19 @@
     156
    ],
    [
-    "Emboar",
+    "Cofagrigus",
     157
    ],
    [
-    "Jolteon",
+    "Runerigus",
     158
    ],
    [
-    "Cofagrigus",
+    "Pincurchin",
     159
    ],
    [
-    "Pincurchin",
+    "Emboar",
     160
    ],
    [
@@ -3796,7 +2746,7 @@
     161
    ],
    [
-    "Runerigus",
+    "Beedrill",
     162
    ],
    [
@@ -3804,31 +2754,31 @@
     163
    ],
    [
-    "Pinsir",
+    "Jolteon",
     164
    ],
    [
-    "Klefki",
+    "Steelix",
     165
    ],
    [
-    "Audino",
+    "Pinsir",
     166
    ],
    [
-    "Beedrill",
+    "Toxtricity-Low-Key",
     167
    ],
    [
-    "Houndoom",
+    "Klefki",
     168
    ],
    [
-    "Forretress",
+    "Typhlosion",
     169
    ],
    [
-    "Steelix",
+    "Forretress",
     170
    ],
    [
@@ -3836,15 +2786,15 @@
     171
    ],
    [
-    "Typhlosion",
+    "Houndoom",
     172
    ],
    [
-    "Roserade",
+    "Torterra",
     173
    ],
    [
-    "Noivern",
+    "Roserade",
     174
    ],
    [
@@ -3852,15 +2802,15 @@
     175
    ],
    [
-    "Torterra",
+    "Noivern",
     176
    ],
    [
-    "Morpeko",
+    "Mudsdale",
     177
    ],
    [
-    "Mudsdale",
+    "Morpeko",
     178
    ],
    [
@@ -3868,55 +2818,55 @@
     179
    ],
    [
-    "Ninetales",
+    "Bastiodon",
     180
    ],
    [
-    "Bastiodon",
+    "Ninetales",
     181
    ],
    [
-    "Rotom-Mow",
+    "Aurorus",
     182
    ],
    [
-    "Aurorus",
+    "Meowstic",
     183
    ],
    [
-    "Clawitzer",
+    "Rotom-Mow",
     184
    ],
    [
-    "Meowstic",
+    "Clawitzer",
     185
    ],
    [
-    "Goodra",
+    "Crabominable",
     186
    ],
    [
-    "Zoroark",
+    "Arbok",
     187
    ],
    [
-    "Crabominable",
+    "Zoroark",
     188
    ],
    [
-    "Tsareena",
+    "Rhyperior",
     189
    ],
    [
-    "Arbok",
+    "Goodra",
     190
    ],
    [
-    "Rhyperior",
+    "Golurk",
     191
    ],
    [
-    "Golurk",
+    "Tsareena",
     192
    ],
    [
@@ -3932,23 +2882,23 @@
     195
    ],
    [
-    "Garganacl",
+    "Drampa",
     196
    ],
    [
-    "Drampa",
+    "Camerupt",
     197
    ],
    [
-    "Machamp",
+    "Garganacl",
     198
    ],
    [
-    "Alcremie",
+    "Machamp",
     199
    ],
    [
-    "Camerupt",
+    "Alcremie",
     200
    ],
    [
@@ -3956,51 +2906,51 @@
     201
    ],
    [
-    "Stunfisk",
+    "Falinks",
     202
    ],
    [
-    "Pangoro",
+    "Stunfisk",
     203
    ],
    [
-    "Falinks",
+    "Pangoro",
     204
    ],
    [
-    "Florges",
+    "Farigiraf",
     205
    ],
    [
-    "Farigiraf",
+    "Wigglytuff",
     206
    ],
    [
-    "Wigglytuff",
+    "Leafeon",
     207
    ],
    [
-    "Avalugg",
+    "Mabosstiff",
     208
    ],
    [
-    "Mabosstiff",
+    "Musharna",
     209
    ],
    [
-    "Gourgeist-Super",
+    "Toxicroak",
     210
    ],
    [
-    "Leafeon",
+    "Florges",
     211
    ],
    [
-    "Musharna",
+    "Gourgeist-Super",
     212
    ],
    [
-    "Toxicroak",
+    "Mr. Rime",
     213
    ],
    [
@@ -4008,35 +2958,35 @@
     214
    ],
    [
-    "Liepard",
+    "Squawkabilly",
     215
    ],
    [
-    "Trevenant",
+    "Avalugg",
     216
    ],
    [
-    "Rotom-Fan",
+    "Tauros-Paldea-Aqua",
     217
    ],
    [
-    "Rotom-Frost",
+    "Trevenant",
     218
    ],
    [
-    "Mr. Rime",
+    "Rotom-Fan",
     219
    ],
    [
-    "Luxray",
+    "Liepard",
     220
    ],
    [
-    "Squawkabilly",
+    "Rotom-Frost",
     221
    ],
    [
-    "Tauros-Paldea-Aqua",
+    "Swalot",
     222
    ],
    [
@@ -4044,7 +2994,7 @@
     223
    ],
    [
-    "Swalot",
+    "Simipour",
     224
    ],
    [
@@ -4056,55 +3006,55 @@
     226
    ],
    [
-    "Avalugg-Hisui",
+    "Tauros",
     227
    ],
    [
-    "Tauros",
+    "Luxray",
     228
    ],
    [
-    "Simipour",
+    "Qwilfish",
     229
    ],
    [
-    "Tyrantrum",
+    "Decidueye",
     230
    ],
    [
-    "Decidueye",
+    "Furfrou",
     231
    ],
    [
-    "Qwilfish",
+    "Avalugg-Hisui",
     232
    ],
    [
-    "Furfrou",
+    "Tyrantrum",
     233
    ],
    [
-    "Stunfisk-Galar",
+    "Rampardos",
     234
    ],
    [
-    "Wyrdeer",
+    "Stunfisk-Galar",
     235
    ],
    [
-    "Rampardos",
+    "Squawkabilly-Yellow",
     236
    ],
    [
-    "Squawkabilly-Yellow",
+    "Dedenne",
     237
    ],
    [
-    "Perrserker",
+    "Garbodor",
     238
    ],
    [
-    "Dedenne",
+    "Perrserker",
     239
    ],
    [
@@ -4112,7 +3062,7 @@
     240
    ],
    [
-    "Garbodor",
+    "Wyrdeer",
     241
    ],
    [
@@ -4120,15 +3070,15 @@
     242
    ],
    [
-    "Farfetch\u2019d",
+    "Simisage",
     243
    ],
    [
-    "Meowstic-F",
+    "Farfetch\u2019d",
     244
    ],
    [
-    "Simisage",
+    "Meowstic-F",
     245
    ],
    [
@@ -4144,31 +3094,31 @@
     248
    ],
    [
-    "Appletun",
+    "Thievul",
     249
    ],
    [
-    "Thievul",
+    "Rotom",
     250
    ],
    [
-    "Gogoat",
+    "Lycanroc-Midnight",
     251
    ],
    [
-    "Flapple",
+    "Watchog",
     252
    ],
    [
-    "Rotom",
+    "Appletun",
     253
    ],
    [
-    "Watchog",
+    "Gogoat",
     254
    ],
    [
-    "Lycanroc-Midnight",
+    "Flapple",
     255
    ],
    [
@@ -4176,15 +3126,15 @@
     256
    ],
    [
-    "Passimian",
+    "Persian",
     257
    ],
    [
-    "Persian",
+    "Gourgeist",
     258
    ],
    [
-    "Gourgeist",
+    "Passimian",
     259
    ],
    [
@@ -4200,7 +3150,7 @@
     262
    ]
   ],
-  "2026-11-18": [
+  "2026-11-17": [
    [
     "Garchomp",
     1
@@ -4290,11 +3240,11 @@
     22
    ],
    [
-    "Umbreon",
+    "Greninja",
     23
    ],
    [
-    "Greninja",
+    "Umbreon",
     24
    ],
    [
@@ -4306,11 +3256,11 @@
     26
    ],
    [
-    "Blaziken",
+    "Kingambit",
     27
    ],
    [
-    "Kingambit",
+    "Blaziken",
     28
    ],
    [
@@ -4322,11 +3272,11 @@
     30
    ],
    [
-    "Volcarona",
+    "Swampert",
     31
    ],
    [
-    "Swampert",
+    "Volcarona",
     32
    ],
    [
@@ -4350,11 +3300,11 @@
     37
    ],
    [
-    "Hydreigon",
+    "Clefable",
     38
    ],
    [
-    "Clefable",
+    "Hydreigon",
     39
    ],
    [
@@ -4362,11 +3312,11 @@
     40
    ],
    [
-    "Slowking-Galar",
+    "Samurott-Hisui",
     41
    ],
    [
-    "Samurott-Hisui",
+    "Slowking-Galar",
     42
    ],
    [
@@ -4410,11 +3360,11 @@
     52
    ],
    [
-    "Excadrill",
+    "Pelipper",
     53
    ],
    [
-    "Pelipper",
+    "Excadrill",
     54
    ],
    [
@@ -4426,15 +3376,15 @@
     56
    ],
    [
-    "Sylveon",
+    "Mawile",
     57
    ],
    [
-    "Mawile",
+    "Gardevoir",
     58
    ],
    [
-    "Gardevoir",
+    "Sylveon",
     59
    ],
    [
@@ -4446,15 +3396,15 @@
     61
    ],
    [
-    "Snorlax",
+    "Ditto",
     62
    ],
    [
-    "Dragapult",
+    "Snorlax",
     63
    ],
    [
-    "Ditto",
+    "Dragapult",
     64
    ],
    [
@@ -4466,11 +3416,11 @@
     66
    ],
    [
-    "Bellibolt",
+    "Banette",
     67
    ],
    [
-    "Banette",
+    "Bellibolt",
     68
    ],
    [
@@ -4510,15 +3460,15 @@
     77
    ],
    [
-    "Sableye",
+    "Politoed",
     78
    ],
    [
-    "Annihilape",
+    "Sableye",
     79
    ],
    [
-    "Politoed",
+    "Annihilape",
     80
    ],
    [
@@ -4566,11 +3516,11 @@
     91
    ],
    [
-    "Heracross",
+    "Vivillon-Fancy",
     92
    ],
    [
-    "Vivillon-Fancy",
+    "Heracross",
     93
    ],
    [
@@ -4590,11 +3540,11 @@
     97
    ],
    [
-    "Arboliva",
+    "Vaporeon",
     98
    ],
    [
-    "Vaporeon",
+    "Arboliva",
     99
    ],
    [
@@ -4606,11 +3556,11 @@
     101
    ],
    [
-    "Serperior",
+    "Overqwil",
     102
    ],
    [
-    "Overqwil",
+    "Serperior",
     103
    ],
    [
@@ -4662,11 +3612,11 @@
     115
    ],
    [
-    "Torkoal",
+    "Tauros-Paldea-Blaze",
     116
    ],
    [
-    "Tauros-Paldea-Blaze",
+    "Torkoal",
     117
    ],
    [
@@ -4682,79 +3632,79 @@
     120
    ],
    [
-    "Sirfetch\u2019d",
+    "Sharpedo",
     121
    ],
    [
-    "Sharpedo",
+    "Sirfetch\u2019d",
     122
    ],
    [
-    "Persian-Alola",
+    "Toxtricity",
     123
    ],
    [
-    "Toxtricity",
+    "Barbaracle",
     124
    ],
    [
-    "Barbaracle",
+    "Conkeldurr",
     125
    ],
    [
-    "Conkeldurr",
+    "Indeedee-F",
     126
    ],
    [
-    "Indeedee-F",
+    "Reuniclus",
     127
    ],
    [
-    "Reuniclus",
+    "Slowking",
     128
    ],
    [
-    "Slowking",
+    "Hawlucha",
     129
    ],
    [
-    "Arcanine",
+    "Alakazam",
     130
    ],
    [
-    "Hawlucha",
+    "Persian-Alola",
     131
    ],
    [
-    "Weavile",
+    "Arcanine",
     132
    ],
    [
-    "Alakazam",
+    "Weavile",
     133
    ],
    [
-    "Glalie",
+    "Quaquaval",
     134
    ],
    [
-    "Quaquaval",
+    "Glalie",
     135
    ],
    [
-    "Scrafty",
+    "Kommo-o",
     136
    ],
    [
-    "Salazzle",
+    "Palafin",
     137
    ],
    [
-    "Kommo-o",
+    "Scrafty",
     138
    ],
    [
-    "Palafin",
+    "Salazzle",
     139
    ],
    [
@@ -4762,19 +3712,19 @@
     140
    ],
    [
-    "Feraligatr",
+    "Vileplume",
     141
    ],
    [
-    "Vileplume",
+    "Feraligatr",
     142
    ],
    [
-    "Grapploct",
+    "Chimecho",
     143
    ],
    [
-    "Chimecho",
+    "Grapploct",
     144
    ],
    [
@@ -4790,23 +3740,23 @@
     147
    ],
    [
-    "Emboar",
+    "Glaceon",
     148
    ],
    [
-    "Glaceon",
+    "Medicham",
     149
    ],
    [
-    "Medicham",
+    "Jolteon",
     150
    ],
    [
-    "Jolteon",
+    "Typhlosion-Hisui",
     151
    ],
    [
-    "Typhlosion-Hisui",
+    "Klefki",
     152
    ],
    [
@@ -4814,23 +3764,23 @@
     153
    ],
    [
-    "Klefki",
+    "Beedrill",
     154
    ],
    [
-    "Beedrill",
+    "Pidgeot",
     155
    ],
    [
-    "Toxtricity-Low-Key",
+    "Emboar",
     156
    ],
    [
-    "Chesnaught",
+    "Toxtricity-Low-Key",
     157
    ],
    [
-    "Pidgeot",
+    "Chesnaught",
     158
    ],
    [
@@ -4838,7 +3788,7 @@
     159
    ],
    [
-    "Pinsir",
+    "Steelix",
     160
    ],
    [
@@ -4846,7 +3796,7 @@
     161
    ],
    [
-    "Steelix",
+    "Pinsir",
     162
    ],
    [
@@ -4854,23 +3804,23 @@
     163
    ],
    [
-    "Mudsdale",
+    "Cofagrigus",
     164
    ],
    [
-    "Cofagrigus",
+    "Houndoom",
     165
    ],
    [
-    "Houndoom",
+    "Malamar",
     166
    ],
    [
-    "Malamar",
+    "Runerigus",
     167
    ],
    [
-    "Runerigus",
+    "Emolga",
     168
    ],
    [
@@ -4878,19 +3828,19 @@
     169
    ],
    [
-    "Emolga",
+    "Mudsdale",
     170
    ],
    [
-    "Abomasnow",
+    "Pincurchin",
     171
    ],
    [
-    "Pincurchin",
+    "Roserade",
     172
    ],
    [
-    "Roserade",
+    "Abomasnow",
     173
    ],
    [
@@ -4902,19 +3852,19 @@
     175
    ],
    [
-    "Torterra",
+    "Audino",
     176
    ],
    [
-    "Ninetales",
+    "Morpeko",
     177
    ],
    [
-    "Morpeko",
+    "Ninetales",
     178
    ],
    [
-    "Audino",
+    "Torterra",
     179
    ],
    [
@@ -4926,11 +3876,11 @@
     181
    ],
    [
-    "Rhyperior",
+    "Typhlosion",
     182
    ],
    [
-    "Typhlosion",
+    "Rhyperior",
     183
    ],
    [
@@ -4946,31 +3896,31 @@
     186
    ],
    [
-    "Garganacl",
+    "Bastiodon",
     187
    ],
    [
-    "Aurorus",
+    "Garganacl",
     188
    ],
    [
-    "Bastiodon",
+    "Rotom-Mow",
     189
    ],
    [
-    "Manectric",
+    "Aurorus",
     190
    ],
    [
-    "Rotom-Mow",
+    "Manectric",
     191
    ],
    [
-    "Machamp",
+    "Tsareena",
     192
    ],
    [
-    "Tsareena",
+    "Machamp",
     193
    ],
    [
@@ -4982,11 +3932,11 @@
     195
    ],
    [
-    "Hydrapple",
+    "Alcremie",
     196
    ],
    [
-    "Alcremie",
+    "Hydrapple",
     197
    ],
    [
@@ -5006,19 +3956,19 @@
     201
    ],
    [
-    "Avalugg-Hisui",
+    "Avalugg",
     202
    ],
    [
-    "Avalugg",
+    "Avalugg-Hisui",
     203
    ],
    [
-    "Leafeon",
+    "Stunfisk",
     204
    ],
    [
-    "Trevenant",
+    "Leafeon",
     205
    ],
    [
@@ -5026,23 +3976,23 @@
     206
    ],
    [
-    "Stunfisk",
+    "Trevenant",
     207
    ],
    [
-    "Ariados",
+    "Flareon",
     208
    ],
    [
-    "Flareon",
+    "Pangoro",
     209
    ],
    [
-    "Pangoro",
+    "Ariados",
     210
    ],
    [
-    "Tauros-Paldea-Aqua",
+    "Florges",
     211
    ],
    [
@@ -5050,7 +4000,7 @@
     212
    ],
    [
-    "Florges",
+    "Tauros-Paldea-Aqua",
     213
    ],
    [
@@ -5058,27 +4008,27 @@
     214
    ],
    [
-    "Rotom-Frost",
+    "Toxicroak",
     215
    ],
    [
-    "Swalot",
+    "Liepard",
     216
    ],
    [
-    "Liepard",
+    "Rotom-Frost",
     217
    ],
    [
-    "Luxray",
+    "Swalot",
     218
    ],
    [
-    "Beartic",
+    "Luxray",
     219
    ],
    [
-    "Toxicroak",
+    "Beartic",
     220
    ],
    [
@@ -5094,23 +4044,23 @@
     223
    ],
    [
-    "Mabosstiff",
+    "Squawkabilly",
     224
    ],
    [
-    "Squawkabilly",
+    "Gourgeist-Super",
     225
    ],
    [
-    "Raichu-Alola",
+    "Mabosstiff",
     226
    ],
    [
-    "Gourgeist-Super",
+    "Decidueye",
     227
    ],
    [
-    "Decidueye",
+    "Raichu-Alola",
     228
    ],
    [
@@ -5118,11 +4068,11 @@
     229
    ],
    [
-    "Squawkabilly-Yellow",
+    "Mr. Mime",
     230
    ],
    [
-    "Mr. Mime",
+    "Squawkabilly-Yellow",
     231
    ],
    [
@@ -5130,7 +4080,7 @@
     232
    ],
    [
-    "Qwilfish",
+    "Stunfisk-Galar",
     233
    ],
    [
@@ -5138,7 +4088,7 @@
     234
    ],
    [
-    "Stunfisk-Galar",
+    "Qwilfish",
     235
    ],
    [
@@ -5166,11 +4116,11 @@
     241
    ],
    [
-    "Lycanroc-Midnight",
+    "Meowstic-F",
     242
    ],
    [
-    "Meowstic-F",
+    "Lycanroc-Midnight",
     243
    ],
    [
@@ -5178,11 +4128,11 @@
     244
    ],
    [
-    "Garbodor",
+    "Farfetch\u2019d",
     245
    ],
    [
-    "Farfetch\u2019d",
+    "Garbodor",
     246
    ],
    [
@@ -5194,23 +4144,23 @@
     248
    ],
    [
-    "Flapple",
+    "Thievul",
     249
    ],
    [
-    "Thievul",
+    "Flapple",
     250
    ],
    [
-    "Aromatisse",
+    "Gogoat",
     251
    ],
    [
-    "Rotom",
+    "Aromatisse",
     252
    ],
    [
-    "Gogoat",
+    "Rotom",
     253
    ],
    [
@@ -5250,7 +4200,7 @@
     262
    ]
   ],
-  "2026-11-25": [
+  "2026-11-24": [
    [
     "Garchomp",
     1
@@ -5292,11 +4242,11 @@
     10
    ],
    [
-    "Meowscarada",
+    "Gholdengo",
     11
    ],
    [
-    "Gholdengo",
+    "Meowscarada",
     12
    ],
    [
@@ -5372,11 +4322,11 @@
     30
    ],
    [
-    "Sneasler",
+    "Swampert",
     31
    ],
    [
-    "Swampert",
+    "Sneasler",
     32
    ],
    [
@@ -5412,23 +4362,23 @@
     40
    ],
    [
-    "Staraptor",
+    "Slowking-Galar",
     41
    ],
    [
-    "Slowking-Galar",
+    "Staraptor",
     42
    ],
    [
-    "Skeledirge",
+    "Starmie",
     43
    ],
    [
-    "Starmie",
+    "Samurott-Hisui",
     44
    ],
    [
-    "Samurott-Hisui",
+    "Skeledirge",
     45
    ],
    [
@@ -5440,11 +4390,11 @@
     47
    ],
    [
-    "Venusaur",
+    "Ceruledge",
     48
    ],
    [
-    "Ceruledge",
+    "Venusaur",
     49
    ],
    [
@@ -5496,11 +4446,11 @@
     61
    ],
    [
-    "Ditto",
+    "Gardevoir",
     62
    ],
    [
-    "Gardevoir",
+    "Ditto",
     63
    ],
    [
@@ -5508,11 +4458,11 @@
     64
    ],
    [
-    "Lopunny",
+    "Vanilluxe",
     65
    ],
    [
-    "Vanilluxe",
+    "Lopunny",
     66
    ],
    [
@@ -5520,11 +4470,11 @@
     67
    ],
    [
-    "Milotic",
+    "Banette",
     68
    ],
    [
-    "Banette",
+    "Milotic",
     69
    ],
    [
@@ -5588,15 +4538,15 @@
     84
    ],
    [
-    "Arcanine-Hisui",
+    "Kangaskhan",
     85
    ],
    [
-    "Kangaskhan",
+    "Froslass",
     86
    ],
    [
-    "Froslass",
+    "Arcanine-Hisui",
     87
    ],
    [
@@ -5608,15 +4558,15 @@
     89
    ],
    [
-    "Scolipede",
+    "Heracross",
     90
    ],
    [
-    "Heracross",
+    "Houndstone",
     91
    ],
    [
-    "Houndstone",
+    "Scolipede",
     92
    ],
    [
@@ -5672,11 +4622,11 @@
     105
    ],
    [
-    "Slowbro",
+    "Basculegion-F",
     106
    ],
    [
-    "Basculegion-F",
+    "Slowbro",
     107
    ],
    [
@@ -5720,11 +4670,11 @@
     117
    ],
    [
-    "Sirfetch\u2019d",
+    "Tauros-Paldea-Blaze",
     118
    ],
    [
-    "Tauros-Paldea-Blaze",
+    "Sirfetch\u2019d",
     119
    ],
    [
@@ -5740,11 +4690,11 @@
     122
    ],
    [
-    "Sharpedo",
+    "Pyroar",
     123
    ],
    [
-    "Pyroar",
+    "Sharpedo",
     124
    ],
    [
@@ -5768,31 +4718,31 @@
     129
    ],
    [
-    "Emboar",
+    "Hawlucha",
     130
    ],
    [
-    "Hawlucha",
+    "Emboar",
     131
    ],
    [
-    "Alakazam",
+    "Reuniclus",
     132
    ],
    [
-    "Reuniclus",
+    "Alakazam",
     133
    ],
    [
-    "Slowking",
+    "Barbaracle",
     134
    ],
    [
-    "Barbaracle",
+    "Quaquaval",
     135
    ],
    [
-    "Quaquaval",
+    "Slowking",
     136
    ],
    [
@@ -5820,11 +4770,11 @@
     142
    ],
    [
-    "Decidueye-Hisui",
+    "Vileplume",
     143
    ],
    [
-    "Vileplume",
+    "Decidueye-Hisui",
     144
    ],
    [
@@ -5872,11 +4822,11 @@
     155
    ],
    [
-    "Steelix",
+    "Klefki",
     156
    ],
    [
-    "Klefki",
+    "Steelix",
     157
    ],
    [
@@ -5884,11 +4834,11 @@
     158
    ],
    [
-    "Krookodile",
+    "Toxtricity-Low-Key",
     159
    ],
    [
-    "Toxtricity-Low-Key",
+    "Krookodile",
     160
    ],
    [
@@ -5900,11 +4850,11 @@
     162
    ],
    [
-    "Noivern",
+    "Cofagrigus",
     163
    ],
    [
-    "Cofagrigus",
+    "Spiritomb",
     164
    ],
    [
@@ -5916,7 +4866,7 @@
     166
    ],
    [
-    "Spiritomb",
+    "Noivern",
     167
    ],
    [
@@ -5932,15 +4882,15 @@
     170
    ],
    [
-    "Forretress",
+    "Pincurchin",
     171
    ],
    [
-    "Goodra",
+    "Forretress",
     172
    ],
    [
-    "Pincurchin",
+    "Goodra",
     173
    ],
    [
@@ -5952,11 +4902,11 @@
     175
    ],
    [
-    "Pikachu",
+    "Ninetales",
     176
    ],
    [
-    "Ninetales",
+    "Pikachu",
     177
    ],
    [
@@ -5980,19 +4930,19 @@
     182
    ],
    [
-    "Manectric",
+    "Audino",
     183
    ],
    [
-    "Audino",
+    "Manectric",
     184
    ],
    [
-    "Garganacl",
+    "Crabominable",
     185
    ],
    [
-    "Crabominable",
+    "Garganacl",
     186
    ],
    [
@@ -6048,11 +4998,11 @@
     199
    ],
    [
-    "Ariados",
+    "Meowstic",
     200
    ],
    [
-    "Meowstic",
+    "Ariados",
     201
    ],
    [
@@ -6064,11 +5014,11 @@
     203
    ],
    [
-    "Flareon",
+    "Trevenant",
     204
    ],
    [
-    "Trevenant",
+    "Flareon",
     205
    ],
    [
@@ -6080,11 +5030,11 @@
     207
    ],
    [
-    "Stunfisk",
+    "Farigiraf",
     208
    ],
    [
-    "Farigiraf",
+    "Stunfisk",
     209
    ],
    [
@@ -6092,27 +5042,27 @@
     210
    ],
    [
-    "Beartic",
+    "Rotom-Frost",
     211
    ],
    [
-    "Rotom-Frost",
+    "Luxray",
     212
    ],
    [
-    "Swalot",
+    "Beartic",
     213
    ],
    [
-    "Luxray",
+    "Florges",
     214
    ],
    [
-    "Liepard",
+    "Swalot",
     215
    ],
    [
-    "Florges",
+    "Liepard",
     216
    ],
    [
@@ -6132,23 +5082,23 @@
     220
    ],
    [
-    "Raichu-Alola",
+    "Toxicroak",
     221
    ],
    [
-    "Toxicroak",
+    "Furfrou",
     222
    ],
    [
-    "Furfrou",
+    "Raichu-Alola",
     223
    ],
    [
-    "Wigglytuff",
+    "Mr. Rime",
     224
    ],
    [
-    "Mr. Rime",
+    "Wigglytuff",
     225
    ],
    [
@@ -6156,11 +5106,11 @@
     226
    ],
    [
-    "Decidueye",
+    "Squawkabilly",
     227
    ],
    [
-    "Squawkabilly",
+    "Decidueye",
     228
    ],
    [
@@ -6172,11 +5122,11 @@
     230
    ],
    [
-    "Squawkabilly-Yellow",
+    "Rampardos",
     231
    ],
    [
-    "Rampardos",
+    "Squawkabilly-Yellow",
     232
    ],
    [
@@ -6212,11 +5162,11 @@
     240
    ],
    [
-    "Simipour",
+    "Perrserker",
     241
    ],
    [
-    "Perrserker",
+    "Simipour",
     242
    ],
    [
@@ -6300,7 +5250,7 @@
     262
    ]
   ],
-  "2026-12-02": [
+  "2026-12-01": [
    [
     "Garchomp",
     1
@@ -6310,7 +5260,7 @@
     2
    ],
    [
-    "Heatran",
+    "Hippowdon",
     3
    ],
    [
@@ -6318,339 +5268,339 @@
     4
    ],
    [
-    "Latios",
+    "Archaludon",
     5
    ],
    [
-    "Rillaboom",
+    "Mimikyu",
     6
    ],
    [
-    "Salamence",
+    "Lucario",
     7
    ],
    [
-    "Hippowdon",
+    "Charizard",
     8
    ],
    [
-    "Archaludon",
+    "Salamence",
     9
    ],
    [
-    "Mimikyu",
+    "Basculegion",
     10
    ],
    [
-    "Dondozo",
+    "Meowscarada",
     11
    ],
    [
-    "Dragonite",
+    "Gholdengo",
     12
    ],
    [
-    "Latias",
+    "Corviknight",
     13
    ],
    [
-    "Meowscarada",
+    "Dragonite",
     14
    ],
    [
-    "Basculegion",
+    "Baxcalibur",
     15
    ],
    [
-    "Charizard",
+    "Metagross",
     16
    ],
    [
-    "Corviknight",
+    "Rillaboom",
     17
    ],
    [
-    "Lucario",
+    "Gyarados",
     18
    ],
    [
-    "Gliscor",
+    "Indeedee",
     19
    ],
    [
-    "Metagross",
+    "Glimmora",
     20
    ],
    [
-    "Gholdengo",
+    "Umbreon",
     21
    ],
    [
-    "Greninja-Bond",
+    "Cinderace",
     22
    ],
    [
-    "Gyarados",
+    "Rotom-Wash",
     23
    ],
    [
-    "Regieleki",
+    "Blaziken",
     24
    ],
    [
-    "Tyranitar",
+    "Greninja",
     25
    ],
    [
-    "Baxcalibur",
+    "Rotom-Heat",
     26
    ],
    [
-    "Blaziken",
+    "Gengar",
     27
    ],
    [
-    "Gengar",
+    "Raichu",
     28
    ],
    [
-    "Floette-Eternal",
+    "Kingambit",
     29
    ],
    [
-    "Scizor",
+    "Volcarona",
     30
    ],
    [
-    "Aegislash",
+    "Sneasler",
     31
    ],
    [
-    "Meganium",
+    "Ninetales-Alola",
     32
    ],
    [
-    "Umbreon",
+    "Swampert",
     33
    ],
    [
-    "Kingambit",
+    "Tyranitar",
     34
    ],
    [
-    "Glimmora",
+    "Aegislash",
     35
    ],
    [
-    "Zangoose",
+    "Hydreigon",
     36
    ],
    [
-    "Rotom-Wash",
+    "Pawmot",
     37
    ],
    [
-    "Indeedee",
+    "Toxapex",
     38
    ],
    [
-    "Mawile",
+    "Clefable",
     39
    ],
    [
-    "Hydreigon",
+    "Staraptor",
     40
    ],
    [
-    "Ninetales-Alola",
+    "Floette-Eternal",
     41
    ],
    [
-    "Starmie",
+    "Slowking-Galar",
     42
    ],
    [
-    "Porygon-Z",
+    "Skeledirge",
     43
    ],
    [
-    "Cinderace",
+    "Scizor",
     44
    ],
    [
-    "Greninja",
+    "Starmie",
     45
    ],
    [
-    "Slowking-Galar",
+    "Samurott-Hisui",
     46
    ],
    [
-    "Raichu",
+    "Blastoise",
     47
    ],
    [
-    "Toxapex",
+    "Venusaur",
     48
    ],
    [
-    "Venusaur",
+    "Ceruledge",
     49
    ],
    [
-    "Samurott-Hisui",
+    "Delphox",
     50
    ],
    [
-    "Staraptor",
+    "Scovillain",
     51
    ],
    [
-    "Pawmot",
+    "Grimmsnarl",
     52
    ],
    [
-    "Clefable",
+    "Pelipper",
     53
    ],
    [
-    "Sneasler",
+    "Hatterene",
     54
    ],
    [
-    "Rotom-Heat",
+    "Excadrill",
     55
    ],
    [
-    "Swampert",
+    "Goodra-Hisui",
     56
    ],
    [
-    "Volcarona",
+    "Sylveon",
     57
    ],
    [
-    "Ceruledge",
+    "Snorlax",
     58
    ],
    [
-    "Tatsugiri-Droopy",
+    "Mawile",
     59
    ],
    [
-    "Goodra-Hisui",
+    "Dragapult",
     60
    ],
    [
-    "Lopunny",
+    "Empoleon",
     61
    ],
    [
-    "Dragapult",
+    "Ditto",
     62
    ],
    [
-    "Snorlax",
+    "Meganium",
     63
    ],
    [
-    "Grimmsnarl",
+    "Gardevoir",
     64
    ],
    [
-    "Tatsugiri",
+    "Lopunny",
     65
    ],
    [
-    "Hatterene",
+    "Vanilluxe",
     66
    ],
    [
-    "Vanilluxe",
+    "Bellibolt",
     67
    ],
    [
-    "Skarmory",
+    "Milotic",
     68
    ],
    [
-    "Espathra",
+    "Kleavor",
     69
    ],
    [
-    "Ditto",
+    "Banette",
     70
    ],
    [
-    "Milotic",
+    "Zoroark-Hisui",
     71
    ],
    [
-    "Terrakion",
+    "Mamoswine",
     72
    ],
    [
-    "Mamoswine",
+    "Espathra",
     73
    ],
    [
-    "Sylveon",
+    "Skarmory",
     74
    ],
    [
-    "Delphox",
+    "Sableye",
     75
    ],
    [
-    "Regidrago",
+    "Absol",
     76
    ],
    [
-    "Pelipper",
+    "Victreebel",
     77
    ],
    [
-    "Skeledirge",
+    "Annihilape",
     78
    ],
    [
-    "Victreebel",
+    "Gallade",
     79
    ],
    [
-    "Bellibolt",
+    "Araquanid",
     80
    ],
    [
-    "Regice",
+    "Politoed",
     81
    ],
    [
-    "Azumarill",
+    "Whimsicott",
     82
    ],
    [
-    "Gallade",
+    "Arcanine-Hisui",
     83
    ],
    [
-    "Excadrill",
+    "Polteageist",
     84
    ],
    [
-    "Scovillain",
+    "Kangaskhan",
     85
    ],
    [
-    "Banette",
+    "Froslass",
     86
    ],
    [
-    "Absol",
+    "Toucannon",
     87
    ],
    [
-    "Registeel",
+    "Armarouge",
     88
    ],
    [
@@ -6658,575 +5608,699 @@
     89
    ],
    [
-    "Regirock",
+    "Scolipede",
     90
    ],
    [
-    "Blastoise",
+    "Vivillon-Fancy",
     91
    ],
    [
-    "Araquanid",
+    "Azumarill",
     92
    ],
    [
-    "Tatsugiri-Stretchy",
+    "Heracross",
     93
    ],
    [
-    "Kangaskhan",
+    "Inteleon",
     94
    ],
    [
-    "Conkeldurr",
+    "Houndstone",
     95
    ],
    [
-    "Empoleon",
+    "Incineroar",
     96
    ],
    [
-    "Gardevoir",
+    "Tinkaton",
     97
    ],
    [
-    "Zoroark-Hisui",
+    "Maushold-Four",
     98
    ],
    [
-    "Froslass",
+    "Sceptile",
     99
    ],
    [
-    "Annihilape",
+    "Espeon",
     100
    ],
    [
-    "Chesnaught",
+    "Vaporeon",
     101
    ],
    [
-    "Scolipede",
+    "Serperior",
     102
    ],
    [
-    "Whimsicott",
+    "Chandelure",
     103
    ],
    [
-    "Sableye",
+    "Arboliva",
     104
    ],
    [
-    "Cobalion",
+    "Overqwil",
     105
    ],
    [
-    "Diggersby",
+    "Slowbro-Galar",
     106
    ],
    [
-    "Incineroar",
+    "Sinistcha",
     107
    ],
    [
-    "Emboar",
+    "Slowbro",
     108
    ],
    [
-    "Grafaiai",
+    "Aggron",
     109
    ],
    [
-    "Armarouge",
+    "Basculegion-F",
     110
    ],
    [
-    "Sceptile",
+    "Eelektross",
     111
    ],
    [
-    "Polteageist",
+    "Altaria",
     112
    ],
    [
-    "Talonflame",
+    "Orthworm",
     113
    ],
    [
-    "Slowbro",
+    "Gliscor",
     114
    ],
    [
-    "Orthworm",
+    "Indeedee-F",
     115
    ],
    [
-    "Virizion",
+    "Sirfetch\u2019d",
     116
    ],
    [
-    "Tauros-Paldea-Blaze",
+    "Persian-Alola",
     117
    ],
    [
-    "Kleavor",
+    "Tauros-Paldea-Blaze",
     118
    ],
    [
-    "Altaria",
+    "Torkoal",
     119
    ],
    [
-    "Flamigo",
+    "Heliolisk",
     120
    ],
    [
-    "Hawlucha",
+    "Diggersby",
     121
    ],
    [
-    "Heracross",
+    "Arcanine",
     122
    ],
    [
-    "Rotom-Mow",
+    "Sharpedo",
     123
    ],
    [
-    "Flygon",
+    "Weavile",
     124
    ],
    [
-    "Sinistcha",
+    "Pyroar",
     125
    ],
    [
-    "Noivern",
+    "Toxtricity",
     126
    ],
    [
-    "Toucannon",
+    "Conkeldurr",
     127
    ],
    [
-    "Vivillon-Fancy",
+    "Hawlucha",
     128
    ],
    [
-    "Glaceon",
+    "Slurpuff",
     129
    ],
    [
-    "Heliolisk",
+    "Glalie",
     130
    ],
    [
-    "Cryogonal",
+    "Slowking",
     131
    ],
    [
-    "Slurpuff",
+    "Quaquaval",
     132
    ],
    [
-    "Emolga",
+    "Emboar",
     133
    ],
    [
-    "Medicham",
+    "Palafin",
     134
    ],
    [
-    "Arboliva",
+    "Alakazam",
     135
    ],
    [
-    "Persian-Alola",
+    "Salazzle",
     136
    ],
    [
-    "Politoed",
+    "Reuniclus",
     137
    ],
    [
-    "Overqwil",
+    "Barbaracle",
     138
    ],
    [
-    "Arcanine-Hisui",
+    "Decidueye-Hisui",
     139
    ],
    [
-    "Serperior",
+    "Scrafty",
     140
    ],
    [
-    "Slowking",
+    "Kommo-o",
     141
    ],
    [
-    "Palafin",
+    "Infernape",
     142
    ],
    [
-    "Kecleon",
+    "Chimecho",
     143
    ],
    [
-    "Torkoal",
+    "Feraligatr",
     144
    ],
    [
-    "Lycanroc-Dusk",
+    "Grapploct",
     145
    ],
    [
-    "Basculegion-F",
+    "Vileplume",
     146
    ],
    [
-    "Regigigas",
+    "Aerodactyl",
     147
    ],
    [
-    "Runerigus",
+    "Ampharos",
     148
    ],
    [
-    "Audino",
+    "Jolteon",
     149
    ],
    [
-    "Furfrou",
+    "Typhlosion-Hisui",
     150
    ],
    [
-    "Tinkaton",
+    "Glaceon",
     151
    ],
    [
-    "Slowbro-Galar",
+    "Medicham",
     152
    ],
    [
-    "Kommo-o",
+    "Steelix",
     153
    ],
    [
-    "Toxtricity",
+    "Lycanroc-Dusk",
     154
    ],
    [
-    "Barbaracle",
+    "Beedrill",
     155
    ],
    [
-    "Toxtricity-Low-Key",
+    "Mudsdale",
     156
    ],
    [
-    "Pyroar",
+    "Krookodile",
     157
    ],
    [
-    "Typhlosion-Hisui",
+    "Chesnaught",
     158
    ],
    [
-    "Glalie",
+    "Klefki",
     159
    ],
    [
-    "Avalugg",
+    "Talonflame",
     160
    ],
    [
-    "Machamp",
+    "Noivern",
     161
    ],
    [
-    "Vaporeon",
+    "Pidgeot",
     162
    ],
    [
-    "Abomasnow",
+    "Toxtricity-Low-Key",
     163
    ],
    [
-    "Pangoro",
+    "Runerigus",
     164
    ],
    [
-    "Roserade",
+    "Cofagrigus",
     165
    ],
    [
-    "Aerodactyl",
+    "Spiritomb",
     166
    ],
    [
-    "Ariados",
+    "Malamar",
     167
    ],
    [
-    "Infernape",
+    "Pinsir",
     168
    ],
    [
-    "Samurott",
+    "Abomasnow",
     169
    ],
    [
-    "Maushold-Four",
+    "Forretress",
     170
    ],
    [
-    "Houndstone",
+    "Houndoom",
     171
    ],
    [
-    "Avalugg-Hisui",
+    "Goodra",
     172
    ],
    [
-    "Sirfetch\u2019d",
+    "Roserade",
     173
    ],
    [
-    "Indeedee-F",
+    "Pincurchin",
     174
    ],
    [
-    "Trevenant",
+    "Pikachu",
     175
    ],
    [
-    "Beedrill",
+    "Ninetales",
     176
    ],
    [
-    "Pidgeot",
+    "Emolga",
     177
    ],
    [
-    "Forretress",
+    "Drampa",
     178
    ],
    [
-    "Luxray",
+    "Torterra",
     179
    ],
    [
-    "Decidueye-Hisui",
+    "Clawitzer",
     180
    ],
    [
-    "Espeon",
+    "Morpeko",
     181
    ],
    [
-    "Zoroark",
+    "Manectric",
     182
    ],
    [
-    "Eelektross",
+    "Garganacl",
     183
    ],
    [
-    "Pincurchin",
+    "Rhyperior",
     184
    ],
    [
-    "Garganacl",
+    "Crabominable",
     185
    ],
    [
-    "Steelix",
+    "Machamp",
     186
    ],
    [
-    "Manectric",
+    "Aurorus",
     187
    ],
    [
-    "Grumpig",
+    "Zoroark",
     188
    ],
    [
-    "Chimecho",
+    "Audino",
     189
    ],
    [
-    "Rhyperior",
+    "Typhlosion",
     190
    ],
    [
-    "Chandelure",
+    "Hydrapple",
     191
    ],
    [
-    "Gourgeist-Super",
+    "Rotom-Mow",
     192
    ],
    [
-    "Aurorus",
+    "Tsareena",
     193
    ],
    [
-    "Goodra",
+    "Golurk",
     194
    ],
    [
-    "Morpeko",
+    "Bastiodon",
     195
    ],
    [
-    "Hydrapple",
+    "Alcremie",
     196
    ],
    [
-    "Weavile",
+    "Sandaconda",
     197
    ],
    [
-    "Malamar",
+    "Ariados",
     198
    ],
    [
-    "Grapploct",
+    "Arbok",
     199
    ],
    [
-    "Ampharos",
+    "Rotom-Fan",
     200
    ],
    [
-    "Aggron",
+    "Flareon",
     201
    ],
    [
-    "Seviper",
+    "Trevenant",
     202
    ],
    [
-    "Cofagrigus",
+    "Meowstic",
     203
    ],
    [
-    "Reuniclus",
+    "Camerupt",
     204
    ],
    [
-    "Lycanroc",
+    "Leafeon",
     205
    ],
    [
-    "Alcremie",
+    "Avalugg",
     206
    ],
    [
-    "Quaquaval",
+    "Avalugg-Hisui",
     207
    ],
    [
-    "Vileplume",
+    "Farigiraf",
     208
    ],
    [
-    "Arcanine",
+    "Beartic",
     209
    ],
    [
-    "Pinsir",
+    "Stunfisk",
     210
    ],
    [
-    "Flareon",
+    "Florges",
     211
    ],
    [
-    "Typhlosion",
+    "Rotom-Frost",
     212
    ],
    [
-    "Sharpedo",
+    "Liepard",
     213
    ],
    [
-    "Scrafty",
+    "Tyrantrum",
     214
    ],
    [
-    "Stunfisk",
+    "Pangoro",
     215
    ],
    [
-    "Gourgeist-Small",
+    "Swalot",
     216
    ],
    [
-    "Salazzle",
+    "Luxray",
     217
    ],
    [
-    "Inteleon",
+    "Tauros-Paldea-Aqua",
     218
    ],
    [
-    "Swalot",
+    "Raichu-Alola",
     219
    ],
    [
-    "Torterra",
+    "Falinks",
     220
    ],
    [
-    "Bastiodon",
+    "Toxicroak",
     221
    ],
    [
-    "Krookodile",
+    "Wigglytuff",
     222
    ],
    [
-    "Beartic",
+    "Furfrou",
     223
    ],
    [
-    "Klefki",
+    "Mr. Rime",
     224
    ],
    [
-    "Crabominable",
+    "Musharna",
     225
    ],
    [
-    "Lycanroc-Midnight",
+    "Mabosstiff",
     226
    ],
    [
-    "Mudsdale",
+    "Decidueye",
     227
    ],
    [
-    "Falinks",
+    "Squawkabilly-Yellow",
     228
    ],
    [
-    "Wyrdeer",
+    "Squawkabilly",
     229
    ],
    [
-    "Squawkabilly",
+    "Gourgeist-Super",
     230
    ],
    [
-    "Farigiraf",
+    "Rampardos",
     231
+   ],
+   [
+    "Qwilfish",
+    232
+   ],
+   [
+    "Tauros",
+    233
+   ],
+   [
+    "Mr. Mime",
+    234
+   ],
+   [
+    "Stunfisk-Galar",
+    235
+   ],
+   [
+    "Wyrdeer",
+    236
+   ],
+   [
+    "Meowstic-F",
+    237
+   ],
+   [
+    "Dedenne",
+    238
+   ],
+   [
+    "Appletun",
+    239
+   ],
+   [
+    "Samurott",
+    240
+   ],
+   [
+    "Simipour",
+    241
+   ],
+   [
+    "Lycanroc-Midnight",
+    242
+   ],
+   [
+    "Perrserker",
+    243
+   ],
+   [
+    "Simisear",
+    244
+   ],
+   [
+    "Garbodor",
+    245
+   ],
+   [
+    "Lycanroc",
+    246
+   ],
+   [
+    "Flapple",
+    247
+   ],
+   [
+    "Simisage",
+    248
+   ],
+   [
+    "Thievul",
+    249
+   ],
+   [
+    "Aromatisse",
+    250
+   ],
+   [
+    "Rotom",
+    251
+   ],
+   [
+    "Farfetch\u2019d",
+    252
+   ],
+   [
+    "Gogoat",
+    253
+   ],
+   [
+    "Passimian",
+    254
+   ],
+   [
+    "Oranguru",
+    255
+   ],
+   [
+    "Castform",
+    256
+   ],
+   [
+    "Persian",
+    257
+   ],
+   [
+    "Gourgeist-Small",
+    258
+   ],
+   [
+    "Watchog",
+    259
+   ],
+   [
+    "Gourgeist",
+    260
+   ],
+   [
+    "Gourgeist-Large",
+    261
+   ],
+   [
+    "Tauros-Paldea-Combat",
+    262
    ]
   ],
-  "2026-12-09": [
+  "2026-12-08": [
    [
     "Primarina",
     1
@@ -7288,11 +6362,11 @@
     15
    ],
    [
-    "Charizard",
+    "Gliscor",
     16
    ],
    [
-    "Gliscor",
+    "Charizard",
     17
    ],
    [
@@ -7312,19 +6386,19 @@
     21
    ],
    [
-    "Greninja-Bond",
+    "Zangoose",
     22
    ],
    [
-    "Metagross",
+    "Greninja-Bond",
     23
    ],
    [
-    "Cinderace",
+    "Metagross",
     24
    ],
    [
-    "Zangoose",
+    "Cinderace",
     25
    ],
    [
@@ -7344,11 +6418,11 @@
     29
    ],
    [
-    "Dondozo",
+    "Tyranitar",
     30
    ],
    [
-    "Tyranitar",
+    "Dondozo",
     31
    ],
    [
@@ -7388,31 +6462,31 @@
     40
    ],
    [
-    "Indeedee",
+    "Glimmora",
     41
    ],
    [
-    "Glimmora",
+    "Indeedee",
     42
    ],
    [
-    "Slowking-Galar",
+    "Sneasler",
     43
    ],
    [
-    "Sneasler",
+    "Porygon-Z",
     44
    ],
    [
-    "Ceruledge",
+    "Slowking-Galar",
     45
    ],
    [
-    "Porygon-Z",
+    "Grimmsnarl",
     46
    ],
    [
-    "Grimmsnarl",
+    "Ceruledge",
     47
    ],
    [
@@ -7428,11 +6502,11 @@
     50
    ],
    [
-    "Milotic",
+    "Clefable",
     51
    ],
    [
-    "Clefable",
+    "Milotic",
     52
    ],
    [
@@ -7452,15 +6526,15 @@
     56
    ],
    [
-    "Greninja",
+    "Hydreigon",
     57
    ],
    [
-    "Venusaur",
+    "Greninja",
     58
    ],
    [
-    "Hydreigon",
+    "Venusaur",
     59
    ],
    [
@@ -7468,11 +6542,11 @@
     60
    ],
    [
-    "Lopunny",
+    "Starmie",
     61
    ],
    [
-    "Starmie",
+    "Lopunny",
     62
    ],
    [
@@ -7480,11 +6554,11 @@
     63
    ],
    [
-    "Pawmot",
+    "Snorlax",
     64
    ],
    [
-    "Snorlax",
+    "Pawmot",
     65
    ],
    [
@@ -7496,47 +6570,47 @@
     67
    ],
    [
-    "Registeel",
+    "Skarmory",
     68
    ],
    [
-    "Skarmory",
+    "Sylveon",
     69
    ],
    [
-    "Sylveon",
+    "Pelipper",
     70
    ],
    [
-    "Empoleon",
+    "Registeel",
     71
    ],
    [
-    "Pelipper",
+    "Empoleon",
     72
    ],
    [
-    "Regice",
+    "Tatsugiri",
     73
    ],
    [
-    "Tatsugiri",
+    "Regice",
     74
    ],
    [
-    "Scovillain",
+    "Ditto",
     75
    ],
    [
-    "Ditto",
+    "Scovillain",
     76
    ],
    [
-    "Dragalge",
+    "Regidrago",
     77
    ],
    [
-    "Regidrago",
+    "Dragalge",
     78
    ],
    [
@@ -7544,11 +6618,11 @@
     79
    ],
    [
-    "Annihilape",
+    "Blastoise",
     80
    ],
    [
-    "Blastoise",
+    "Annihilape",
     81
    ],
    [
@@ -7564,15 +6638,15 @@
     84
    ],
    [
-    "Sableye",
+    "Bellibolt",
     85
    ],
    [
-    "Banette",
+    "Sableye",
     86
    ],
    [
-    "Bellibolt",
+    "Banette",
     87
    ],
    [
@@ -7580,11 +6654,11 @@
     88
    ],
    [
-    "Vanilluxe",
+    "Gallade",
     89
    ],
    [
-    "Gallade",
+    "Vanilluxe",
     90
    ],
    [
@@ -7600,23 +6674,23 @@
     93
    ],
    [
-    "Cobalion",
+    "Kangaskhan",
     94
    ],
    [
-    "Kangaskhan",
+    "Cobalion",
     95
    ],
    [
-    "Froslass",
+    "Araquanid",
     96
    ],
    [
-    "Araquanid",
+    "Espathra",
     97
    ],
    [
-    "Espathra",
+    "Emboar",
     98
    ],
    [
@@ -7624,23 +6698,23 @@
     99
    ],
    [
-    "Emboar",
+    "Froslass",
     100
    ],
    [
-    "Tauros-Paldea-Blaze",
+    "Conkeldurr",
     101
    ],
    [
-    "Conkeldurr",
+    "Scolipede",
     102
    ],
    [
-    "Scolipede",
+    "Incineroar",
     103
    ],
    [
-    "Incineroar",
+    "Tauros-Paldea-Blaze",
     104
    ],
    [
@@ -7672,19 +6746,19 @@
     111
    ],
    [
-    "Toucannon",
+    "Tatsugiri-Stretchy",
     112
    ],
    [
-    "Grafaiai",
+    "Toucannon",
     113
    ],
    [
-    "Tatsugiri-Stretchy",
+    "Sceptile",
     114
    ],
    [
-    "Sceptile",
+    "Grafaiai",
     115
    ],
    [
@@ -7704,19 +6778,19 @@
     119
    ],
    [
-    "Chandelure",
+    "Heracross",
     120
    ],
    [
-    "Heracross",
+    "Chandelure",
     121
    ],
    [
-    "Vaporeon",
+    "Diggersby",
     122
    ],
    [
-    "Diggersby",
+    "Vaporeon",
     123
    ],
    [
@@ -7724,31 +6798,31 @@
     124
    ],
    [
-    "Orthworm",
+    "Slowbro",
     125
    ],
    [
-    "Slowbro",
+    "Orthworm",
     126
    ],
    [
-    "Basculegion-F",
+    "Slowking",
     127
    ],
    [
-    "Slowking",
+    "Basculegion-F",
     128
    ],
    [
-    "Palafin",
+    "Slurpuff",
     129
    ],
    [
-    "Politoed",
+    "Palafin",
     130
    ],
    [
-    "Slurpuff",
+    "Overqwil",
     131
    ],
    [
@@ -7756,7 +6830,7 @@
     132
    ],
    [
-    "Overqwil",
+    "Politoed",
     133
    ],
    [
@@ -7780,15 +6854,15 @@
     138
    ],
    [
-    "Weavile",
+    "Virizion",
     139
    ],
    [
-    "Virizion",
+    "Weavile",
     140
    ],
    [
-    "Salazzle",
+    "Cryogonal",
     141
    ],
    [
@@ -7796,15 +6870,15 @@
     142
    ],
    [
-    "Beedrill",
+    "Infernape",
     143
    ],
    [
-    "Cryogonal",
+    "Beedrill",
     144
    ],
    [
-    "Infernape",
+    "Salazzle",
     145
    ],
    [
@@ -7812,47 +6886,47 @@
     146
    ],
    [
-    "Maushold-Four",
+    "Espeon",
     147
    ],
    [
-    "Runerigus",
+    "Flamigo",
     148
    ],
    [
-    "Reuniclus",
+    "Talonflame",
     149
    ],
    [
-    "Espeon",
+    "Reuniclus",
     150
    ],
    [
-    "Talonflame",
+    "Torkoal",
     151
    ],
    [
-    "Regigigas",
+    "Maushold-Four",
     152
    ],
    [
-    "Torkoal",
+    "Chimecho",
     153
    ],
    [
-    "Chimecho",
+    "Runerigus",
     154
    ],
    [
-    "Sirfetch\u2019d",
+    "Regigigas",
     155
    ],
    [
-    "Scrafty",
+    "Medicham",
     156
    ],
    [
-    "Flamigo",
+    "Scrafty",
     157
    ],
    [
@@ -7860,23 +6934,23 @@
     158
    ],
    [
-    "Medicham",
+    "Sirfetch\u2019d",
     159
    ],
    [
-    "Cofagrigus",
+    "Kommo-o",
     160
    ],
    [
-    "Kommo-o",
+    "Sharpedo",
     161
    ],
    [
-    "Sharpedo",
+    "Indeedee-F",
     162
    ],
    [
-    "Indeedee-F",
+    "Chesnaught",
     163
    ],
    [
@@ -7888,23 +6962,23 @@
     165
    ],
    [
-    "Chesnaught",
+    "Cofagrigus",
     166
    ],
    [
-    "Heliolisk",
+    "Toxtricity-Low-Key",
     167
    ],
    [
-    "Toxtricity-Low-Key",
+    "Heliolisk",
     168
    ],
    [
-    "Inteleon",
+    "Glaceon",
     169
    ],
    [
-    "Glaceon",
+    "Hawlucha",
     170
    ],
    [
@@ -7912,7 +6986,7 @@
     171
    ],
    [
-    "Hawlucha",
+    "Inteleon",
     172
    ],
    [
@@ -7920,31 +6994,31 @@
     173
    ],
    [
-    "Vileplume",
+    "Rhyperior",
     174
    ],
    [
-    "Rhyperior",
+    "Vileplume",
     175
    ],
    [
-    "Glalie",
+    "Noivern",
     176
    ],
    [
-    "Noivern",
+    "Glalie",
     177
    ],
    [
-    "Lycanroc-Dusk",
+    "Mudsdale",
     178
    ],
    [
-    "Decidueye-Hisui",
+    "Barbaracle",
     179
    ],
    [
-    "Mudsdale",
+    "Lycanroc-Dusk",
     180
    ],
    [
@@ -7952,7 +7026,7 @@
     181
    ],
    [
-    "Barbaracle",
+    "Decidueye-Hisui",
     182
    ],
    [
@@ -7960,19 +7034,19 @@
     183
    ],
    [
-    "Typhlosion-Hisui",
+    "Pidgeot",
     184
    ],
    [
-    "Spiritomb",
+    "Typhlosion-Hisui",
     185
    ],
    [
-    "Pidgeot",
+    "Spiritomb",
     186
    ],
    [
-    "Seviper",
+    "Goodra",
     187
    ],
    [
@@ -7980,19 +7054,19 @@
     188
    ],
    [
-    "Forretress",
+    "Persian-Alola",
     189
    ],
    [
-    "Goodra",
+    "Seviper",
     190
    ],
    [
-    "Manectric",
+    "Forretress",
     191
    ],
    [
-    "Persian-Alola",
+    "Tsareena",
     192
    ],
    [
@@ -8000,31 +7074,31 @@
     193
    ],
    [
-    "Aerodactyl",
+    "Manectric",
     194
    ],
    [
-    "Pinsir",
+    "Pikachu",
     195
    ],
    [
-    "Tsareena",
+    "Aerodactyl",
     196
    ],
    [
-    "Pikachu",
+    "Audino",
     197
    ],
    [
-    "Houndoom",
+    "Rotom-Mow",
     198
    ],
    [
-    "Alakazam",
+    "Houndoom",
     199
    ],
    [
-    "Audino",
+    "Pinsir",
     200
    ],
    [
@@ -8032,23 +7106,23 @@
     201
    ],
    [
-    "Rotom-Mow",
+    "Morpeko",
     202
    ],
    [
-    "Ninetales",
+    "Golurk",
     203
    ],
    [
-    "Morpeko",
+    "Alakazam",
     204
    ],
    [
-    "Golurk",
+    "Flareon",
     205
    ],
    [
-    "Emolga",
+    "Ninetales",
     206
    ],
    [
@@ -8056,35 +7130,35 @@
     207
    ],
    [
-    "Flareon",
+    "Emolga",
     208
    ],
    [
-    "Steelix",
+    "Malamar",
     209
    ],
    [
-    "Malamar",
+    "Steelix",
     210
    ],
    [
-    "Machamp",
+    "Aurorus",
     211
    ],
    [
-    "Aurorus",
+    "Machamp",
     212
    ],
    [
-    "Zoroark",
+    "Garganacl",
     213
    ],
    [
-    "Garganacl",
+    "Zoroark",
     214
    ],
    [
-    "Grumpig",
+    "Pincurchin",
     215
    ],
    [
@@ -8092,35 +7166,35 @@
     216
    ],
    [
-    "Pincurchin",
+    "Grumpig",
     217
    ],
    [
-    "Hydrapple",
+    "Leafeon",
     218
    ],
    [
-    "Torterra",
+    "Typhlosion",
     219
    ],
    [
-    "Typhlosion",
+    "Torterra",
     220
    ],
    [
-    "Clawitzer",
+    "Hydrapple",
     221
    ],
    [
-    "Leafeon",
+    "Rotom-Fan",
     222
    ],
    [
-    "Rotom-Fan",
+    "Crabominable",
     223
    ],
    [
-    "Crabominable",
+    "Clawitzer",
     224
    ],
    [
@@ -8128,19 +7202,19 @@
     225
    ],
    [
-    "Avalugg-Hisui",
+    "Decidueye",
     226
    ],
    [
-    "Decidueye",
+    "Avalugg-Hisui",
     227
    ],
    [
-    "Alcremie",
+    "Avalugg",
     228
    ],
    [
-    "Avalugg",
+    "Alcremie",
     229
    ],
    [
@@ -8148,75 +7222,75 @@
     230
    ],
    [
-    "Luxray",
+    "Tauros-Paldea-Aqua",
     231
    ],
    [
-    "Drampa",
+    "Trevenant",
     232
    ],
    [
-    "Tauros-Paldea-Aqua",
+    "Luxray",
     233
    ],
    [
-    "Liepard",
+    "Meowstic",
     234
    ],
    [
-    "Trevenant",
+    "Drampa",
     235
    ],
    [
-    "Meowstic",
+    "Liepard",
     236
    ],
    [
-    "Sandaconda",
+    "Farigiraf",
     237
    ],
    [
-    "Farigiraf",
+    "Wigglytuff",
     238
    ],
    [
-    "Bastiodon",
+    "Toxicroak",
     239
    ],
    [
-    "Wigglytuff",
+    "Stunfisk",
     240
    ],
    [
-    "Toxicroak",
+    "Sandaconda",
     241
    ],
    [
-    "Camerupt",
+    "Mr. Rime",
     242
    ],
    [
-    "Stunfisk",
+    "Bastiodon",
     243
    ],
    [
-    "Mr. Rime",
+    "Tyrantrum",
     244
    ],
    [
-    "Tyrantrum",
+    "Camerupt",
     245
    ],
    [
-    "Arbok",
+    "Rampardos",
     246
    ],
    [
-    "Rampardos",
+    "Squawkabilly-Yellow",
     247
    ],
    [
-    "Beartic",
+    "Arbok",
     248
    ],
    [
@@ -8224,27 +7298,27 @@
     249
    ],
    [
-    "Furfrou",
+    "Qwilfish",
     250
    ],
    [
-    "Qwilfish",
+    "Furfrou",
     251
    ],
    [
-    "Squawkabilly-Yellow",
+    "Beartic",
     252
    ],
    [
-    "Squawkabilly",
+    "Swalot",
     253
    ],
    [
-    "Stunfisk-Galar",
+    "Squawkabilly",
     254
    ],
    [
-    "Swalot",
+    "Falinks",
     255
    ],
    [
@@ -8252,47 +7326,47 @@
     256
    ],
    [
-    "Meowstic-F",
+    "Stunfisk-Galar",
     257
    ],
    [
-    "Falinks",
+    "Dedenne",
     258
    ],
    [
-    "Dedenne",
+    "Samurott",
     259
    ],
    [
-    "Samurott",
+    "Meowstic-F",
     260
    ],
    [
-    "Raichu-Alola",
+    "Passimian",
     261
    ],
    [
-    "Passimian",
+    "Wyrdeer",
     262
    ],
    [
-    "Wyrdeer",
+    "Raichu-Alola",
     263
    ],
    [
-    "Mr. Mime",
+    "Watchog",
     264
    ],
    [
-    "Watchog",
+    "Oranguru",
     265
    ],
    [
-    "Lycanroc-Midnight",
+    "Mr. Mime",
     266
    ],
    [
-    "Perrserker",
+    "Lycanroc-Midnight",
     267
    ],
    [
@@ -8300,39 +7374,39 @@
     268
    ],
    [
-    "Oranguru",
+    "Tauros",
     269
    ],
    [
-    "Thievul",
+    "Farfetch\u2019d",
     270
    ],
    [
-    "Mabosstiff",
+    "Appletun",
     271
    ],
    [
-    "Tauros",
+    "Mabosstiff",
     272
    ],
    [
-    "Appletun",
+    "Gourgeist-Small",
     273
    ],
    [
-    "Garbodor",
+    "Aromatisse",
     274
    ],
    [
-    "Gourgeist-Small",
+    "Gogoat",
     275
    ],
    [
-    "Gogoat",
+    "Garbodor",
     276
    ],
    [
-    "Farfetch\u2019d",
+    "Gourgeist",
     277
    ],
    [
@@ -8340,19 +7414,19 @@
     278
    ],
    [
-    "Aromatisse",
+    "Flapple",
     279
    ],
    [
-    "Flapple",
+    "Rotom",
     280
    ],
    [
-    "Gourgeist",
+    "Perrserker",
     281
    ],
    [
-    "Simisear",
+    "Thievul",
     282
    ],
    [
@@ -8360,7 +7434,7 @@
     283
    ],
    [
-    "Rotom",
+    "Simisear",
     284
    ],
    [
@@ -8377,6 +7451,1160 @@
    ],
    [
     "Tauros-Paldea-Combat",
+    288
+   ]
+  ],
+  "2026-12-15": [
+   [
+    "Primarina",
+    1
+   ],
+   [
+    "Garchomp",
+    2
+   ],
+   [
+    "Golisopod",
+    3
+   ],
+   [
+    "Heatran",
+    4
+   ],
+   [
+    "Salamence",
+    5
+   ],
+   [
+    "Latios",
+    6
+   ],
+   [
+    "Meowscarada",
+    7
+   ],
+   [
+    "Rillaboom",
+    8
+   ],
+   [
+    "Dragonite",
+    9
+   ],
+   [
+    "Hippowdon",
+    10
+   ],
+   [
+    "Archaludon",
+    11
+   ],
+   [
+    "Mimikyu",
+    12
+   ],
+   [
+    "Corviknight",
+    13
+   ],
+   [
+    "Latias",
+    14
+   ],
+   [
+    "Lucario",
+    15
+   ],
+   [
+    "Charizard",
+    16
+   ],
+   [
+    "Basculegion",
+    17
+   ],
+   [
+    "Gliscor",
+    18
+   ],
+   [
+    "Regieleki",
+    19
+   ],
+   [
+    "Gyarados",
+    20
+   ],
+   [
+    "Gengar",
+    21
+   ],
+   [
+    "Gholdengo",
+    22
+   ],
+   [
+    "Metagross",
+    23
+   ],
+   [
+    "Cinderace",
+    24
+   ],
+   [
+    "Greninja-Bond",
+    25
+   ],
+   [
+    "Baxcalibur",
+    26
+   ],
+   [
+    "Dondozo",
+    27
+   ],
+   [
+    "Aegislash",
+    28
+   ],
+   [
+    "Blaziken",
+    29
+   ],
+   [
+    "Zangoose",
+    30
+   ],
+   [
+    "Rotom-Wash",
+    31
+   ],
+   [
+    "Tyranitar",
+    32
+   ],
+   [
+    "Mawile",
+    33
+   ],
+   [
+    "Rotom-Heat",
+    34
+   ],
+   [
+    "Meganium",
+    35
+   ],
+   [
+    "Umbreon",
+    36
+   ],
+   [
+    "Ninetales-Alola",
+    37
+   ],
+   [
+    "Kingambit",
+    38
+   ],
+   [
+    "Goodra-Hisui",
+    39
+   ],
+   [
+    "Scizor",
+    40
+   ],
+   [
+    "Swampert",
+    41
+   ],
+   [
+    "Indeedee",
+    42
+   ],
+   [
+    "Glimmora",
+    43
+   ],
+   [
+    "Sneasler",
+    44
+   ],
+   [
+    "Ceruledge",
+    45
+   ],
+   [
+    "Milotic",
+    46
+   ],
+   [
+    "Clefable",
+    47
+   ],
+   [
+    "Staraptor",
+    48
+   ],
+   [
+    "Slowking-Galar",
+    49
+   ],
+   [
+    "Porygon-Z",
+    50
+   ],
+   [
+    "Grimmsnarl",
+    51
+   ],
+   [
+    "Floette-Eternal",
+    52
+   ],
+   [
+    "Skeledirge",
+    53
+   ],
+   [
+    "Raichu",
+    54
+   ],
+   [
+    "Volcarona",
+    55
+   ],
+   [
+    "Dragapult",
+    56
+   ],
+   [
+    "Venusaur",
+    57
+   ],
+   [
+    "Greninja",
+    58
+   ],
+   [
+    "Toxapex",
+    59
+   ],
+   [
+    "Mamoswine",
+    60
+   ],
+   [
+    "Hydreigon",
+    61
+   ],
+   [
+    "Lopunny",
+    62
+   ],
+   [
+    "Starmie",
+    63
+   ],
+   [
+    "Snorlax",
+    64
+   ],
+   [
+    "Registeel",
+    65
+   ],
+   [
+    "Pawmot",
+    66
+   ],
+   [
+    "Empoleon",
+    67
+   ],
+   [
+    "Samurott-Hisui",
+    68
+   ],
+   [
+    "Sylveon",
+    69
+   ],
+   [
+    "Pelipper",
+    70
+   ],
+   [
+    "Skarmory",
+    71
+   ],
+   [
+    "Terrakion",
+    72
+   ],
+   [
+    "Regice",
+    73
+   ],
+   [
+    "Scovillain",
+    74
+   ],
+   [
+    "Ditto",
+    75
+   ],
+   [
+    "Annihilape",
+    76
+   ],
+   [
+    "Zoroark-Hisui",
+    77
+   ],
+   [
+    "Dragalge",
+    78
+   ],
+   [
+    "Tatsugiri",
+    79
+   ],
+   [
+    "Azumarill",
+    80
+   ],
+   [
+    "Regidrago",
+    81
+   ],
+   [
+    "Blastoise",
+    82
+   ],
+   [
+    "Excadrill",
+    83
+   ],
+   [
+    "Vanilluxe",
+    84
+   ],
+   [
+    "Banette",
+    85
+   ],
+   [
+    "Delphox",
+    86
+   ],
+   [
+    "Sableye",
+    87
+   ],
+   [
+    "Bellibolt",
+    88
+   ],
+   [
+    "Cobalion",
+    89
+   ],
+   [
+    "Gallade",
+    90
+   ],
+   [
+    "Hatterene",
+    91
+   ],
+   [
+    "Gardevoir",
+    92
+   ],
+   [
+    "Froslass",
+    93
+   ],
+   [
+    "Kleavor",
+    94
+   ],
+   [
+    "Araquanid",
+    95
+   ],
+   [
+    "Espathra",
+    96
+   ],
+   [
+    "Absol",
+    97
+   ],
+   [
+    "Tauros-Paldea-Blaze",
+    98
+   ],
+   [
+    "Whimsicott",
+    99
+   ],
+   [
+    "Scolipede",
+    100
+   ],
+   [
+    "Kangaskhan",
+    101
+   ],
+   [
+    "Incineroar",
+    102
+   ],
+   [
+    "Conkeldurr",
+    103
+   ],
+   [
+    "Emboar",
+    104
+   ],
+   [
+    "Regirock",
+    105
+   ],
+   [
+    "Victreebel",
+    106
+   ],
+   [
+    "Polteageist",
+    107
+   ],
+   [
+    "Kecleon",
+    108
+   ],
+   [
+    "Arcanine-Hisui",
+    109
+   ],
+   [
+    "Toucannon",
+    110
+   ],
+   [
+    "Grafaiai",
+    111
+   ],
+   [
+    "Tatsugiri-Droopy",
+    112
+   ],
+   [
+    "Sinistcha",
+    113
+   ],
+   [
+    "Flygon",
+    114
+   ],
+   [
+    "Armarouge",
+    115
+   ],
+   [
+    "Arboliva",
+    116
+   ],
+   [
+    "Chandelure",
+    117
+   ],
+   [
+    "Sceptile",
+    118
+   ],
+   [
+    "Vivillon-Fancy",
+    119
+   ],
+   [
+    "Tinkaton",
+    120
+   ],
+   [
+    "Heracross",
+    121
+   ],
+   [
+    "Diggersby",
+    122
+   ],
+   [
+    "Slowbro",
+    123
+   ],
+   [
+    "Serperior",
+    124
+   ],
+   [
+    "Vaporeon",
+    125
+   ],
+   [
+    "Palafin",
+    126
+   ],
+   [
+    "Tatsugiri-Stretchy",
+    127
+   ],
+   [
+    "Basculegion-F",
+    128
+   ],
+   [
+    "Politoed",
+    129
+   ],
+   [
+    "Orthworm",
+    130
+   ],
+   [
+    "Salazzle",
+    131
+   ],
+   [
+    "Aggron",
+    132
+   ],
+   [
+    "Overqwil",
+    133
+   ],
+   [
+    "Slowking",
+    134
+   ],
+   [
+    "Weavile",
+    135
+   ],
+   [
+    "Houndstone",
+    136
+   ],
+   [
+    "Eelektross",
+    137
+   ],
+   [
+    "Arcanine",
+    138
+   ],
+   [
+    "Slurpuff",
+    139
+   ],
+   [
+    "Maushold-Four",
+    140
+   ],
+   [
+    "Talonflame",
+    141
+   ],
+   [
+    "Virizion",
+    142
+   ],
+   [
+    "Grapploct",
+    143
+   ],
+   [
+    "Toxtricity",
+    144
+   ],
+   [
+    "Slowbro-Galar",
+    145
+   ],
+   [
+    "Beedrill",
+    146
+   ],
+   [
+    "Sirfetch\u2019d",
+    147
+   ],
+   [
+    "Cryogonal",
+    148
+   ],
+   [
+    "Scrafty",
+    149
+   ],
+   [
+    "Infernape",
+    150
+   ],
+   [
+    "Runerigus",
+    151
+   ],
+   [
+    "Espeon",
+    152
+   ],
+   [
+    "Regigigas",
+    153
+   ],
+   [
+    "Inteleon",
+    154
+   ],
+   [
+    "Altaria",
+    155
+   ],
+   [
+    "Cofagrigus",
+    156
+   ],
+   [
+    "Torkoal",
+    157
+   ],
+   [
+    "Reuniclus",
+    158
+   ],
+   [
+    "Chimecho",
+    159
+   ],
+   [
+    "Flamigo",
+    160
+   ],
+   [
+    "Sharpedo",
+    161
+   ],
+   [
+    "Kommo-o",
+    162
+   ],
+   [
+    "Medicham",
+    163
+   ],
+   [
+    "Indeedee-F",
+    164
+   ],
+   [
+    "Heliolisk",
+    165
+   ],
+   [
+    "Quaquaval",
+    166
+   ],
+   [
+    "Hawlucha",
+    167
+   ],
+   [
+    "Pyroar",
+    168
+   ],
+   [
+    "Glaceon",
+    169
+   ],
+   [
+    "Klefki",
+    170
+   ],
+   [
+    "Toxtricity-Low-Key",
+    171
+   ],
+   [
+    "Vileplume",
+    172
+   ],
+   [
+    "Noivern",
+    173
+   ],
+   [
+    "Chesnaught",
+    174
+   ],
+   [
+    "Krookodile",
+    175
+   ],
+   [
+    "Rhyperior",
+    176
+   ],
+   [
+    "Glalie",
+    177
+   ],
+   [
+    "Decidueye-Hisui",
+    178
+   ],
+   [
+    "Lycanroc-Dusk",
+    179
+   ],
+   [
+    "Mudsdale",
+    180
+   ],
+   [
+    "Typhlosion-Hisui",
+    181
+   ],
+   [
+    "Jolteon",
+    182
+   ],
+   [
+    "Spiritomb",
+    183
+   ],
+   [
+    "Roserade",
+    184
+   ],
+   [
+    "Feraligatr",
+    185
+   ],
+   [
+    "Aerodactyl",
+    186
+   ],
+   [
+    "Pidgeot",
+    187
+   ],
+   [
+    "Goodra",
+    188
+   ],
+   [
+    "Seviper",
+    189
+   ],
+   [
+    "Steelix",
+    190
+   ],
+   [
+    "Forretress",
+    191
+   ],
+   [
+    "Pinsir",
+    192
+   ],
+   [
+    "Manectric",
+    193
+   ],
+   [
+    "Alakazam",
+    194
+   ],
+   [
+    "Tsareena",
+    195
+   ],
+   [
+    "Ampharos",
+    196
+   ],
+   [
+    "Barbaracle",
+    197
+   ],
+   [
+    "Houndoom",
+    198
+   ],
+   [
+    "Abomasnow",
+    199
+   ],
+   [
+    "Morpeko",
+    200
+   ],
+   [
+    "Persian-Alola",
+    201
+   ],
+   [
+    "Golurk",
+    202
+   ],
+   [
+    "Emolga",
+    203
+   ],
+   [
+    "Ninetales",
+    204
+   ],
+   [
+    "Zoroark",
+    205
+   ],
+   [
+    "Malamar",
+    206
+   ],
+   [
+    "Pikachu",
+    207
+   ],
+   [
+    "Aurorus",
+    208
+   ],
+   [
+    "Rotom-Mow",
+    209
+   ],
+   [
+    "Flareon",
+    210
+   ],
+   [
+    "Machamp",
+    211
+   ],
+   [
+    "Florges",
+    212
+   ],
+   [
+    "Ariados",
+    213
+   ],
+   [
+    "Audino",
+    214
+   ],
+   [
+    "Hydrapple",
+    215
+   ],
+   [
+    "Pincurchin",
+    216
+   ],
+   [
+    "Clawitzer",
+    217
+   ],
+   [
+    "Garganacl",
+    218
+   ],
+   [
+    "Leafeon",
+    219
+   ],
+   [
+    "Torterra",
+    220
+   ],
+   [
+    "Typhlosion",
+    221
+   ],
+   [
+    "Trevenant",
+    222
+   ],
+   [
+    "Alcremie",
+    223
+   ],
+   [
+    "Grumpig",
+    224
+   ],
+   [
+    "Decidueye",
+    225
+   ],
+   [
+    "Rotom-Frost",
+    226
+   ],
+   [
+    "Rotom-Fan",
+    227
+   ],
+   [
+    "Luxray",
+    228
+   ],
+   [
+    "Crabominable",
+    229
+   ],
+   [
+    "Sandaconda",
+    230
+   ],
+   [
+    "Avalugg",
+    231
+   ],
+   [
+    "Toxicroak",
+    232
+   ],
+   [
+    "Liepard",
+    233
+   ],
+   [
+    "Bastiodon",
+    234
+   ],
+   [
+    "Avalugg-Hisui",
+    235
+   ],
+   [
+    "Drampa",
+    236
+   ],
+   [
+    "Tauros-Paldea-Aqua",
+    237
+   ],
+   [
+    "Pangoro",
+    238
+   ],
+   [
+    "Farigiraf",
+    239
+   ],
+   [
+    "Camerupt",
+    240
+   ],
+   [
+    "Meowstic",
+    241
+   ],
+   [
+    "Wigglytuff",
+    242
+   ],
+   [
+    "Arbok",
+    243
+   ],
+   [
+    "Qwilfish",
+    244
+   ],
+   [
+    "Stunfisk",
+    245
+   ],
+   [
+    "Tyrantrum",
+    246
+   ],
+   [
+    "Rampardos",
+    247
+   ],
+   [
+    "Beartic",
+    248
+   ],
+   [
+    "Gourgeist-Super",
+    249
+   ],
+   [
+    "Squawkabilly",
+    250
+   ],
+   [
+    "Meowstic-F",
+    251
+   ],
+   [
+    "Falinks",
+    252
+   ],
+   [
+    "Musharna",
+    253
+   ],
+   [
+    "Mr. Rime",
+    254
+   ],
+   [
+    "Dedenne",
+    255
+   ],
+   [
+    "Squawkabilly-Yellow",
+    256
+   ],
+   [
+    "Swalot",
+    257
+   ],
+   [
+    "Furfrou",
+    258
+   ],
+   [
+    "Stunfisk-Galar",
+    259
+   ],
+   [
+    "Wyrdeer",
+    260
+   ],
+   [
+    "Raichu-Alola",
+    261
+   ],
+   [
+    "Tauros",
+    262
+   ],
+   [
+    "Perrserker",
+    263
+   ],
+   [
+    "Samurott",
+    264
+   ],
+   [
+    "Flapple",
+    265
+   ],
+   [
+    "Appletun",
+    266
+   ],
+   [
+    "Lycanroc-Midnight",
+    267
+   ],
+   [
+    "Mr. Mime",
+    268
+   ],
+   [
+    "Mabosstiff",
+    269
+   ],
+   [
+    "Thievul",
+    270
+   ],
+   [
+    "Passimian",
+    271
+   ],
+   [
+    "Garbodor",
+    272
+   ],
+   [
+    "Simipour",
+    273
+   ],
+   [
+    "Lycanroc",
+    274
+   ],
+   [
+    "Oranguru",
+    275
+   ],
+   [
+    "Farfetch\u2019d",
+    276
+   ],
+   [
+    "Gourgeist-Small",
+    277
+   ],
+   [
+    "Gogoat",
+    278
+   ],
+   [
+    "Simisage",
+    279
+   ],
+   [
+    "Aromatisse",
+    280
+   ],
+   [
+    "Castform",
+    281
+   ],
+   [
+    "Watchog",
+    282
+   ],
+   [
+    "Simisear",
+    283
+   ],
+   [
+    "Rotom",
+    284
+   ],
+   [
+    "Gourgeist",
+    285
+   ],
+   [
+    "Gourgeist-Large",
+    286
+   ],
+   [
+    "Tauros-Paldea-Combat",
+    287
+   ],
+   [
+    "Persian",
     288
    ]
   ]
