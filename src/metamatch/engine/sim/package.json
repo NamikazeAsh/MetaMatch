@@ -4,7 +4,7 @@
   "description": "Battle simulator sidecar for MetaMatch: Pokemon Showdown's simulator (MIT), pinned to a commit with the Champions mod",
   "type": "commonjs",
   "dependencies": {
-    "pokemon-showdown": "github:smogon/pokemon-showdown#6b6a5c7b17d1d401c508083951078cb94c6a60ee"
+    "pokemon-showdown": "https://codeload.github.com/smogon/pokemon-showdown/tar.gz/6b6a5c7b17d1d401c508083951078cb94c6a60ee"
   },
   "scripts": {
     "postinstall": "node node_modules/pokemon-showdown/build"

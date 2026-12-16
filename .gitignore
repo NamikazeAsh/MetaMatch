@@ -183,3 +183,6 @@ data/knowledge/smogon/
 data/knowledge/guides/
 bench/rag/runs/
 data/models/
+
+# Battle simulator: portable Node installed on machines whose Node is too old
+src/metamatch/engine/sim/.runtime/
