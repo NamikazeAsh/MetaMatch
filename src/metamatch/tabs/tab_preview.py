@@ -1,11 +1,12 @@
 """Matchup Preview: your team against one specific opposing team, and which three to bring in Champions."""
+import re
 from html import escape
 
 import streamlit as st
 
 from metamatch import config
 from metamatch.engine import preview as pv
-from metamatch.tabs.tab_threats import STYLE, _cards, _grid
+from metamatch.tabs.tab_threats import STYLE, _grid
 from metamatch.team import readTeam
 from metamatch.sprites import get_sprite
 from metamatch.engine.calc import CalcUnavailable
@@ -212,13 +213,19 @@ def _likely(format_id, names):
 
 def _likely_panel(likely):
     """Their two most likely trios, from team preview."""
+    def chips(reason):
+        out = []
+        if "core" in reason:
+            out.append('<span class="pv-chip">Common core</span>')
+        m = re.search(r"in (\d+) Showdown game", reason)
+        if m:
+            out.append(f'<span class="pv-chip">Seen in {m.group(1)} game{"s" if m.group(1) != "1" else ""}</span>')
+        return f'<div class="pv-chips">{"".join(out)}</div>' if out else ""
     rows = "".join(
         f'<div class="pv-lk"><div class="pv-lk-k">{"Most likely" if i == 0 else "Or"}</div>'
-        f'<div class="pv-trio">{_trio_sprites(trio)}</div><div class="pv-alt">{reason[0].upper() + reason[1:]}.</div></div>'
+        f'<div class="pv-trio">{_trio_sprites(trio)}</div>{chips(reason)}</div>'
         for i, (trio, _, reason) in enumerate(likely[:2]))
-    return (f'<div class="pv-them"><div class="sub">Their likely three</div>{rows}'
-            '<div class="pv-alt">A guess from their six, so check team preview: on past games it names the three they '
-            'bring in its top three about a third of the time.</div></div>')
+    return f'<div class="pv-them"><div class="sub">Their likely three</div>{rows}</div>'
 
 
 def _six_leads(team, data, format_id):
@@ -256,6 +263,7 @@ def _vs_banner(mine, theirs):
 
 
 def render(team=None, sample_team=None):
+    st.html(BUTTON_STYLE)
     format_id = st.session_state.get("format_id") or config.DEFAULT_FORMAT
     has_team = bool(team)
     if team:
@@ -273,20 +281,20 @@ def render(team=None, sample_team=None):
     left_in, right_in = st.columns(2) if not has_team else (None, st.container())
     if not has_team:
         with left_in:
-            head, pick = st.columns([3, 1], vertical_alignment="bottom")
-            head.markdown("**Your team**")
-            pick.button("Random team", key="pv_rand_mine", icon=":material/casino:", type="tertiary", width="stretch",
-                        help="A real ladder team in this format, each member on its usual set",
-                        on_click=_random_mine, args=(format_id, _names_in(st.session_state.get(f"pv_theirs_{format_id}"))))
+            with st.container(horizontal=True, vertical_alignment="center", gap="small", key="pv_head_mine"):
+                st.html('<div class="pv-lbl">Your team</div>', width="content")
+                st.button("Random team", key="pv_rand_mine", icon=":material/casino:", type="tertiary", width="content",
+                          help="A random ladder team",
+                          on_click=_random_mine, args=(format_id, _names_in(st.session_state.get(f"pv_theirs_{format_id}"))))
             mine_text = st.text_area("Your team", height=150, key="pv_mine", label_visibility="collapsed",
                                      placeholder="Paste your Showdown export, or open a team first and it's used here.")
         team = readTeam(mine_text, format_id)[0] if mine_text.strip() else None
     with right_in:
-        head, pick = st.columns([3, 1], vertical_alignment="bottom")
-        head.markdown("**Their team**")
-        pick.button("Random team", key="pv_rand_theirs", icon=":material/casino:", type="tertiary", width="stretch",
-                    help="A real ladder team in this format, as the six names team preview shows",
-                    on_click=_random_theirs, args=(format_id, mine_names or _names_in(st.session_state.get("pv_mine"))))
+        with st.container(horizontal=True, vertical_alignment="center", gap="small", key="pv_head_theirs"):
+            st.html('<div class="pv-lbl">Their team</div>', width="content")
+            st.button("Random team", key="pv_rand_theirs", icon=":material/casino:", type="tertiary", width="content",
+                      help="A random ladder team",
+                      on_click=_random_theirs, args=(format_id, mine_names or _names_in(st.session_state.get("pv_mine"))))
         theirs = st.text_area("Their team", height=150 if not has_team else 90, key=f"pv_theirs_{format_id}",
                               label_visibility="collapsed",
                               placeholder=f"Paste their Showdown export, or just the six names from team preview, like: {EXAMPLE}")
@@ -310,23 +318,12 @@ def render(team=None, sample_team=None):
     sub = lambda r: "set from your paste" if r["name"] in stated else "on its most common set"
     st.markdown(BRING_STYLE + _vs_banner(members, [r["name"] for r in data]), unsafe_allow_html=True)
 
-    answered = [r for r in data if r["answers"]]
-    wins = {m: sum(1 for r in data if r["cells"].get(m, {}).get("verdict") == "win") for m in members}
-    best = max(members, key=lambda m: wins[m])
-    worst_row = min(data, key=lambda r: len(r["answers"]))
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Their Pokémon you can beat", f"{len(answered)} of {len(data)}",
-              help="Each has at least one member of your team that wins one on one.")
-    c2.metric("Your best answer", best, help=f"Beats {wins[best]} of their {len(data)} one on one.")
-    n_ans = len(worst_row["answers"])
-    c3.metric("Hardest to handle", worst_row["name"],
-              help="Nothing on your team beats it one on one." if not n_ans else f"Only {n_ans} answer{'s' if n_ans != 1 else ''} on your team.")
-    st.markdown(STYLE + _grid(data, members, sub=sub), unsafe_allow_html=True)
-    st.caption("Hover a cell to see how it plays out.")
-
+    # Champions Ranked: which three to bring comes first, the matchup details after
     if pv.is_bring_three(format_id):
         from itertools import combinations
         from metamatch.engine import bring
+        from metamatch.tabs import sim_panel
+        simulated = sim_panel.render(team, sets, format_id)
         likely = _likely(format_id, [r["name"] for r in data])
         theirs = [r.name for r in rows]
         engines = bring._engines(team, format_id)
@@ -335,37 +332,194 @@ def render(team=None, sample_team=None):
                             base_rows=bring.base_rows_for(team, sets, format_id, engines))
         res = bring.pick(board, theirs, format_id,
                          likely={frozenset(t): w for t, w, _ in likely} if likely else None)
-        if res:
+        if res and not simulated:
             trio = res["trio"]
             worst = min(pv.answered(rows, trio, t) for t in combinations(theirs, 3))
-            against = ""
+            chips = [f'<span class="pv-chip good">Answers {worst} of any three</span>']
             if likely:
-                top = likely[0][0]
-                n = pv.answered(rows, trio, top)
-                against = (f'<div class="sub">Against their likely three ({escape(", ".join(top))}), '
-                           f'{"all 3" if n == 3 else f"{n} of 3"} have an answer here.</div>')
-            alts = ", ".join(" / ".join(t) for t in res["alternatives"])
+                n = pv.answered(rows, trio, likely[0][0])
+                chips.append(f'<span class="pv-chip{" good" if n == 3 else ""}">{n} of 3 vs their likely three</span>')
             notes = "".join(f'<span class="pv-warn">{escape(w)}</span>' for w in res["warnings"])
+            alts = "".join(f'<span class="pv-alt-t" title="{escape(" / ".join(t))}">'
+                           + "".join(f'<img src="{escape(get_sprite(m) or "")}" alt="{escape(m)}">' for m in t) + "</span>"
+                           for t in res["alternatives"])
             bring_html = (f'<div class="pv-bring"><div class="sub">Bring these three</div>'
                           f'<div class="pv-trio">{_trio_sprites(trio, lead=res["lead"], mega=res.get("mega"))}</div>'
-                          f'<div class="sub">Whatever three they bring, at least {worst} of them have an answer here.</div>'
-                          f'{against}' + (f'<div class="pv-warns">{notes}</div>' if notes else "")
-                          + (f'<div class="pv-alt">Close alternatives: {escape(alts)}</div>' if alts else "") + "</div>")
+                          f'<div class="pv-chips">{"".join(chips)}</div>' + (f'<div class="pv-warns">{notes}</div>' if notes else "")
+                          + (f'<div class="pv-alts"><span class="pv-lk-k">Also good</span>{alts}</div>' if alts else "") + "</div>")
             panel = _likely_panel(likely) if likely else ""
             st.markdown(BRING_STYLE + (f'<div class="pv-duo">{panel}{bring_html}</div>' if panel else bring_html),
                         unsafe_allow_html=True)
-    else:
+
+    st.html(BRING_STYLE + LOOK_STYLE + _stat_cards(data, members))
+    st.markdown(STYLE + _grid(data, members, sub=sub), unsafe_allow_html=True)
+
+    if not pv.is_bring_three(format_id):
         leads = _six_leads(team, data, format_id)
         if leads:
             st.markdown(BRING_STYLE + leads, unsafe_allow_html=True)
 
     names = [r["name"] for r in data]
-    pick = st.pills("Look closer", names, default=names[0], key=f"pv_pick_{format_id}") or names[0]
+    st.html(LOOK_STYLE + '<div class="lc-h">Look closer</div>')
+    pick_key = f"pv_look_{format_id}"
+    pick = st.session_state.get(pick_key)
+    if pick not in names:
+        pick = names[0]
+    # Sprites as the picker: one button each, its sprite as the background, the picked one ringed
+    css = "".join(f'.st-key-lc_p_{i} button {{ background-image: url("{escape(get_sprite(n) or "")}") !important; }}'
+                  for i, n in enumerate(names))
+    i_pick = names.index(pick)
+    css += (f'.st-key-lc_p_{i_pick} button {{ border: 2px solid #22d3ee !important; background-color: rgba(34,211,238,.12) !important;'
+            ' box-shadow: 0 0 16px rgba(34,211,238,.35); }')
+    st.html(f"<style>{css}</style>")
+    with st.container(horizontal=True, key="lc_pick"):
+        for i, n in enumerate(names):
+            st.button(n, key=f"lc_p_{i}", help=n, on_click=st.session_state.__setitem__, args=(pick_key, n))
     r = data[names.index(pick)]
-    left, right = st.columns(2)
-    with left:
-        st.markdown(STYLE + f'<div class="tb-head">Answers to {escape(pick)} ({len(r["answers"])})</div>'
-                    + _cards(r["answers"], pick, r, "win"), unsafe_allow_html=True)
-    with right:
-        st.markdown(STYLE + f'<div class="tb-head">Loses to {escape(pick)} ({len(r["losses"])})</div>'
-                    + _cards(r["losses"], pick, r, "lose"), unsafe_allow_html=True)
+    st.html(LOOK_STYLE + _look_closer(r, members, sub(r)))
+
+
+def _stat_cards(data, members):
+    """Three cards over the grid: how many of their six you answer, your best answer, their hardest Pokemon."""
+    answered = [r for r in data if r["answers"]]
+    wins = {m: sum(1 for r in data if r["cells"].get(m, {}).get("verdict") == "win") for m in members}
+    best = max(members, key=lambda m: wins[m])
+    worst = min(data, key=lambda r: len(r["answers"]))
+    n = len(worst["answers"])
+    img = lambda name, cls="": f'<img class="{cls}" src="{escape(get_sprite(name) or "")}" alt="{escape(name)}" title="{escape(name)}">'
+    six = "".join(img(r["name"], "" if r["answers"] else "off") for r in data)
+    return ('<div class="pv-stats">'
+            f'<div class="pv-stat"><div class="k">You can beat</div><div class="v">{len(answered)}<span> of {len(data)}</span></div>'
+            f'<div class="six">{six}</div></div>'
+            f'<div class="pv-stat row">{img(best, "big")}<div><div class="k">Best answer</div><div class="nm">{escape(best)}</div>'
+            f'<span class="pv-chip good">Beats {wins[best]} of {len(data)}</span></div></div>'
+            f'<div class="pv-stat row bad">{img(worst["name"], "big")}<div><div class="k">Hardest to handle</div>'
+            f'<div class="nm">{escape(worst["name"])}</div>'
+            f'<span class="pv-chip bad">{"No answer" if not n else f"{n} answer" + ("s" if n != 1 else "")}</span></div></div>'
+            '</div>')
+
+
+HIT_RE = re.compile(r"^(.*?)\s+([\d.]+) to ([\d.]+)%$")
+
+
+def _hit(text, ko):
+    """'Magma Storm 174.5 to 207.7%' -> move name, rounded range, KO tag."""
+    m = HIT_RE.match(text or "")
+    move, rng = (m.group(1), f"{float(m.group(2)):.0f} to {float(m.group(3)):.0f}%") if m else (text or "", "")
+    tag = f'<b>{escape(ko)}</b>' if ko else ""
+    return f'<span class="v"><span class="mv">{escape(move)}</span>{tag}</span><span class="pc">{escape(rng)}</span>'
+
+
+def _look_closer(r, members, note):
+    """One of their Pokemon against each of your six: who beats it first, then even, then who loses, as tiles."""
+    order = {"win": 0, "even": 1, "lose": 2}
+    mine = sorted((m for m in members if r["cells"].get(m)), key=lambda m: order.get(r["cells"][m]["verdict"], 1))
+    label = {"win": "Wins", "even": "Even", "lose": "Loses"}
+    tiles = []
+    for m in mine:
+        c = r["cells"][m]
+        p = c["parts"]
+        fast = p["speed"].startswith("Faster")
+        prio = (f'<div class="lc-s"><span class="k">First</span><span class="v wide">{escape(p["priority"])}</span></div>'
+                if p.get("priority") else "")
+        tiles.append(
+            f'<div class="lc-t {c["verdict"]}"><div class="lc-top"><img src="{escape(get_sprite(m) or "")}" alt="">'
+            f'<div class="nm">{escape(m)}</div><span class="lc-v">{label.get(c["verdict"], "")}</span></div>'
+            f'<div class="lc-s"><span class="k">Speed</span><span class="v wide{" good" if fast else ""}">{escape(p["speed"])}</span></div>'
+            f'{prio}<div class="lc-s"><span class="k">Hits</span>{_hit(p["dealt"], p.get("dealt_ko"))}</div>'
+            f'<div class="lc-s"><span class="k">Takes</span>{_hit(p["taken"], p.get("taken_ko"))}</div></div>')
+    wins = sum(1 for m in mine if r["cells"][m]["verdict"] == "win")
+    loses = sum(1 for m in mine if r["cells"][m]["verdict"] == "lose")
+    head = (f'<div class="lc-focus"><img src="{escape(get_sprite(r["name"]) or "")}" alt=""><div><div class="nm">{escape(r["name"])}</div>'
+            f'<div class="note">{escape(note)}</div></div><div class="lc-sum"><span class="pv-chip good">{wins} beat it</span>'
+            f'<span class="pv-chip bad">{loses} lose</span></div></div>')
+    return head + f'<div class="lc-grid">{"".join(tiles)}</div>'
+
+
+BUTTON_STYLE = """<style>
+.st-key-pv_sample button, [class*="st-key-pv_rand_"] button { min-height: 36px !important; height: 36px; padding: 0 18px !important;
+  border-radius: 999px !important; border: none !important;
+  background: linear-gradient(120deg, #22d3ee 0%, #6366f1 60%, #a855f7 100%) !important;
+  box-shadow: 0 4px 18px rgba(99,102,241,.35), 0 0 0 1px rgba(255,255,255,.08) inset; transition: transform .15s, box-shadow .15s, filter .15s; }
+.st-key-pv_sample button p, [class*="st-key-pv_rand_"] button p { color: #fff !important; font-weight: 800 !important; font-size: .86rem !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.st-key-pv_sample button [data-testid="stIconMaterial"], [class*="st-key-pv_rand_"] button [data-testid="stIconMaterial"] { color: #fff !important; }
+.st-key-pv_sample button:hover, [class*="st-key-pv_rand_"] button:hover { transform: translateY(-1px); filter: brightness(1.1);
+  box-shadow: 0 6px 24px rgba(168,85,247,.45), 0 0 0 1px rgba(255,255,255,.14) inset; }
+[class*="st-key-pv_rand_"] button { width: 30px !important; min-width: 30px; height: 30px; min-height: 30px !important; padding: 0 !important;
+  border-radius: 50% !important; justify-content: center; }
+[class*="st-key-pv_rand_"] button { position: relative; }
+[class*="st-key-pv_rand_"] button [data-testid="stMarkdownContainer"] { display: none !important; }
+[class*="st-key-pv_rand_"] button [data-testid="stIconMaterial"] { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  margin: 0 !important; font-size: 1.05rem !important; line-height: 1; }
+[class*="st-key-pv_head_"] { align-items: center !important; }
+.pv-lbl { font-size: 1rem; font-weight: 700; color: #e6edf7; line-height: 30px; height: 30px; }
+.st-key-lc_pick { gap: 8px !important; flex-wrap: wrap; margin: 2px 0 4px; }
+[class*="st-key-lc_p_"] button { width: 62px !important; height: 62px; min-height: 62px !important; padding: 0 !important; border-radius: 16px !important;
+  background-color: #1a2030 !important; border: 1px solid #2a3142 !important; background-repeat: no-repeat !important;
+  background-position: center !important; background-size: 50px !important; transition: transform .15s, border-color .15s, box-shadow .15s; }
+[class*="st-key-lc_p_"] button p { font-size: 0 !important; }
+[class*="st-key-lc_p_"] button:hover { transform: translateY(-2px); border-color: rgba(34,211,238,.5) !important; }
+@media (max-width: 640px) {
+  .st-key-lc_pick { gap: 6px !important; }
+  [class*="st-key-lc_p_"] button { width: 52px !important; height: 52px; min-height: 52px !important; background-size: 42px !important; }
+}
+</style>"""
+
+
+LOOK_STYLE = """
+<style>
+.pv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pv-chip { display: inline-flex; align-items: center; font-size: .74rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+  color: #c9d4e6; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); white-space: nowrap; }
+.pv-chip.good { color: #a7f3d0; background: rgba(52,211,153,.08); border-color: rgba(52,211,153,.32); }
+.pv-chip.bad { color: #fecaca; background: rgba(248,113,113,.08); border-color: rgba(248,113,113,.32); }
+.pv-alts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.pv-alts .pv-lk-k { margin: 0 4px 0 0; color: #9fb0cc; }
+.pv-alt-t { display: inline-flex; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+.pv-alt-t img { width: 30px; height: 30px; object-fit: contain; margin: 0 -2px; }
+.pv-duo { margin-bottom: 18px; }
+
+.pv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 14px; }
+.pv-stat { background: #1a2030; border: 1px solid #2a3142; border-radius: 16px; padding: 14px 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+.pv-stat.row { display: flex; align-items: center; gap: 14px; }
+.pv-stat .k { font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #94a3b8; }
+.pv-stat .v { font-size: 2rem; font-weight: 900; color: #f3f6fb; line-height: 1.15; }
+.pv-stat .v span { font-size: 1rem; font-weight: 700; color: #94a3b8; }
+.pv-stat .nm { font-size: 1.2rem; font-weight: 800; color: #f3f6fb; margin: 2px 0 6px; }
+.pv-stat img.big { width: 68px; height: 68px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 3px 5px rgba(0,0,0,.5)); }
+.pv-stat .six { display: flex; gap: 2px; margin-top: 4px; }
+.pv-stat .six img { width: 34px; height: 34px; object-fit: contain; }
+.pv-stat .six img.off { opacity: .35; filter: grayscale(1); }
+.lc-h { font-size: 1.1rem; font-weight: 800; color: #f3f6fb; margin: 18px 0 2px; }
+.lc-focus { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin: 4px 0 12px; border-radius: 16px;
+  background: rgba(248,113,113,.05); border: 1px solid rgba(248,113,113,.22); }
+.lc-focus img { width: 60px; height: 60px; object-fit: contain; }
+.lc-focus .nm { font-size: 1.15rem; font-weight: 800; color: #f3f6fb; }
+.lc-focus .note { font-size: .78rem; color: #94a3b8; }
+.lc-sum { display: flex; gap: 6px; margin-left: auto; }
+.lc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.lc-t { background: #1a2030; border: 1px solid #2a3142; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.lc-t.win { border-color: rgba(52,211,153,.35); } .lc-t.lose { border-color: rgba(248,113,113,.35); }
+.lc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.lc-top img { width: 46px; height: 46px; object-fit: contain; }
+.lc-top .nm { flex: 1; min-width: 0; font-weight: 800; color: #f3f6fb; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lc-v { white-space: nowrap; flex-shrink: 0; font-size: .64rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+  color: #c9d4e6; background: rgba(255,255,255,.06); }
+.lc-t.win .lc-v { color: #04140d; background: #34d399; } .lc-t.lose .lc-v { color: #1a0505; background: #f87171; }
+.lc-s { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; font-size: .8rem; }
+.lc-s .v.wide { grid-column: 2 / 4; }
+.lc-s .pc { color: #94a3b8; font-size: .72rem; white-space: nowrap; text-align: right; }
+.lc-s .k { font-size: .62rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #7f8aa0; }
+.lc-s .v { color: #d3dbe8; display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.lc-s .v .mv { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lc-s .v.wide { white-space: normal; }
+.lc-s .v.good { color: #6ee7b7; }
+.lc-s .v b { font-size: .68rem; font-weight: 800; padding: 1px 6px; border-radius: 6px; color: #f3f6fb; background: rgba(255,255,255,.08); }
+@media (max-width: 760px) {
+  .pv-stats { grid-template-columns: minmax(0, 1fr); }
+  .lc-focus { flex-wrap: wrap; } .lc-sum { margin-left: 0; }
+}
+</style>
+"""

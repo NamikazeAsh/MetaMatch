@@ -215,6 +215,8 @@ Two research tools on one page.
 
 Paste the team you're facing, even just the six names from team preview, for every matchup. In Champions Ranked it picks your best three to bring, with the lead, which Pokémon to Mega Evolve, and warnings like a weather sweeper brought without its setter.
 
+* **Simulated battles (Champions Ranked):** plays thousands of battles of every three you could bring against every three of theirs, with their sets drawn from ladder usage. You get the best pick against what they usually bring, the safest pick, and a mix they can't read, each with a win rate and range, plus a matchup heat map.
+
 ### Coach Guide
 
 A game plan built from your matchups, so it only names moves your team actually runs.
@@ -292,6 +294,7 @@ The benchmarks, their results and the commands that run them are in [bench/READM
 | `src/metamatch/engine/` | Damage calc bridge, dex, likely sets, planner, solvers, mechanics, Threat Board, Team Completer, Speed Tiers, Spread Lab, Coach Guide |
 | `src/metamatch/engine/intent.py` | The question classifier (trained by `scripts/train_intent.py` on `data/intent/`) |
 | `src/metamatch/engine/bring.py`, `bring_features.py` | Your three: the bring three pick and its ranking, trained on strong players' games by `scripts/train_bring.py` |
+| `src/metamatch/engine/simulate.py`, `sim.py`, `sim_sets.py`, `sim/` | Simulated battles: Pokémon Showdown's simulator with a calc driven bot, set draws from usage, a matchup model and the game theory pick |
 | `src/metamatch/jobs.py` | Slow work, like Your three, run in the background so the page stays usable |
 | `src/metamatch/engine/team_neighbors.py`, `precedents.py` | Teams like yours and real game precedents, from `data/json/ladder_teams.json` |
 | `src/metamatch/agents/` | Routing, follow ups, declines, the answer voice and its checks, the three coaches |
@@ -313,6 +316,7 @@ The benchmarks, their results and the commands that run them are in [bench/READM
 * **Weak spots:** in battle calls (it can't see the game), Tera timing and open strategy.
 * **Assumed sets.** Anything you don't state comes from the most common ladder set. Sticky Web, doubles effects and plans over several turns aren't modelled, and answers say so.
 * **Champions data.** Smogon has written up only about 57 Champions Pokémon so far.
+* **Simulated battles are bot games.** Bots play both sides, so the win rates show how the matchups play out between bots, not how a ladder game will go: on 483 replays they predicted the winner no better than a coin flip.
 
 **The bet:** you shouldn't need a frontier model to calculate a Speed stat. Code is perfect for rules, small models are good at explaining them, and staying local keeps your teams private. MetaMatch shows that a small model with the right tools beats the same model on its own by a wide margin.
 
@@ -323,6 +327,6 @@ The benchmarks, their results and the commands that run them are in [bench/READM
 * **[Smogon University](https://www.smogon.com/)**: usage statistics, strategy analyses and [`@smogon/calc`](https://github.com/smogon/damage-calc).
 * **[Pokémon Champions Battle Data](https://championsbattledata.com/)**: battle data provided by Pokémon Champions Battle Data. Champions Ranked's sets, items, stat point spreads, ranks and teammates come from its daily snapshots of the game's own ranked singles Battle Data, refreshed here weekly.
 * **[PokeAPI](https://pokeapi.co/)**: Pokémon relational data.
-* **[Pokémon Showdown](https://pokemonshowdown.com/)**: Pokémon HOME sprites, served from its sprite server, and ability and mechanics text from its [server repo](https://github.com/smogon/pokemon-showdown) (MIT).
+* **[Pokémon Showdown](https://pokemonshowdown.com/)**: Pokémon HOME sprites, served from its sprite server, ability and mechanics text from its [server repo](https://github.com/smogon/pokemon-showdown) (MIT), and its battle simulator, which plays the simulated battles.
 * **[Ollama](https://ollama.com/)**: local LLM runtime.
 * **[Streamlit](https://streamlit.io/)**: dashboard framework.
