@@ -256,9 +256,12 @@ def _start_card(keys, team_json, sets_json, format_id, status, failed=False):
             st.button("Simulate", key="sim_go_wait", disabled=True, icon=":material/play_arrow:")
             _poll_install()
         elif status == "not_installed":
-            if sim.install_error():
+            err = sim.install_error()
+            if err:
                 st.html('<span class="sim-chip rd">Setup failed</span>', width="content")
-            st.button("Set up", key="sim_setup", icon=":material/download:", on_click=sim.install)
+            # The reason sits on the button's hover, so a failed setup can be read without the server logs
+            st.button("Set up", key="sim_setup", icon=":material/download:", on_click=sim.install,
+                      help=("Last attempt: " + err[-300:]) if err else None)
         else:
             if failed:
                 st.html('<span class="sim-chip rd">Last run stopped early</span>', width="content")
