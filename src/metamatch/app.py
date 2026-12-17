@@ -207,6 +207,7 @@ st.html(r'''
 
     /* Logo glow */
     [data-testid="stMarkdownContainer"] img[alt="MetaMatch logo"], .st-key-brand_logo img { display: block; margin: 0 auto; width: 210px; max-width: 60vw; height: auto; filter: drop-shadow(0 0 22px rgba(0, 212, 255, 0.35)) drop-shadow(0 0 6px rgba(0, 212, 255, 0.25)); }
+    @media (prefers-reduced-motion: reduce) { [data-testid="stMarkdownContainer"] img[alt="MetaMatch logo"] { content: url("/app/static/logo.png"); } }
 
     /* Tabs */
     .stTabs [data-baseweb="tab-list"] { gap: 10px; background-color: transparent; }
@@ -620,12 +621,17 @@ def get_master_strategy_data():
 
 # No st.logo: it forces a sidebar onto every page, and only Home has sidebar content
 LOGO_FILE = Path(__file__).parent / "static" / "logo.png"
+ANIMATED_LOGO = Path(__file__).parent / "static" / "logo_animated.webp"
 
 
 def render_logo():
     # Served from src/metamatch/static (server.enableStaticServing) and shown as a plain Markdown image:
     # st.image and HTML elements wait for lazily loaded frontend code, which made the logo pop in late
-    if LOGO_FILE.exists() and st.get_option("server.enableStaticServing"):
+    # The animated logo (static/logo_animated.webp, flame and sparks on a 1.8 s loop); the CSS swaps in the still
+    # logo.png for visitors who turned animations off
+    if ANIMATED_LOGO.exists() and st.get_option("server.enableStaticServing"):
+        st.markdown("![MetaMatch logo](app/static/logo_animated.webp)")
+    elif LOGO_FILE.exists() and st.get_option("server.enableStaticServing"):
         st.markdown("![MetaMatch logo](app/static/logo.png)")
     elif LOGO_FILE.exists():
         # Run without .streamlit/config.toml (e.g. from another folder): no static serving, so use st.image
