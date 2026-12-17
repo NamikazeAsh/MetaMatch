@@ -64,10 +64,22 @@ class CalcClient:
         if len(self._crashes) >= CRASH_LIMIT and now - self._crashes[-1] < COOLDOWN:
             raise CalcUnavailable("the damage calc crashed several times; waiting before restarting it")
         node = shutil.which("node")
-        if not node or not PACKAGE.exists():
-            log.warning("Damage calc unavailable: install Node and run `npm install` in src/metamatch/engine")
+        if not node:
+            log.warning("Damage calc unavailable: Node isn't installed")
             self._broken = True
             return None
+        if not PACKAGE.exists():
+            if not shutil.which("npm"):
+                log.warning("Damage calc unavailable: the calc package isn't installed and there's no npm to install it")
+                self._broken = True
+                return None
+            # The package install failed (a network blip on a fresh cloud box, say): try again after a pause rather
+            # than staying down until the next restart
+            if time.monotonic() - _LAST_INSTALL[0] > INSTALL_RETRY:
+                _start_install()
+                raise CalcUnavailable("the damage calc is still installing")
+            log.warning("Damage calc unavailable: the calc package isn't installed (%s)", install_error())
+            raise CalcUnavailable("the damage calc package didn't install")
         self._proc = subprocess.Popen(
             [node, str(SERVER)], cwd=ENGINE_DIR, text=True, encoding="utf-8",
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=1,
@@ -156,26 +168,58 @@ def _drain(proc):
         pass
 
 
+INSTALL_RETRY = 60.0     # seconds between package install attempts when one failed
+_LAST_INSTALL = [0.0]    # when the last attempt started
+_INSTALL_ERROR = []      # the last failed attempt's output, for the logs and the page
+
+
+def install_error():
+    return _INSTALL_ERROR[-1] if _INSTALL_ERROR else None
+
+
+def why_unavailable():
+    """One line on why the calc can't answer, for the page: no Node, or the package install's error."""
+    if not shutil.which("node"):
+        return "Node isn't installed on this server"
+    if not PACKAGE.exists():
+        if _INSTALLING.is_set():
+            return "the damage calc is still installing, try again in a minute"
+        return "the damage calc package didn't install" + (f": {install_error()[-200:]}" if install_error() else "")
+    return None
+
+
 def _install_package():
     """Installs the pinned calc package when Node is present but node_modules isn't, as on a fresh cloud deploy
-    (Streamlit Community Cloud installs Node from packages.txt but never runs npm). Runs once, on its own thread
-    from import time, so no session's lock waits on npm; calls made meanwhile raise CalcUnavailable."""
+    (Streamlit Community Cloud installs Node from packages.txt but never runs npm). Runs on its own thread, so no
+    session's lock waits on npm; calls made meanwhile raise CalcUnavailable. A failure is logged with npm's output and
+    tried again after INSTALL_RETRY seconds."""
     npm = shutil.which("npm")
     try:
         if npm and not PACKAGE.exists():
             log.warning("Installing the damage calc package (npm ci)...")
-            subprocess.run([npm, "ci", "--omit=dev", "--no-audit", "--no-fund"], cwd=ENGINE_DIR, timeout=300,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+            done = subprocess.run([npm, "ci", "--omit=dev", "--no-audit", "--no-fund"], cwd=ENGINE_DIR, timeout=300,
+                                  stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, check=False)
+            if done.returncode != 0 or not PACKAGE.exists():
+                _INSTALL_ERROR.append((done.stderr or f"exit {done.returncode}")[-600:])
+                log.error("npm ci for the damage calc failed: %s", _INSTALL_ERROR[-1])
     except (OSError, subprocess.SubprocessError) as e:
-        log.warning("npm ci failed: %s", e)
+        _INSTALL_ERROR.append(str(e))
+        log.error("npm ci for the damage calc failed: %s", e)
     finally:
         _INSTALLING.clear()
 
 
+def _start_install():
+    if _INSTALLING.is_set():
+        return
+    _INSTALLING.set()
+    _LAST_INSTALL[0] = time.monotonic()
+    threading.Thread(target=_install_package, daemon=True, name="calc-install").start()
+
+
 _INSTALLING = threading.Event()
 if shutil.which("node") and not PACKAGE.exists():
-    _INSTALLING.set()
-    threading.Thread(target=_install_package, daemon=True, name="calc-install").start()
+    _start_install()
 
 
 _client = CalcClient()

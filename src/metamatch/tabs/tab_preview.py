@@ -310,7 +310,8 @@ def render(team=None, sample_team=None):
     with st.spinner("Running every matchup..."):
         rows = pv.preview(team, sets, format_id)
     if not rows:
-        st.info("The damage calculator isn't available. Make sure Node is installed.")
+        from metamatch.engine import calc
+        st.info("The damage calculator isn't available: " + (calc.why_unavailable() or "it returned no results") + ".")
         return
     members = [p["Pokemon"] for p in team.values()]
     stated = {s["name"] for s in sets if s.get("stated")}
